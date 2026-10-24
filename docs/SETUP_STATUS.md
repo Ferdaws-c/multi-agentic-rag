@@ -2,6 +2,12 @@
 
 Prepared October 24, 2026. Scope/stack choices remain proposed; human acceptance is pending.
 
+**GitHub review policy:** code is pushed only to member branches. Every main merge uses a PR and
+requires M. Amer (mhdamer06)'s explicit confirmation for the latest commit, passing checks and
+independent review. Amer's own work also requires Nouman or Abdelmagied's independent approval.
+The [GitHub guide](GITHUB_GUIDE.md), contributor/AI rules and PR checklist record this mandatory
+workflow. The current technical enforcement limitation below still applies.
+
 **Current PM amendment:** reporting is included in each main delivery task and its acceptance.
 The 16 standalone report tasks/cards are retired. There are now 25 WBS packages, 16 member/sprint
 delivery cards and four PM gate cards plus the start guide. This sprint has four active research

@@ -11,6 +11,7 @@
 | D07 | 2026-10-24 | Stage foundations on codex/project-foundations | Main merge requires human review |
 | D08 | 2026-10-24 | Merge each individual report into its main delivery task/card; retire 16 standalone report tasks/cards | Explicit PM instruction; report review remains an acceptance condition |
 | D09 | 2026-10-24 | Current research milestone requires research and one DOCX per developer for the shared big picture; no coding, executable increment or product testing | Explicit PM clarification; supersedes earlier Sprint 1 execution requirements; dates and exam protection unchanged |
+| D10 | 2026-10-24 | No direct code pushes to main; every main merge uses a PR and requires M. Amer's explicit latest-commit confirmation, independent review and passing checks; Amer's own changes need Nouman or Abdelmagied's independent approval | Explicit PM instruction; mandatory team workflow; current GitHub plan does not technically enforce protections |
 
 Change fields: ID requester date problem options affected WBS/requirements effort schedule
 privacy/security impact PM decision reviewer PR and evidence. No AI-authored proposal implies approval.

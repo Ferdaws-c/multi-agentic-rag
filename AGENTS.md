@@ -44,6 +44,12 @@ Nouman security-sensitive changes. Nouman or Abdelmagied reviews Amer; Amer revi
 connectors. Hares performs actual manual QA. Main contains reviewed integrated stable work.
 Do not merge the setup PR on behalf of human reviewers.
 
+Never push code directly to main. Every main merge must use a PR with M. Amer (mhdamer06)'s explicit
+ready-to-merge confirmation for the latest commit, passing applicable checks and independent review.
+Amer's own changes require Nouman or Abdelmagied's independent approval plus Amer's integration
+readiness confirmation. New code commits require fresh confirmation. Follow docs/GITHUB_GUIDE.md;
+AI agents cannot supply approvals or bypass this policy, even when GitHub does not enforce it.
+
 Web and cloud inference are disabled by default. Never send local documents passages private
 queries or secrets online without separate explicit authorization. Host code controls permissions;
 models do not. No unrestricted SQL shell or filesystem tools. Use synthetic fixtures.

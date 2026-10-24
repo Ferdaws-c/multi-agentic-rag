@@ -14,6 +14,7 @@ Trello account identities remain unconfirmed; named ownership does not imply acc
 |---|---|---|---|---|---|
 | Scope schedule risk change and final acceptance | A/R | C | C | C | C |
 | Architecture and RAG integration | A | R | C/reviewer | C | C/reviewer |
+| Latest-commit readiness confirmation before every main merge | C/scope | A/R | C/independent review of Amer | C/QA | C/independent review of Amer |
 | Frontend and UX | A | C/reviewer | R | C | C |
 | Data and security implementation | A | C/reviewer | C | C | R |
 | Independent manual QA | A | C | C | R | C/reviewer |
@@ -25,3 +26,7 @@ Trello account identities remain unconfirmed; named ownership does not imply acc
 A accountable, R responsible, C consulted. Exact independent reviewer is in each leaf task.
 Ferdaws owns governance and approval, never coding. Instructor/university are stakeholders;
 exact names and academic format are pending confirmation. Target users provide feedback with consent.
+
+No direct code push to main. All main changes use PRs and require Amer's explicit latest-commit
+confirmation. His own changes require Nouman or Abdelmagied's independent approval as well.
+See [GitHub guide](GITHUB_GUIDE.md). PM scope/release approval remains with Ferdaws.

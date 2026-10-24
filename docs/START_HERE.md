@@ -17,6 +17,10 @@ Open your current Trello delivery card, follow its short checklist and linked sp
 work on your member branch, request the named independent reviewer and link your report privately.
 AI text is not evidence of completed implementation or human testing.
 
+**GitHub rule:** push code only to your member branch. Open a PR into `main` and wait for
+M. Amer (`mhdamer06`) to confirm the latest commit before it is merged. Amer's own work also needs
+independent approval. Follow the [short GitHub guide](GITHUB_GUIDE.md).
+
 Board: Start here, This sprint, Doing, Review, Done, Later. Keep at most one delivery card Doing per
 developer. Blocked work stays in its column with a red Blocked label and one-line blocker/next action.
 Future delivery cards remain in Later; activate one sprint at a time. Each main card includes its

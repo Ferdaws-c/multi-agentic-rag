@@ -3,6 +3,16 @@
   "version": "0.2-pm-research-focus",
   "date": "2026-10-24",
   "timezone": "Europe/Istanbul",
+  "merge_policy": {
+    "direct_code_push_to_main": false,
+    "route": "Member branch to pull request targeting main",
+    "confirmation_by": "Mohamad Amer Altesheh (mhdamer06)",
+    "confirmation_scope": "Explicit PR confirmation for the latest commit before every main merge",
+    "amer_authored_changes": "Nouman or Abdelmagied independently approves; Amer separately confirms integration readiness",
+    "other_conditions": "Passing applicable checks, resolved discussions and independent review; new code commits require fresh confirmation",
+    "guide": "docs/GITHUB_GUIDE.md",
+    "enforcement": "Mandatory team policy; current private-repository plan does not technically enforce saved protection settings"
+  },
   "approval": "Scope stack and quantitative targets pending PM approval",
   "repository": "https://github.com/Ferdaws-c/multi-agentic-rag",
   "board": "https://trello.com/b/GAIEsUmr/multi-agenetic-rag",

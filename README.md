@@ -8,6 +8,7 @@ proof of concept. Semantic embeddings, local answer generation, specialized agen
 database and web integration are planned work, not implemented capabilities.
 
 [Start here](docs/START_HERE.md) | [Trello](https://trello.com/b/GAIEsUmr/multi-agenetic-rag) |
+[GitHub guide](docs/GITHUB_GUIDE.md) |
 [WBS](docs/WBS.md) | [Roadmap](docs/ROADMAP.md) | [Requirements](docs/REQUIREMENTS.md)
 
 ## Run the retrieval proof of concept

@@ -9,6 +9,11 @@ correct-branch commit and independently reviewed PR where code is changed; integ
 and security verified where implementation is in scope;
 designated human reviewer accepts. AI cannot mark Done or certify human acceptance.
 
+Main merge gate: no direct code pushes; use a PR with passing checks, resolved discussions,
+independent approval and M. Amer's explicit confirmation for the latest commit. Amer's own changes
+require Nouman or Abdelmagied's independent approval plus his integration-readiness confirmation.
+New code after approval needs fresh confirmation. See [GitHub guide](GITHUB_GUIDE.md).
+
 Gate 1 October 25: four sourced research DOCX reports explaining the product big picture,
 role proposals, alternatives/recommendations, handoffs, risks and open decisions. Each report is
 submitted and reviewed on its main delivery card. No code, executable demonstration, runtime

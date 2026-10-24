@@ -1,5 +1,11 @@
 # Change history
 
+## GitHub review guide October 24 2026
+
+Added a practical branch/push/PR guide. Code goes to member branches; main merges require
+M. Amer's confirmation for the latest commit, independent review and passing checks. Amer's own
+changes retain independent peer approval. Updated contributor/AI instructions and the PR checklist.
+
 ## PM research and report clarification October 24 2026
 
 Merged reporting into all 16 member/sprint deliveries and retired the 16 standalone report tasks.
