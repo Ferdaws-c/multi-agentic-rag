@@ -10,6 +10,12 @@ Sprint 1 research report is the individual sprint report, not an extra duplicate
 
 Research only. The purpose is for everyone to understand the overall project and how their area
 connects to the team. Use [the short DOCX template](templates/RESEARCH_OVERVIEW_TEMPLATE.docx).
+First read [the shared product picture](PROJECT_OVERVIEW.md), then your Sprint 1 brief. Every report
+must use the same synthetic guide/catalogue question to explain the complete flow and the author's
+specific part: input → processing → output → named recipient, plus one failure path. Put the brief's
+role-specific diagram, comparison and example inside this same report. Explain the design in your
+own words so a teammate can follow it; broad definitions of RAG or a list of technologies alone
+do not establish understanding. No additional report or implementation is required.
 Aim for a concise readable report, around two to four completed pages if the findings need that space;
 this is guidance, not a mandatory page quota. Include:
 

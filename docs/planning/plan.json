@@ -1,6 +1,6 @@
 {
   "project": "Multi-Agenetic RAG",
-  "version": "0.2-pm-research-focus",
+  "version": "0.3-component-research-briefs",
   "date": "2026-10-24",
   "timezone": "Europe/Istanbul",
   "merge_policy": {
@@ -104,7 +104,8 @@
       "acceptance": [
         "The report explains where agents, retrieval and local generation fit together",
         "At least two feasible options have sourced tradeoffs; assumptions are explicit",
-        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
       ],
       "tests": [
         "Open and verify cited sources",
@@ -125,12 +126,15 @@
         "docs/ARCHITECTURE.md",
         "docs/WBS.md",
         "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-amer.md"
       ],
       "documentation": [
         "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-amer.md"
     },
     {
       "id": "3.1",
@@ -156,7 +160,8 @@
       ],
       "acceptance": [
         "One simple diagram or flow makes the overall architecture understandable",
-        "Contracts are proposals; no implementation, demonstration or runtime test is required"
+        "Contracts are proposals; no implementation, demonstration or runtime test is required",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
       ],
       "tests": [
         "Open and verify cited sources",
@@ -176,12 +181,15 @@
         "docs/ARCHITECTURE.md",
         "docs/WBS.md",
         "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-amer.md"
       ],
       "documentation": [
         "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-amer.md"
     },
     {
       "id": "2.2",
@@ -207,7 +215,8 @@
       "acceptance": [
         "The report covers source selection, answers, citations, loading and errors",
         "UI proposals and sketches are understandable; a working interface shell is not required",
-        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
       ],
       "tests": [
         "Open and verify cited sources",
@@ -227,12 +236,15 @@
         "docs/ARCHITECTURE.md",
         "docs/WBS.md",
         "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-abdelmagied.md"
       ],
       "documentation": [
         "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-abdelmagied.md"
     },
     {
       "id": "2.3",
@@ -258,7 +270,8 @@
       "acceptance": [
         "The report explains the real problem, value and realistic scope",
         "No interviews or user feedback are invented; interviews are not required today",
-        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
       ],
       "tests": [
         "Open and verify cited sources",
@@ -278,12 +291,15 @@
         "docs/ARCHITECTURE.md",
         "docs/WBS.md",
         "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-hares.md"
       ],
       "documentation": [
         "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-hares.md"
     },
     {
       "id": "5.1",
@@ -307,7 +323,8 @@
       ],
       "acceptance": [
         "Five proposed cases state expected behavior",
-        "Cases are labelled Planned or Not Run; actual manual product testing starts in a later sprint"
+        "Cases are labelled Planned or Not Run; actual manual product testing starts in a later sprint",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
       ],
       "tests": [
         "Open and verify cited sources",
@@ -328,12 +345,15 @@
         "docs/ARCHITECTURE.md",
         "docs/WBS.md",
         "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-hares.md"
       ],
       "documentation": [
         "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-hares.md"
     },
     {
       "id": "2.4",
@@ -359,7 +379,8 @@
       "acceptance": [
         "The report distinguishes protocol compatibility from ordinary adapters",
         "Proposed controls address file, database and network trust boundaries",
-        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
       ],
       "tests": [
         "Open and verify cited sources",
@@ -381,12 +402,15 @@
         "docs/ARCHITECTURE.md",
         "docs/WBS.md",
         "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-nouman.md"
       ],
       "documentation": [
         "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-nouman.md"
     },
     {
       "id": "4.1",
@@ -412,7 +436,8 @@
       ],
       "acceptance": [
         "Connector diagrams or examples are clearly labelled proposals",
-        "No connector code, executable spike or security test execution is required today"
+        "No connector code, executable spike or security test execution is required today",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
       ],
       "tests": [
         "Open and verify cited sources",
@@ -433,12 +458,15 @@
         "docs/ARCHITECTURE.md",
         "docs/WBS.md",
         "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-nouman.md"
       ],
       "documentation": [
         "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-nouman.md"
     },
     {
       "id": "4.2",
@@ -1909,6 +1937,39 @@
         "submission": "Attach or link on this main delivery card",
         "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
         "included_in_task": "2.1"
+      },
+      "research_brief": {
+        "component": "The backend and integration pipeline that turns a selected-source question into a grounded local answer with citations.",
+        "build": [
+          "Application API and request/status/error contracts shared with Abdelmagied",
+          "Local retrieval, chunking/embedding/index choices and model-runtime adapter",
+          "Meaningful planner, retriever, verifier and answer-synthesizer coordination with bounded execution",
+          "Integration of Nouman's evidence records and a consistent answer/citation response"
+        ],
+        "inputs": [
+          "Question, selected source IDs and web flag from Abdelmagied's interface",
+          "Authorized evidence records and safe connector errors from Nouman",
+          "Acceptance cases and defects from Hares; scope decisions from Ferdaws"
+        ],
+        "outputs": [
+          "Proposed question response: status, answer or null, citations, warnings and safe errors for Abdelmagied",
+          "An integrated runnable version and traceable evidence for later independent QA by Hares"
+        ],
+        "questions": [
+          "How will the full question → retrieval → verification → local answer → citation flow work?",
+          "Which two feasible stack approaches fit offline operation and the unconfirmed hardware, and which do you recommend?",
+          "How will each agent differ, what may it call, and when must the workflow stop or report insufficient evidence?",
+          "What exact information must Nouman return, and what exact response will Abdelmagied display?",
+          "How will the shared two-source example be handled if one source is missing or the evidence conflicts?"
+        ],
+        "artifacts": [
+          "One pipeline/agent diagram with named component owners",
+          "A compact comparison of at least two feasible stack approaches, including hardware assumptions",
+          "A proposed request/response example plus a short interface handoff table"
+        ],
+        "example": "Show how the planner retrieves from both the guide and catalogue, keeps the two evidence locations, checks support and returns an answer with two real evidence references. Explain the missing-source alternative.",
+        "summary": "Research the API, local retrieval and agent pipeline you will integrate. Show how Nouman's evidence becomes the answer/citations Abdelmagied displays.",
+        "card_outputs": "Pipeline diagram · stack choice with alternatives · proposed request/response and handoffs"
       }
     },
     {
@@ -1930,6 +1991,39 @@
         "submission": "Attach or link on this main delivery card",
         "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
         "included_in_task": "2.2"
+      },
+      "research_brief": {
+        "component": "The application users open to manage sources, ask questions, read answers and inspect citations.",
+        "build": [
+          "Source selection/status controls and question/answer interaction",
+          "Readable citations and evidence details that link to the original location",
+          "Loading, cancellation, no-evidence, denied-source and recovery experiences",
+          "Local/offline settings with optional web clearly disabled by default; integration with Amer's real API"
+        ],
+        "inputs": [
+          "Source IDs, indexing states, answer/status/citations and safe errors from Amer's API",
+          "Supported formats, limits and permission behavior agreed with Nouman through the shared API",
+          "User stories, usability expectations and accessibility checks from Hares"
+        ],
+        "outputs": [
+          "Question text, selected source IDs, cancellation and explicit web choice sent to Amer's API",
+          "A usable display of answers, source locations and recoverable errors for the user and Hares' later tests"
+        ],
+        "questions": [
+          "What does the user see from first launch to choosing sources, asking a question and checking its evidence?",
+          "Which local interface approach is feasible, and why is it preferable to at least one alternative?",
+          "Which fields/statuses do you need from Amer to render sources, answers and citation details?",
+          "What does the screen show while processing, when evidence is absent, or when a source is denied or a model is unavailable?",
+          "How will keyboard use, source removal, offline mode and explicit web opt-in remain understandable?"
+        ],
+        "artifacts": [
+          "Simple sketches of the source/question view, answer/citation detail and settings/error states",
+          "One interaction sequence showing the UI request and the response fields it uses",
+          "A compact interface-option comparison and list of API questions for Amer/Nouman"
+        ],
+        "example": "Sketch selection of the guide and reading catalogue, the example question, an answer with two clickable citations, and the evidence details each click shows. Include a missing-source or no-evidence screen.",
+        "summary": "Research the application you will build: source selection, question/answer screens, citation details and clear error/offline states. Show how the UI talks to Amer's API.",
+        "card_outputs": "Simple screen sketches · UI/API interaction flow · interface recommendation and dependencies"
       }
     },
     {
@@ -1952,6 +2046,38 @@
         "submission": "Attach or link on this main delivery card",
         "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
         "included_in_task": "2.3"
+      },
+      "research_brief": {
+        "component": "The independent user/QA view that defines success and later verifies the complete integrated application.",
+        "build": [
+          "A narrow target-user/problem recommendation and observable acceptance criteria",
+          "A planned case matrix covering answers, citations, source permissions and usability",
+          "Later independent manual test evidence, reproducible bug reports and regression checks; no QA execution required today"
+        ],
+        "inputs": [
+          "The proposed user journey and screens from Abdelmagied",
+          "Versioned API/status definitions and later runnable builds from Amer",
+          "Source-locator rules, permissions and threat scenarios from Nouman"
+        ],
+        "outputs": [
+          "Clear user stories and five planned acceptance/failure cases for the developers",
+          "Later reproducible defects and independent acceptance evidence for Amer, component owners and Ferdaws"
+        ],
+        "questions": [
+          "Who is the first user, what real problem are we solving, and what is a narrow useful first workflow?",
+          "How will you distinguish a fluent answer from an answer actually supported by its cited passage or database row?",
+          "What are the inputs and observable expected results for five normal/failure cases?",
+          "How will you check no evidence, an incorrect citation, a denied source and a usable UI without treating AI claims as proof?",
+          "Which component owner receives each failure, and which build/source versions will later evidence need?"
+        ],
+        "artifacts": [
+          "A short user/problem statement and acceptance definition",
+          "Five planned cases with source/question, steps, expected result, component owner and Planned/Not Run status",
+          "A brief explanation of independent citation/support checks and the information needed for reproducible bugs"
+        ],
+        "example": "Define how you will later confirm that the guide supports the first claim, catalogue row 12 really is unread, and each citation opens the right source. Propose failures for wrong row, no evidence, denied source and unusable citation interaction.",
+        "summary": "Research what a correct, useful product looks like and how you will independently check it. Trace the shared example through all three developers' components.",
+        "card_outputs": "User/problem and success criteria · five planned cases · citation-check and defect handoffs"
       }
     },
     {
@@ -1974,6 +2100,39 @@
         "submission": "Attach or link on this main delivery card",
         "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
         "included_in_task": "2.4"
+      },
+      "research_brief": {
+        "component": "The connector and security boundary that safely turns permitted documents, database records and approved web resources into traceable evidence.",
+        "build": [
+          "PDF/DOCX/TXT extraction and a read-only SQLite adapter behind a consistent connector contract",
+          "Stable source identity, exact location/snippet and provenance metadata returned to Amer",
+          "Actual MCP interoperability where feasible, or explicitly documented MCP-like adapters",
+          "Host-enforced file/database/tool/network limits, validation, safe failures and web disabled by default"
+        ],
+        "inputs": [
+          "Explicitly selected/authorized source roots or IDs, retrieval query and limits from Amer's backend",
+          "Approved data formats, source metadata and UI error needs coordinated with Amer and Abdelmagied",
+          "Threat/acceptance cases from Hares and source/network decisions approved by Ferdaws"
+        ],
+        "outputs": [
+          "Evidence records for Amer: source identity/type, exact snippet or row, locator and version/hash",
+          "Safe structured errors and source states via Amer's API; proposed security cases for Hares"
+        ],
+        "questions": [
+          "How will each required source type produce useful evidence with an exact page, paragraph, database row or public URL?",
+          "What common evidence schema and limits will Amer receive, and how can he request/read evidence safely?",
+          "Which MCP protocol features could actually be implemented, and how would an MCP-like fallback be described honestly?",
+          "How will the host reject escaped file paths, unsafe SQL, source instructions and unauthorized external requests?",
+          "Which parser/adapter approaches do you recommend over alternatives, and which offline, license or malformed-input limits remain?"
+        ],
+        "artifacts": [
+          "One source-to-evidence diagram covering documents, SQLite and optional web",
+          "A proposed evidence record and connector input/output/error handoff to Amer",
+          "A compact source/library comparison and threat → proposed control → later check table"
+        ],
+        "example": "Sketch the guide passage and catalogue row 12 as two evidence records with distinct locators. Explain read-only database access and what happens if Amer requests an unapproved path or web destination.",
+        "summary": "Research the document/database/MCP connectors and host security you will build. Show exactly what evidence goes to Amer and how unsafe source access is denied.",
+        "card_outputs": "Source-to-evidence diagram · sample evidence record · connector choices and permission/risk table"
       }
     },
     {

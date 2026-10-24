@@ -10,6 +10,11 @@
 
 ## Current focus
 
+**Read first:** [What we are building together](PROJECT_OVERVIEW.md). It shows the complete user
+journey, the component owners and one shared question that all four research reports will explain.
+Your linked brief below specifies what you will build later, its inputs/outputs, teammate handoffs,
+research questions and the concrete diagrams/examples to include in your one report today.
+
 **Today's focus: research and one DOCX report each, so everyone understands the big picture.**
 The Sprint 1 report deadline remains Sunday October 25, 2026, 23:59 Europe/Istanbul.
 No coding, working interface, connector spike, runtime experiment or manual product test is required.

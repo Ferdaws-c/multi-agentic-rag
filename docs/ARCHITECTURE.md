@@ -2,6 +2,9 @@
 
 Status: proposed. Only backend/retrieval_poc.py is implemented in the foundations.
 
+Start with [the plain-language product picture](PROJECT_OVERVIEW.md) for the user journey, owner
+map and shared example. The research briefs turn this proposal into concrete questions for each owner.
+
 ~~~mermaid
 flowchart LR
  UI["Local interface"] --> API["Typed application API"]

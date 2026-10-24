@@ -1,5 +1,12 @@
 # Change history
 
+## Concrete research briefs October 24 2026
+
+Added a shared product journey, owner diagram and synthetic two-source example. Each Sprint 1
+brief now states its future component, inputs, outputs, named handoffs, five research questions
+and specific diagrams/tables to include in the same report. Updated the seven WBS prompts and
+canonical plan so role research supports a common picture of the actual intended product.
+
 ## GitHub review guide October 24 2026
 
 Added a practical branch/push/PR guide. Code goes to member branches; main merges require

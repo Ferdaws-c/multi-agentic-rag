@@ -13,5 +13,10 @@
 | D09 | 2026-10-24 | Current research milestone requires research and one DOCX per developer for the shared big picture; no coding, executable increment or product testing | Explicit PM clarification; supersedes earlier Sprint 1 execution requirements; dates and exam protection unchanged |
 | D10 | 2026-10-24 | No direct code pushes to main; every main merge uses a PR and requires M. Amer's explicit latest-commit confirmation, independent review and passing checks; Amer's own changes need Nouman or Abdelmagied's independent approval | Explicit PM instruction; mandatory team workflow; current GitHub plan does not technically enforce protections |
 
+Research clarification October 24: each owner uses the shared product walkthrough plus a concrete
+component brief with inputs, outputs, named handoffs, focused questions and role-specific report
+artifacts. This implements the PM's request for both whole-product and task-specific understanding;
+it does not add implementation or a separate report obligation.
+
 Change fields: ID requester date problem options affected WBS/requirements effort schedule
 privacy/security impact PM decision reviewer PR and evidence. No AI-authored proposal implies approval.

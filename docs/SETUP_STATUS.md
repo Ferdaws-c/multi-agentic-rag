@@ -20,6 +20,13 @@ Implementation and actual independent product QA remain required from Sprint 2. 
 Use the compact [research overview template](templates/RESEARCH_OVERVIEW_TEMPLATE.docx); earlier
 long named templates remain available privately but are superseded for this research milestone.
 
+The [shared product picture](PROJECT_OVERVIEW.md) now defines one end-to-end user journey, a
+component-owner diagram and one synthetic guide/catalogue example used by all reports. Each of
+the four Sprint 1 briefs specifies the future component, inputs/outputs, named handoffs, five
+research questions and concrete diagram/table/example artifacts inside the existing one DOCX.
+Seven WBS prompts and the canonical plan reference these briefs. The existing cards/checklists
+were clarified rather than adding tasks. Proposals remain unimplemented; dates and scope are unchanged.
+
 Read-back after the amendment confirmed 21 open cards: Start here 5, This sprint 4, Later 12,
 and Doing/Review/Done empty. All 16 main delivery descriptions include report submission and
 acceptance. No standalone report card remains open. The former 16 report cards are archived,
