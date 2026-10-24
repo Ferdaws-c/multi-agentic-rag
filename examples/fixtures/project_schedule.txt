@@ -1,0 +1,7 @@
+Synthetic project schedule fixture
+
+The final project delivery is Sunday November 22, 2026. The project manager approves the release after independent quality and security review.
+
+The midterm examination week is November 2 to November 8, 2026. Substantial new mandatory feature development is not assigned during this protected period.
+
+Sprint 1 is due October 25, Sprint 2 November 8, Sprint 3 November 15 and Sprint 4 November 22, 2026.
