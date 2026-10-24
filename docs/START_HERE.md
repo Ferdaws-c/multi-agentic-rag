@@ -1,5 +1,15 @@
 # Start here
 
+## Who handles what
+
+- **Amer:** technical integration — RAG architecture, backend coordination, code review and integration.
+- **Abdelmagied:** the application — interface, user experience and frontend/backend interaction.
+- **Hares:** independent QA — acceptance checks, manual testing and defect verification.
+- **Nouman:** connectors and security — document/database/web integration, MCP and safe data access.
+- **Ferdaws:** project management — planning, coordination, priorities and final approval.
+
+## Current focus
+
 **Today's focus: research and one DOCX report each, so everyone understands the big picture.**
 The Sprint 1 report deadline remains Sunday October 25, 2026, 23:59 Europe/Istanbul.
 No coding, working interface, connector spike, runtime experiment or manual product test is required.
