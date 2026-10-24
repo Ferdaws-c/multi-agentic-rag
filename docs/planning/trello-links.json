@@ -7,11 +7,6 @@
       "cards": []
     },
     {
-      "id": "ari:cloud:trello::list/workspace/698ae7ee7ed24ddfa5c6f171/6adc9dae1bfb295fa093f79c",
-      "name": "Later",
-      "cards": []
-    },
-    {
       "id": "ari:cloud:trello::list/workspace/698ae7ee7ed24ddfa5c6f171/6adc9dafb9489b49d2e2238a",
       "name": "This sprint",
       "cards": []
@@ -29,6 +24,11 @@
     {
       "id": "ari:cloud:trello::list/workspace/698ae7ee7ed24ddfa5c6f171/6adc9db47691adea13de5070",
       "name": "Done",
+      "cards": []
+    },
+    {
+      "id": "ari:cloud:trello::list/workspace/698ae7ee7ed24ddfa5c6f171/6adc9dae1bfb295fa093f79c",
+      "name": "Later",
       "cards": []
     }
   ],

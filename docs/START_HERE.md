@@ -15,7 +15,7 @@ Open your current Trello delivery card, follow its short checklist and linked sp
 work on your member branch, request the named independent reviewer and link your report privately.
 AI text is not evidence of completed implementation or human testing.
 
-Board: Start here, Later, This sprint, Doing, Review, Done. Keep at most one delivery card Doing per
+Board: Start here, This sprint, Doing, Review, Done, Later. Keep at most one delivery card Doing per
 developer. Blocked work stays in its column with a red Blocked label and one-line blocker/next action.
 Future packages and future report cards remain in Later; activate one sprint at a time.
 
@@ -25,3 +25,6 @@ Future packages and future report cards remain in Later; activate one sprint at 
 
 The PM holds the academic roster and four named Sprint 1 report templates locally. Repository
 templates use identity placeholders. Reports must be completed by each member, not invented by setup.
+
+[Setup PR awaiting human review](https://github.com/Ferdaws-c/multi-agentic-rag/pull/1) |
+[Verified setup status and limitations](SETUP_STATUS.md). The foundations are proposed until accepted.

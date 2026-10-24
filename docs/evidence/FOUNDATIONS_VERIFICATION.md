@@ -23,3 +23,9 @@ SRS and report templates were rendered from DOCX through the task-local official
 renderer for visual QA. The package was downloaded from The Document Foundation and checksum verified;
 it was extracted into task-local tools rather than installed system-wide. The final visual QA and
 external repository/board audit are recorded in SETUP_STATUS.md.
+
+GitHub also reported successful push and pull-request CI runs on the initial published foundation
+commit 353e7f362d7b9f954a461f1e89351c78b5d28d8e. The workflow uses Python 3.11 on Ubuntu and executes
+the unit tests, planning audit and compile check. Run links and publication limitations are recorded
+in [setup status](../SETUP_STATUS.md); latest-commit checks remain visible in
+[PR #1](https://github.com/Ferdaws-c/multi-agentic-rag/pull/1/checks).

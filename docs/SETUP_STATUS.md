@@ -2,8 +2,8 @@
 
 Prepared October 24, 2026. Scope/stack choices remain proposed; human acceptance is pending.
 
-The dedicated Trello board is private and uses six lists: Start here, Later, This sprint, Doing,
-Review and Done. Related WBS packages share concise delivery cards. Every report has its own card;
+The dedicated Trello board is private and uses six lists: Start here, This sprint, Doing,
+Review, Done and Later. Related WBS packages share concise delivery cards. Every report has its own card;
 four PM review cards record the official sprint milestones. Detailed instructions and copy-ready
 prompts are linked from the cards to this foundations branch. Exact mappings are in planning/trello-links.json.
 
@@ -15,14 +15,16 @@ A main branch protection configuration was saved with PR review, one approval, s
 latest-push approval, conversation resolution and no administrator bypass. GitHub explicitly states
 these rules are NOT ENFORCED on this private repository under the current plan. No upgrade was
 purchased. Independent review and checks therefore remain manual team rules until the plan permits
-technical enforcement. Required CI-check selection is completed only if visible and recorded.
+technical enforcement. The saved rule now also selects Foundations checks and requires an up-to-date
+branch. GitHub confirmed that the settings were saved; this does not remove the enforcement limitation.
 
-The setup uses codex/project-foundations for a reviewable PR; main is not silently merged.
-Member branches inherit the proposed foundations so contributors can begin reviewing and studying
-them. Publication, branch heads, CI and PR verification are appended after actual external checks.
+The setup uses codex/project-foundations for [PR #1](https://github.com/Ferdaws-c/multi-agentic-rag/pull/1).
+It is open and unmerged; main stays at the initial README commit. Member branches inherit the proposed
+foundations so contributors can begin reviewing and studying them.
 
-GitHub invitations for abodyhf, Haris-asl, mhdamer06 and MNoman23 were observed pending earlier;
-acceptance must be checked independently. Trello developer membership/account assignment is pending
+GitHub invitations for abodyhf, Haris-asl, mhdamer06 and MNoman23 were rechecked and all four remain
+pending. The reviewer picker has no available reviewers yet; request reviews after invitations are
+accepted. Trello developer membership/account assignment is pending
 confirmed profiles; the PM said these will be supplied later. Cards explicitly name the owner and
 reviewer without inventing Trello accounts.
 
@@ -34,3 +36,43 @@ Immediate human decisions: confirm primary use case/scope and architecture after
 reference hardware/capacity, confirm academic institution/course/template and approve public-web domains.
 No private-document online processing has been approved. Full product implementation, reports,
 manual QA, final release and academic submission are future team deliveries, not completed setup.
+
+## Verified publication and consistency audit
+
+- Repository: https://github.com/Ferdaws-c/multi-agentic-rag (private, confirmed in Settings).
+- Trello: https://trello.com/b/GAIEsUmr/multi-agenetic-rag (private, confirmed in the board UI).
+- Initial foundation commit: 353e7f362d7b9f954a461f1e89351c78b5d28d8e, published on
+  codex/project-foundations and all four member branches. Follow-up status corrections are in PR #1.
+- Verified remote branches: main, codex/project-foundations, member/amer, member/abdelmagied,
+  member/hares and member/nouman. No force push or merge into main was performed.
+- Main remains 39046dbfaf55653fe9d925d7a6520b08bed1907e pending human review.
+- GitHub displayed two successful CI / Foundations checks on the initial foundation commit:
+  [pull-request run](https://github.com/Ferdaws-c/multi-agentic-rag/actions/runs/40096712310) and
+  [push run](https://github.com/Ferdaws-c/multi-agentic-rag/actions/runs/40096622511).
+  Each completed in seven seconds. Subsequent runs are visible in the PR checks.
+- Trello read-back: 37 cards, 36 correct due dates, 72 sprint/report/priority label attachments,
+  16 delivery checklists and 61 unchecked items. All 16 checklists were individually read back.
+  No card is marked complete and no human acceptance or submitted report was fabricated.
+- Active work: four delivery cards and four research-report cards in This sprint. Later contains
+  24 future cards; Start here contains the guide and four milestone gates. Doing, Review and Done
+  start empty. Every one of the 41 WBS packages maps to a real card.
+- Canonical planning audit: 41 work packages, 17 requirements, 16 individual reports, independent
+  owners/reviewers, acyclic dependencies and the protected examination schedule passed.
+- Privacy/local-link audit: all 119 tracked candidates scanned, no academic identifiers or
+  confidential management observations in repository content, and no missing relative Markdown links.
+  All Trello titles/descriptions were scanned with the same privacy exclusions and passed.
+- Document QA: seven DOCX documents rendered to 29 pages. All distinct rendered page images were
+  inspected at original resolution; identical images were checked by hash. Both SRS PDFs contain
+  seven pages. The final requirement wording was regenerated and changed pages were reinspected.
+- The local academic ZIP contains four named blank research templates, the full SRS DOCX/PDF and
+  the private roster. Those files are ignored by Git and were not uploaded to GitHub or Trello.
+
+## Immediate handoff
+
+WBS 1.1 / 3.1 setup is available for review. Amer and Nouman review the proposed contracts,
+retrieval slice and access boundaries independently of the setup author. Hares must execute actual
+manual cases and record versioned evidence. Each developer completes their own research report by
+October 25, 23:59 Europe/Istanbul. Ferdaws accepts or rejects the scope/stack and sprint gate.
+The initial TXT retrieval slice has no answer generation; semantic RAG, agents, full connectors,
+interface, release and final academic submission remain future work. Hardware/model feasibility,
+the one-day Sprint 1 window and the unenforced GitHub rule are the immediate risks.
