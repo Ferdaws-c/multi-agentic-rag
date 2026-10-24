@@ -2,6 +2,13 @@
 
 Applies throughout the repository. Ferdaws Qaem is PM and receives no programming assignment.
 
+PM clarification October 24, 2026: Sprint 1 is research and one individual DOCX report per developer
+so the whole team understands the product big picture. No coding, executable demonstration,
+runtime experiment or actual manual product testing is required for this research milestone.
+This supersedes the earlier Sprint 1 executable-increment requirement. The existing prototype is
+optional background. From Sprint 2, implementation and independent actual QA remain required.
+Every member/sprint delivery includes its report on the same card; never create standalone report tasks.
+
 1. Read architecture WBS requirements contracts ADRs and task-specific instructions before coding.
 2. Understand the package within the integrated application and predecessor/successor handoffs.
 3. Make a small WBS-aligned execution plan.

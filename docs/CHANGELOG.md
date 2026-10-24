@@ -1,5 +1,12 @@
 # Change history
 
+## PM research and report clarification October 24 2026
+
+Merged reporting into all 16 member/sprint deliveries and retired the 16 standalone report tasks.
+Sprint 1 now requires only research and one DOCX per member for the common project picture.
+Updated its task prompts, acceptance, governance and report guidance; implementation and actual
+manual product testing begin in later sprints. Four official deadlines and exam protection are unchanged.
+
 ## Foundations proposal October 24 2026
 
 Prepared proposed charter architecture WBS requirements roadmap governance and individual assignments.

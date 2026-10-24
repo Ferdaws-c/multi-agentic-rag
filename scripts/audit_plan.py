@@ -43,17 +43,28 @@ def main() -> None:
 
     for wbs in indexed:
         visit(wbs)
-    report_counts = Counter((t["sprint"], t["owner_key"]) for t in tasks if t["category"] == "Report")
-    assert len(report_counts) == 16 and set(report_counts.values()) == {1}, "Report coverage"
+    assert not any(t["category"] == "Report" for t in tasks), "Standalone report task"
+    groups = plan["delivery_groups"]
+    report_counts = Counter((g["sprint"], g["owner_key"]) for g in groups)
+    assert len(report_counts) == 16 and set(report_counts.values()) == {1}, "Integrated report coverage"
+    for group in groups:
+        report = group["report"]
+        assert report["format"] == "DOCX" and report["owner"] == group["owner"], group["id"]
+        assert report["deadline"] == expected[group["sprint"]], group["id"]
+        assert report["reviewer"] != report["owner"] and report["acceptance"], group["id"]
+        assert report["included_in_task"] in group["task_ids"], group["id"]
+        if group["sprint"] == 2:
+            assert date.fromisoformat(report["target_date"]) <= date(2026, 11, 1), group["id"]
     grouped = {w for g in plan["delivery_groups"] for w in g["task_ids"]}
-    assert grouped == {t["id"] for t in tasks if t["category"] not in ("Management", "Report")}
+    assert grouped == {t["id"] for t in tasks if t["category"] != "Management"}
+    assert all(t["category"] in ("Research", "Management") for t in tasks if t["sprint"] == 1), "Research milestone scope"
     for req in plan["requirements"]:
         assert req["wbs"] in indexed and req["acceptance"] and req["tests"], req["id"]
     links_file = ROOT / "docs/planning/trello-links.json"
     if links_file.exists():
         links = json.loads(links_file.read_text(encoding="utf-8"))
         assert set(links["wbs_to_card"]) == set(indexed), "Incomplete Trello WBS mapping"
-    print(f"PASS: {len(tasks)} WBS packages, 17 requirements, 16 reports, independent reviewers, acyclic dependencies and protected exam schedule.")
+    print(f"PASS: {len(tasks)} WBS packages, 17 requirements, 16 integrated reports, research-only Sprint 1, independent reviewers, acyclic dependencies and protected exam schedule.")
 
 
 if __name__ == "__main__":

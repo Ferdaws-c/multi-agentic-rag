@@ -4,7 +4,7 @@ All remain open until evidence or PM decision resolves them.
 
 | ID | Risk | Likelihood / impact | Owner | Trigger and response |
 |---|---|---|---|---|
-| R01 | Sprint 1 due tomorrow | High / High | Ferdaws | No slice by Oct 25 18:00: keep small TXT retrieval and report gaps |
+| R01 | Research deadline is close | High / High | Ferdaws | Missing report outline/sources: narrow the comparison and record open questions; no coding required |
 | R02 | Models exceed hardware | Medium / High | Amer | No measured local run: smaller licensed model or revised target; no cloud substitution |
 | R03 | Contract drift breaks integration | Medium / High | Amer | Interface change: ADR affected-owner review contract tests |
 | R04 | Exam capacity overrun | High / High | Ferdaws | Incomplete Nov 1 integration: report risk reduce optional scope preserve exams |

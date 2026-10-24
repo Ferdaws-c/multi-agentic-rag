@@ -1,13 +1,15 @@
 # Start here
 
-**This sprint:** four individual sourced research DOCX reports and one reproducible local retrieval
-increment by Sunday October 25, 2026, 23:59 Europe/Istanbul.
+**Today's focus: research and one DOCX report each, so everyone understands the big picture.**
+The Sprint 1 report deadline remains Sunday October 25, 2026, 23:59 Europe/Istanbul.
+No coding, working interface, connector spike, runtime experiment or manual product test is required.
+The seeded retrieval prototype is optional background. Product implementation starts in Sprint 2.
 
 | Member | Focus | First assignment |
 |---|---|---|
-| Mohamad Amer Altesheh | RAG research contract retrieval | [Sprint 1](assignments/S1-amer.md) |
-| Abdelmagied Farhouda | UX research wireframes shell | [Sprint 1](assignments/S1-abdelmagied.md) |
-| Hares Aslami | User scenarios and actual manual verification | [Sprint 1](assignments/S1-hares.md) |
+| Mohamad Amer Altesheh | Overall RAG architecture and local stack options | [Sprint 1](assignments/S1-amer.md) |
+| Abdelmagied Farhouda | User journey and interface options | [Sprint 1](assignments/S1-abdelmagied.md) |
+| Hares Aslami | User problem and proposed acceptance/QA approach | [Sprint 1](assignments/S1-hares.md) |
 | Muhammad Nouman | Connectors MCP and security | [Sprint 1](assignments/S1-nouman.md) |
 | Ferdaws Qaem | Scope risks evidence and approval | [Gate 1](tasks/1.1.md) |
 
@@ -17,7 +19,13 @@ AI text is not evidence of completed implementation or human testing.
 
 Board: Start here, This sprint, Doing, Review, Done, Later. Keep at most one delivery card Doing per
 developer. Blocked work stays in its column with a red Blocked label and one-line blocker/next action.
-Future packages and future report cards remain in Later; activate one sprint at a time.
+Future delivery cards remain in Later; activate one sprint at a time. Each main card includes its
+individual report checklist and acceptance. Attach or link the DOCX there; no separate report task.
+
+Keep the report readable: explain the product flow, your area, options and recommendation,
+connections to teammates, risks/open questions and verified sources. Use the compact
+[research overview template](templates/RESEARCH_OVERVIEW_TEMPLATE.docx). Share all four reports
+with the whole team. Additional code, tests and separate findings files are not required today.
 
 [Roadmap](ROADMAP.md) | [WBS dictionary](WBS.md) | [Requirements](REQUIREMENTS.md) |
 [Research](research/RESEARCH_BASELINE.md) | [Risk register](RISK_REGISTER.md) |

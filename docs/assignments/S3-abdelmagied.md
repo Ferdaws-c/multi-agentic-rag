@@ -4,10 +4,14 @@ Finish source and citation workflows.
 
 Deadline 2026-11-15 23:59 Europe/Istanbul. Branch member/abdelmagied.
 
-Complete the bounded packages in order. Each link contains a specific copy-ready AI prompt.
+One main Trello card contains both the work and its report. Use the bounded topics below as sections in the same report, not separate submissions.
 
-- [4.8 Finish source citation and recovery workflows](../tasks/4.8.md); reviewer Mohamad Amer Altesheh; target 2026-11-13; 7 h.
+- [4.8 Finish source citation and recovery workflows](../tasks/4.8.md); reviewer Mohamad Amer Altesheh.
 
-[Individual DOCX report 6.3.2](../tasks/6.3.2.md).
+## Included report and acceptance
 
-Hares' checkpoints are explicit in his testing package. Sprint 2 engineering/evidence targets November 1; official delivery is November 8. Protect examinations November 2 to 8.
+Submit one individual DOCX on [the main delivery card](https://trello.com/c/JqS8WvzL). Include the overall product flow, your area, sources, options/recommendation, dependencies, risks and questions. [Report guidance](../REPORT_TEMPLATE.md).
+
+Mohamad Amer Altesheh opens and checks the report; Ferdaws verifies submission. Do not mark planned work or tests as completed.
+
+Sprint 2 engineering and report drafts target November 1; official submission November 8. Protect examinations November 2–8.

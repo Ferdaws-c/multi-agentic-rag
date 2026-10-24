@@ -1,14 +1,20 @@
 # Sprint 1 Muhammad Nouman
 
-Research connectors and secure data access.
+Research MCP, connectors and security + report.
 
 Deadline 2026-10-25 23:59 Europe/Istanbul. Branch member/nouman.
 
-Complete the bounded packages in order. Each link contains a specific copy-ready AI prompt.
+**Current focus: research and one report only.** Explain the big picture and your proposed contribution. Implementation, shell/spike development, benchmarks and actual manual product testing are not required. The existing retrieval prototype is optional background material.
 
-- [2.4 Research connectors and security boundaries](../tasks/2.4.md); reviewer Mohamad Amer Altesheh; target 2026-10-25; 2 h.
-- [4.1 Validate a bounded source connector spike](../tasks/4.1.md); reviewer Mohamad Amer Altesheh; target 2026-10-25; 2 h.
+One main Trello card contains both the work and its report. Use the bounded topics below as sections in the same report, not separate submissions.
 
-[Individual DOCX report 6.1.4](../tasks/6.1.4.md).
+- [2.4 Research MCP connectors and security boundaries](../tasks/2.4.md); reviewer Mohamad Amer Altesheh.
+- [4.1 Propose connector interfaces and safe data flow](../tasks/4.1.md); reviewer Mohamad Amer Altesheh.
 
-Hares' checkpoints are explicit in his testing package. Sprint 2 engineering/evidence targets November 1; official delivery is November 8. Protect examinations November 2 to 8.
+## Included report and acceptance
+
+Submit one individual DOCX on [the main delivery card](https://trello.com/c/ApcJgdUj). Include the overall product flow, your area, sources, options/recommendation, dependencies, risks and questions. [Report guidance](../REPORT_TEMPLATE.md).
+
+Mohamad Amer Altesheh opens and checks the report; Ferdaws verifies submission. Do not mark planned work or tests as completed.
+
+Sprint 2 engineering and report drafts target November 1; official submission November 8. Protect examinations November 2–8.

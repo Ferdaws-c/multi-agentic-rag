@@ -5,12 +5,15 @@ estimate deadline and safe fixtures; approved contracts and permissions; capacit
 work stays planned backlog until ready.
 
 Done: artifacts exist; acceptance and required real tests pass; evidence and documentation present;
-correct-branch commit and independently reviewed PR; integration reproduced; security verified;
+correct-branch commit and independently reviewed PR where code is changed; integration reproduced
+and security verified where implementation is in scope;
 designated human reviewer accepts. AI cannot mark Done or certify human acceptance.
 
-Gate 1 October 25: four sourced research DOCX reports, selected problem/scope decision, reviewed
-architecture/contracts, WBS/registers, initial SRS and executable retrieval slice. Label retrieval
-accurately if no generation exists.
+Gate 1 October 25: four sourced research DOCX reports explaining the product big picture,
+role proposals, alternatives/recommendations, handoffs, risks and open decisions. Each report is
+submitted and reviewed on its main delivery card. No code, executable demonstration, runtime
+experiment or actual product testing is required for this research milestone, as clarified by the PM.
+The existing setup prototype remains optional background and is not a member's completed work.
 Gate 2 November 8: real integrated source-to-question-to-local-answer with resolving citations,
 independent evidence and reports. Engineering/evidence target November 1; exams remain protected.
 Gate 3 November 15: meaningful agents, required document/database sources, controlled approved web

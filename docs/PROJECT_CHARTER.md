@@ -23,7 +23,9 @@ Nouman/Abdelmagied independently review Amer; Amer reviews Nouman's connectors. 
 manual QA. Each owner remains accountable for understanding their AI-assisted work.
 
 Milestones: October 25, November 8, November 15, November 22, 2026, 23:59 Europe/Istanbul.
-Every sprint has executable evidence and four reports. Sprint 2 substantial engineering is targeted
+Sprint 1 is research only with four individual reports, by the PM's October 24 clarification.
+Executable increments and independent actual product QA are required from Sprint 2. Every member's
+report is included in their main delivery task. Sprint 2 substantial engineering is targeted
 October 26 to November 1. November 2 to 8 is protected examination time. Sprint 3 begins November 9.
 
 Resources: four developers and PM. Actual machine specifications and weekly capacity are unconfirmed.

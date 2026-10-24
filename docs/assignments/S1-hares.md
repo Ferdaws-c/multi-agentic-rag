@@ -1,14 +1,20 @@
 # Sprint 1 Hares Aslami
 
-Validate user needs and test the slice.
+Research User problem, acceptance and QA approach + report.
 
 Deadline 2026-10-25 23:59 Europe/Istanbul. Branch member/hares.
 
-Complete the bounded packages in order. Each link contains a specific copy-ready AI prompt.
+**Current focus: research and one report only.** Explain the big picture and your proposed contribution. Implementation, shell/spike development, benchmarks and actual manual product testing are not required. The existing retrieval prototype is optional background material.
 
-- [2.3 Validate the user problem and scenarios](../tasks/2.3.md); reviewer Ferdaws Qaem; target 2026-10-25; 1 h.
-- [5.1 Prepare tests and manually verify the slice](../tasks/5.1.md); reviewer Muhammad Nouman; target 2026-10-25; 2 h.
+One main Trello card contains both the work and its report. Use the bounded topics below as sections in the same report, not separate submissions.
 
-[Individual DOCX report 6.1.3](../tasks/6.1.3.md).
+- [2.3 Research the user problem and acceptance scenarios](../tasks/2.3.md); reviewer Ferdaws Qaem.
+- [5.1 Research QA and propose future acceptance checks](../tasks/5.1.md); reviewer Muhammad Nouman.
 
-Hares' checkpoints are explicit in his testing package. Sprint 2 engineering/evidence targets November 1; official delivery is November 8. Protect examinations November 2 to 8.
+## Included report and acceptance
+
+Submit one individual DOCX on [the main delivery card](https://trello.com/c/L3oTtiga). Include the overall product flow, your area, sources, options/recommendation, dependencies, risks and questions. [Report guidance](../REPORT_TEMPLATE.md).
+
+Muhammad Nouman opens and checks the report; Ferdaws verifies submission. Do not mark planned work or tests as completed.
+
+Sprint 2 engineering and report drafts target November 1; official submission November 8. Protect examinations November 2–8.

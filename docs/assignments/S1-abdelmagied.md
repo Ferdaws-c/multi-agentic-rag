@@ -1,13 +1,19 @@
 # Sprint 1 Abdelmagied Farhouda
 
-Research UX and sketch the app.
+Research User journey, UX and interface options + report.
 
 Deadline 2026-10-25 23:59 Europe/Istanbul. Branch member/abdelmagied.
 
-Complete the bounded packages in order. Each link contains a specific copy-ready AI prompt.
+**Current focus: research and one report only.** Explain the big picture and your proposed contribution. Implementation, shell/spike development, benchmarks and actual manual product testing are not required. The existing retrieval prototype is optional background material.
 
-- [2.2 Research UX and build a workflow shell](../tasks/2.2.md); reviewer Mohamad Amer Altesheh; target 2026-10-25; 3 h.
+One main Trello card contains both the work and its report. Use the bounded topics below as sections in the same report, not separate submissions.
 
-[Individual DOCX report 6.1.2](../tasks/6.1.2.md).
+- [2.2 Research the user journey and interface options](../tasks/2.2.md); reviewer Mohamad Amer Altesheh.
 
-Hares' checkpoints are explicit in his testing package. Sprint 2 engineering/evidence targets November 1; official delivery is November 8. Protect examinations November 2 to 8.
+## Included report and acceptance
+
+Submit one individual DOCX on [the main delivery card](https://trello.com/c/V3nEjNhf). Include the overall product flow, your area, sources, options/recommendation, dependencies, risks and questions. [Report guidance](../REPORT_TEMPLATE.md).
+
+Mohamad Amer Altesheh opens and checks the report; Ferdaws verifies submission. Do not mark planned work or tests as completed.
+
+Sprint 2 engineering and report drafts target November 1; official submission November 8. Protect examinations November 2–8.

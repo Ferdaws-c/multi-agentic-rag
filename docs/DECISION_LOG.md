@@ -9,6 +9,8 @@
 | D05 | 2026-10-24 | SQLite first database, web disabled by default | Proposed implementation narrowing |
 | D06 | 2026-10-24 | Seed deterministic lexical TXT retrieval only | Setup implementation; human review pending |
 | D07 | 2026-10-24 | Stage foundations on codex/project-foundations | Main merge requires human review |
+| D08 | 2026-10-24 | Merge each individual report into its main delivery task/card; retire 16 standalone report tasks/cards | Explicit PM instruction; report review remains an acceptance condition |
+| D09 | 2026-10-24 | Current research milestone requires research and one DOCX per developer for the shared big picture; no coding, executable increment or product testing | Explicit PM clarification; supersedes earlier Sprint 1 execution requirements; dates and exam protection unchanged |
 
 Change fields: ID requester date problem options affected WBS/requirements effort schedule
 privacy/security impact PM decision reviewer PR and evidence. No AI-authored proposal implies approval.

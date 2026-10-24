@@ -2,8 +2,27 @@
 
 Prepared October 24, 2026. Scope/stack choices remain proposed; human acceptance is pending.
 
+**Current PM amendment:** reporting is included in each main delivery task and its acceptance.
+The 16 standalone report tasks/cards are retired. There are now 25 WBS packages, 16 member/sprint
+delivery cards and four PM gate cards plus the start guide. This sprint has four active research
+cards; Later has 12 future delivery cards. Each developer submits one DOCX on their main card.
+
+Today's research milestone is for shared understanding of the product big picture, role proposals,
+options/recommendations, handoffs, risks and questions. No implementation, runnable shell/spike,
+benchmark or manual product test is required. This overrides the earlier Sprint 1 executable gate.
+Implementation and actual independent product QA remain required from Sprint 2. Dates are unchanged.
+Use the compact [research overview template](templates/RESEARCH_OVERVIEW_TEMPLATE.docx); earlier
+long named templates remain available privately but are superseded for this research milestone.
+
+Read-back after the amendment confirmed 21 open cards: Start here 5, This sprint 4, Later 12,
+and Doing/Review/Done empty. All 16 main delivery descriptions include report submission and
+acceptance. No standalone report card remains open. The former 16 report cards are archived,
+with a redirect to their main task so any historical activity remains recoverable. All 17 checklist
+items on the four research cards were rewritten for research/report review, removing execution
+requirements. The compact DOCX template rendered as one clean page and was visually inspected.
+
 The dedicated Trello board is private and uses six lists: Start here, This sprint, Doing,
-Review, Done and Later. Related WBS packages share concise delivery cards. Every report has its own card;
+Review, Done and Later. Related WBS packages share concise delivery cards. Every report is included in its main card;
 four PM review cards record the official sprint milestones. Detailed instructions and copy-ready
 prompts are linked from the cards to this foundations branch. Exact mappings are in planning/trello-links.json.
 
@@ -37,7 +56,10 @@ reference hardware/capacity, confirm academic institution/course/template and ap
 No private-document online processing has been approved. Full product implementation, reports,
 manual QA, final release and academic submission are future team deliveries, not completed setup.
 
-## Verified publication and consistency audit
+## Initial publication audit before the PM amendment
+
+The counts below record the initial setup, before reporting was merged and the research scope clarified.
+The current counts and scope are stated above; the historical prototype evidence is not a team task.
 
 - Repository: https://github.com/Ferdaws-c/multi-agentic-rag (private, confirmed in Settings).
 - Trello: https://trello.com/b/GAIEsUmr/multi-agenetic-rag (private, confirmed in the board UI).
@@ -69,10 +91,12 @@ manual QA, final release and academic submission are future team deliveries, not
 
 ## Immediate handoff
 
-WBS 1.1 / 3.1 setup is available for review. Amer and Nouman review the proposed contracts,
-retrieval slice and access boundaries independently of the setup author. Hares must execute actual
-manual cases and record versioned evidence. Each developer completes their own research report by
-October 25, 23:59 Europe/Istanbul. Ferdaws accepts or rejects the scope/stack and sprint gate.
+WBS 1.1 / 3.1 setup is available for review. Each developer researches their area and submits one
+readable DOCX on their main card by October 25, 23:59 Europe/Istanbul. The whole team reads the four
+reports; independent reviewers check sources, clarity, feasibility, handoffs and risks. No member
+is required to code, demonstrate the prototype or execute manual product tests for this milestone.
+Ferdaws accepts or rejects scope/stack recommendations and the research gate. Amer and Nouman
+independently review the setup's proposed technical boundaries when the setup PR is reviewed.
 The initial TXT retrieval slice has no answer generation; semantic RAG, agents, full connectors,
 interface, release and final academic submission remain future work. Hardware/model feasibility,
-the one-day Sprint 1 window and the unenforced GitHub rule are the immediate risks.
+the short research window and the unenforced GitHub rule are the immediate risks.

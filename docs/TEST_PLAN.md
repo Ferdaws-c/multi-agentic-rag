@@ -3,6 +3,10 @@
 Planned product checks below are not executed results. Use synthetic authorized fixtures only.
 Seeded TXT spike unit tests are separate from full semantic/agent product evaluation.
 
+PM clarification: Sprint 1 is QA research and proposed cases only, included in the individual
+research DOCX on the main task card. Actual independent product-test execution begins in later
+sprints. No code, prototype demonstration or manual product test is required today.
+
 Freeze 20 answerable synthetic questions, five missing-evidence cases and three conflicting-source
 cases before evaluation. Separate development and evaluation sets. Every emitted citation must map
 to actual retrieved evidence. Proposed support target is 16/20; Hares verifies semantic support.

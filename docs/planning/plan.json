@@ -1,6 +1,6 @@
 {
   "project": "Multi-Agenetic RAG",
-  "version": "0.1-draft",
+  "version": "0.2-pm-research-focus",
   "date": "2026-10-24",
   "timezone": "Europe/Istanbul",
   "approval": "Scope stack and quantitative targets pending PM approval",
@@ -45,7 +45,7 @@
       "start": "2026-10-24",
       "deadline": "2026-10-25",
       "engineering_end": "2026-10-25",
-      "increment": "Executable local passage retrieval with provenance and four sourced research DOCX reports"
+      "increment": "Four individual research DOCX reports explaining the project big picture, role proposals, recommendations and risks; no implementation required"
     },
     {
       "number": 2,
@@ -72,7 +72,7 @@
   "tasks": [
     {
       "id": "2.1",
-      "title": "Research RAG and recommend the stack",
+      "title": "Research RAG architecture and stack options",
       "owner_key": "amer",
       "owner": "Mohamad Amer Altesheh",
       "reviewer_key": "nouman",
@@ -80,27 +80,25 @@
       "sprint": 1,
       "deadline": "2026-10-25",
       "target_date": "2026-10-25",
-      "estimate_hours": 2,
+      "estimate_hours": 2.75,
       "dependencies": [],
       "steps": [
-        "Compare LangGraph LlamaIndex Haystack and related applications using verified primary sources",
-        "Evaluate Ollama and Foundry Local on actual available hardware",
-        "Record embedding model vector store licenses RAM disk offline needs and alternatives",
-        "Recommend a narrow architecture and fallback"
+        "Explain the complete document-to-retrieval-to-answer-to-citation flow in plain language",
+        "Compare feasible local inference, framework, embedding and vector-store options using primary sources",
+        "Recommend a narrow stack and explain hardware assumptions, alternatives and risks"
       ],
       "outputs": [
-        "Individual research DOCX report",
-        "docs/research/AMER_FINDINGS.md",
-        "Architecture diagram and stack recommendation"
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
-        "At least three alternatives have sourced tradeoffs",
-        "Measured hardware facts are separated from assumptions",
-        "Report includes analysis limitations and justified recommendation"
+        "The report explains where agents, retrieval and local generation fit together",
+        "At least two feasible options have sourced tradeoffs; assumptions are explicit",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
-        "Open every cited source",
-        "Run a runtime experiment if weights and hardware are available; otherwise record Not Run"
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
       ],
       "requirements": [
         "FR-001",
@@ -120,15 +118,13 @@
         "docs/contracts/API_DRAFT.md"
       ],
       "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
+        "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
     },
     {
       "id": "3.1",
-      "title": "Review the contract and retrieval slice",
+      "title": "Propose the architecture and interface handoffs",
       "owner_key": "amer",
       "owner": "Mohamad Amer Altesheh",
       "reviewer_key": "nouman",
@@ -136,37 +132,32 @@
       "sprint": 1,
       "deadline": "2026-10-25",
       "target_date": "2026-10-25",
-      "estimate_hours": 2,
+      "estimate_hours": 1,
       "dependencies": [
         "2.1"
       ],
       "steps": [
-        "Run and inspect the seeded lexical TXT retrieval proof of concept",
-        "Agree source answer citation and safe error contracts with Abdelmagied and Nouman",
-        "Capture a repeatable demonstration",
-        "Record semantic retrieval and generation as future work"
+        "Sketch the proposed system and purposeful agent roles in the same research report",
+        "Describe the inputs and outputs between connectors, RAG core, interface and QA",
+        "List decisions and questions for the team before implementation"
       ],
       "outputs": [
-        "Reviewed API contract draft",
-        "Executable retrieval evidence",
-        "Architecture ADR proposal"
+        "Relevant findings and diagram/example in the same individual research DOCX report"
       ],
       "acceptance": [
-        "One command retrieves a real fixture passage with precise locator",
-        "Do not claim lexical retrieval is finished RAG or actual MCP",
-        "Nouman independently reviews Amer"
+        "One simple diagram or flow makes the overall architecture understandable",
+        "Contracts are proposals; no implementation, demonstration or runtime test is required"
       ],
       "tests": [
-        "Run unit tests",
-        "Hares reproduces query and missing evidence",
-        "Validate source locators against original fixture"
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
       ],
       "requirements": [
         "FR-001",
         "FR-004",
         "INT-001"
       ],
-      "category": "Architecture",
+      "category": "Research",
       "status": "Not Started",
       "priority": "Must",
       "branch": "member/amer",
@@ -178,15 +169,13 @@
         "docs/contracts/API_DRAFT.md"
       ],
       "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
+        "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
     },
     {
       "id": "2.2",
-      "title": "Research UX and build a workflow shell",
+      "title": "Research the user journey and interface options",
       "owner_key": "abdelmagied",
       "owner": "Abdelmagied Farhouda",
       "reviewer_key": "amer",
@@ -194,36 +183,32 @@
       "sprint": 1,
       "deadline": "2026-10-25",
       "target_date": "2026-10-25",
-      "estimate_hours": 3,
+      "estimate_hours": 2.75,
       "dependencies": [],
       "steps": [
-        "Compare local web desktop and lightweight Python UI options",
-        "Sketch onboarding source selection chat citations loading and errors",
-        "Build a small shell against the draft contract",
-        "Clearly mark mock responses and document real integration requirements"
+        "Explain the user journey from selecting sources to asking questions and inspecting citations",
+        "Compare feasible local web, desktop and lightweight Python UI options",
+        "Include a simple screen sketch or workflow in the report and recommend an approach"
       ],
       "outputs": [
-        "Individual research DOCX report",
-        "Wireframes",
-        "Runnable interface shell or explicit blocker",
-        "docs/research/FRONTEND_FINDINGS.md"
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
-        "Wireframes cover empty and failure states",
-        "No mock behavior is claimed as integrated backend",
-        "No mobile app is introduced solely from prior experience"
+        "The report covers source selection, answers, citations, loading and errors",
+        "UI proposals and sketches are understandable; a working interface shell is not required",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
-        "Launch shell",
-        "Keyboard walkthrough",
-        "Document mocked interactions"
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
       ],
       "requirements": [
         "FR-007",
         "INT-001",
         "NFR-003"
       ],
-      "category": "UX",
+      "category": "Research",
       "status": "Not Started",
       "priority": "Must",
       "branch": "member/abdelmagied",
@@ -235,15 +220,13 @@
         "docs/contracts/API_DRAFT.md"
       ],
       "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
+        "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
     },
     {
       "id": "2.3",
-      "title": "Validate the user problem and scenarios",
+      "title": "Research the user problem and acceptance scenarios",
       "owner_key": "hares",
       "owner": "Hares Aslami",
       "reviewer_key": "pm",
@@ -251,34 +234,32 @@
       "sprint": 1,
       "deadline": "2026-10-25",
       "target_date": "2026-10-25",
-      "estimate_hours": 1,
+      "estimate_hours": 2.75,
       "dependencies": [],
       "steps": [
-        "Compare student research team-policy and product-support use cases",
-        "Write five user stories with observable acceptance scenarios",
-        "Seek two consenting user observations if feasible",
-        "Clearly distinguish desk research from actual interviews"
+        "Compare student research, team-policy and product-support use cases using desk research",
+        "Recommend a narrow target user and explain why the product would help",
+        "Describe representative user stories and clearly distinguish assumptions from real feedback"
       ],
       "outputs": [
-        "Problem recommendation",
-        "Five user stories",
-        "docs/research/USER_FINDINGS.md"
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
-        "Recommendation covers value data availability privacy and schedule",
-        "No user feedback or interviews are fabricated",
-        "Ferdaws receives a clear scope choice"
+        "The report explains the real problem, value and realistic scope",
+        "No interviews or user feedback are invented; interviews are not required today",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
-        "Trace each story to observable acceptance",
-        "Check against core local-first multi-source requirements"
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
       ],
       "requirements": [
         "FR-001",
         "FR-007",
         "NFR-003"
       ],
-      "category": "QA",
+      "category": "Research",
       "status": "Not Started",
       "priority": "Must",
       "branch": "member/hares",
@@ -290,15 +271,13 @@
         "docs/contracts/API_DRAFT.md"
       ],
       "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
+        "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
     },
     {
       "id": "5.1",
-      "title": "Prepare tests and manually verify the slice",
+      "title": "Research QA and propose future acceptance checks",
       "owner_key": "hares",
       "owner": "Hares Aslami",
       "reviewer_key": "nouman",
@@ -306,29 +285,23 @@
       "sprint": 1,
       "deadline": "2026-10-25",
       "target_date": "2026-10-25",
-      "estimate_hours": 2,
-      "dependencies": [
-        "3.1"
-      ],
+      "estimate_hours": 1,
+      "dependencies": [],
       "steps": [
-        "October 25 12:00 Istanbul checkpoint: five cases and scenarios",
-        "18:00 checkpoint: execute available slice or record exact blocker",
-        "Check matching passage no evidence invalid input and citation locator",
-        "Write QA research analysis and evidence"
+        "Explain how the team will check grounded answers, real citations and insufficient evidence",
+        "Propose five clear happy-path and failure cases for later manual testing",
+        "Record QA risks and the versions or interfaces needed before execution"
       ],
       "outputs": [
-        "Individual research DOCX report",
-        "Initial manual test matrix",
-        "Versioned actual test evidence"
+        "Relevant findings and diagram/example in the same individual research DOCX report"
       ],
       "acceptance": [
-        "Five reproducible cases exist",
-        "Executed cases identify version expected actual evidence and result",
-        "Blocked and Not Run are never marked Pass"
+        "Five proposed cases state expected behavior",
+        "Cases are labelled Planned or Not Run; actual manual product testing starts in a later sprint"
       ],
       "tests": [
-        "Hares performs actual CLI interactions",
-        "Nouman checks reproducibility"
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
       ],
       "requirements": [
         "FR-001",
@@ -336,7 +309,7 @@
         "FR-005",
         "SEC-001"
       ],
-      "category": "QA",
+      "category": "Research",
       "status": "Not Started",
       "priority": "Must",
       "branch": "member/hares",
@@ -348,15 +321,13 @@
         "docs/contracts/API_DRAFT.md"
       ],
       "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
+        "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
     },
     {
       "id": "2.4",
-      "title": "Research connectors and security boundaries",
+      "title": "Research MCP connectors and security boundaries",
       "owner_key": "nouman",
       "owner": "Muhammad Nouman",
       "reviewer_key": "amer",
@@ -364,28 +335,25 @@
       "sprint": 1,
       "deadline": "2026-10-25",
       "target_date": "2026-10-25",
-      "estimate_hours": 2,
+      "estimate_hours": 2.75,
       "dependencies": [],
       "steps": [
-        "Study official MCP specification and SDK",
-        "Compare document extraction database and safe-web approaches",
-        "Draw assets trust boundaries and threat scenarios",
-        "Evaluate licenses and offline constraints"
+        "Explain MCP and MCP-like adapters and their role in the overall architecture",
+        "Compare approaches for PDF, DOCX, TXT, read-only SQLite and optional controlled web retrieval",
+        "Explain offline limits, data permissions, prompt injection and data-leakage risks"
       ],
       "outputs": [
-        "Individual research DOCX report",
-        "Threat model draft",
-        "Connector proposal",
-        "docs/research/INTEGRATION_FINDINGS.md"
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
-        "Actual MCP differs explicitly from MCP-like adapters",
-        "Prompt injection exfiltration unsafe SQL and filesystem risks have proposed controls",
-        "OCR and unsupported formats are accurately identified"
+        "The report distinguishes protocol compatibility from ordinary adapters",
+        "Proposed controls address file, database and network trust boundaries",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
-        "Verify primary references",
-        "Review boundary proposal with Amer"
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
       ],
       "requirements": [
         "SEC-001",
@@ -394,7 +362,7 @@
         "SEC-004",
         "INT-002"
       ],
-      "category": "Security",
+      "category": "Research",
       "status": "Not Started",
       "priority": "Must",
       "branch": "member/nouman",
@@ -406,15 +374,13 @@
         "docs/contracts/API_DRAFT.md"
       ],
       "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
+        "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
     },
     {
       "id": "4.1",
-      "title": "Validate a bounded source connector spike",
+      "title": "Propose connector interfaces and safe data flow",
       "owner_key": "nouman",
       "owner": "Muhammad Nouman",
       "reviewer_key": "amer",
@@ -422,29 +388,25 @@
       "sprint": 1,
       "deadline": "2026-10-25",
       "target_date": "2026-10-25",
-      "estimate_hours": 2,
+      "estimate_hours": 1,
       "dependencies": [
         "2.4"
       ],
       "steps": [
-        "Validate resolved selected-root UTF8 TXT extraction",
-        "Prepare synthetic document and SQLite schema fixtures",
-        "Specify provenance and read-only query interfaces",
-        "Hand negative cases and tested adapter to Amer"
+        "Describe proposed connector inputs, outputs, provenance fields and handoff to the RAG core",
+        "Sketch approved source roots, read-only database access and web opt-in boundaries",
+        "List open decisions and a feasible first implementation for Sprint 2"
       ],
       "outputs": [
-        "Connector spike",
-        "Synthetic fixtures",
-        "Documented handoff"
+        "Relevant findings and diagram/example in the same individual research DOCX report"
       ],
       "acceptance": [
-        "Sources outside the approved root are denied",
-        "No personal datasets are used",
-        "Database proposal disallows model-generated writes"
+        "Connector diagrams or examples are clearly labelled proposals",
+        "No connector code, executable spike or security test execution is required today"
       ],
       "tests": [
-        "Traversal invalid encoding and provenance cases",
-        "Amer reproduces entry point"
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
       ],
       "requirements": [
         "FR-001",
@@ -452,7 +414,7 @@
         "SEC-003",
         "INT-002"
       ],
-      "category": "Integration",
+      "category": "Research",
       "status": "Not Started",
       "priority": "Must",
       "branch": "member/nouman",
@@ -464,11 +426,9 @@
         "docs/contracts/API_DRAFT.md"
       ],
       "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
+        "One individual research DOCX report attached or linked on the main delivery card"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps."
     },
     {
       "id": "4.2",
@@ -480,7 +440,7 @@
       "sprint": 2,
       "deadline": "2026-11-08",
       "target_date": "2026-10-29",
-      "estimate_hours": 7,
+      "estimate_hours": 7.75,
       "dependencies": [
         "3.1",
         "4.1"
@@ -495,12 +455,14 @@
       "outputs": [
         "Local RAG backend",
         "Model dependency inventory and lockfiles",
-        "Core tests and measured experiment"
+        "Core tests and measured experiment",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Real local source yields generated answer with resolving citations",
         "Offline core needs no cloud account after explicit downloads",
-        "Failures produce safe status"
+        "Failures produce safe status",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Known question missing and conflicting evidence",
@@ -542,7 +504,7 @@
       "sprint": 2,
       "deadline": "2026-11-08",
       "target_date": "2026-10-30",
-      "estimate_hours": 8,
+      "estimate_hours": 8.75,
       "dependencies": [
         "3.1",
         "4.1"
@@ -556,12 +518,14 @@
       ],
       "outputs": [
         "Document and SQLite adapters",
-        "Fixtures boundary tests and handoff"
+        "Fixtures boundary tests and handoff",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Three required document formats work with synthetic fixtures",
         "Approved database query returns traceable rows",
-        "Scanned PDF unsupported OCR is explicit"
+        "Scanned PDF unsupported OCR is explicit",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Write ATTACH unsafe PRAGMA and multi-statement denial",
@@ -603,7 +567,7 @@
       "sprint": 2,
       "deadline": "2026-11-08",
       "target_date": "2026-10-31",
-      "estimate_hours": 8,
+      "estimate_hours": 8.75,
       "dependencies": [
         "2.2",
         "3.1"
@@ -618,12 +582,14 @@
       "outputs": [
         "Integrated UI",
         "Frontend lockfile and checks",
-        "Workflow evidence"
+        "Workflow evidence",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "New user can select a real source and receive grounded answer",
         "Mocks do not count as integration",
-        "No local content is uploaded online"
+        "No local content is uploaded online",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Real backend happy path",
@@ -726,7 +692,7 @@
       "sprint": 2,
       "deadline": "2026-11-08",
       "target_date": "2026-11-01",
-      "estimate_hours": 5,
+      "estimate_hours": 5.75,
       "dependencies": [
         "4.2",
         "4.3",
@@ -742,12 +708,14 @@
       "outputs": [
         "Manual matrix",
         "Reproducible defects",
-        "MVP assessment and report evidence"
+        "MVP assessment and report evidence",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Ten cases identify version expected actual evidence and status",
         "Document and SQLite results checked where available",
-        "No mandatory feature work November 2 to 8"
+        "No mandatory feature work November 2 to 8",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Launch source question answer citation workflow",
@@ -789,7 +757,7 @@
       "sprint": 3,
       "deadline": "2026-11-15",
       "target_date": "2026-11-12",
-      "estimate_hours": 8,
+      "estimate_hours": 8.75,
       "dependencies": [
         "4.5"
       ],
@@ -802,12 +770,14 @@
       ],
       "outputs": [
         "Agent pipeline",
-        "Contracts ADR and tests"
+        "Contracts ADR and tests",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Mixed-source query demonstrates at least three distinct purposeful roles",
         "Permission denials and bounded retries are observable",
-        "Nouman independently reviews changes"
+        "Nouman independently reviews changes",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Mixed document/database route",
@@ -849,7 +819,7 @@
       "sprint": 3,
       "deadline": "2026-11-15",
       "target_date": "2026-11-13",
-      "estimate_hours": 7,
+      "estimate_hours": 7.75,
       "dependencies": [
         "4.3",
         "4.5"
@@ -865,13 +835,15 @@
       "outputs": [
         "Connectors",
         "MCP interoperability or deviation record",
-        "Web policy and synthetic negative tests"
+        "Web policy and synthetic negative tests",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Offline mode makes no non-loopback requests",
         "Web is off by default and requires approval",
         "Approved public page yields URL timestamp and actual evidence",
-        "Protocol claims follow real test evidence"
+        "Protocol claims follow real test evidence",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "SSRF IPv4 IPv6 loopback private metadata and redirect cases",
@@ -913,7 +885,7 @@
       "sprint": 3,
       "deadline": "2026-11-15",
       "target_date": "2026-11-13",
-      "estimate_hours": 7,
+      "estimate_hours": 7.75,
       "dependencies": [
         "4.4",
         "4.6"
@@ -927,12 +899,14 @@
       "outputs": [
         "Completed multi-source UI",
         "Citation interactions",
-        "UX integration guide"
+        "UX integration guide",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Each citation traces to exact source locator",
         "Web requires explicit user choice",
-        "Excerpts are escaped"
+        "Excerpts are escaped",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Agent and citation flow",
@@ -974,7 +948,7 @@
       "sprint": 3,
       "deadline": "2026-11-15",
       "target_date": "2026-11-14",
-      "estimate_hours": 5,
+      "estimate_hours": 5.75,
       "dependencies": [
         "4.6",
         "4.7",
@@ -990,12 +964,14 @@
       "outputs": [
         "Exploratory notes",
         "Fifteen integrated cases",
-        "Independent assessment"
+        "Independent assessment",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Actual manual results distinguish Pass Fail Blocked Not Run",
         "Required formats provenance and denied actions covered",
-        "Evidence names commit"
+        "Evidence names commit",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Manual injection unauthorized sources",
@@ -1101,7 +1077,7 @@
       "sprint": 4,
       "deadline": "2026-11-22",
       "target_date": "2026-11-21",
-      "estimate_hours": 7,
+      "estimate_hours": 7.75,
       "dependencies": [
         "4.6",
         "5.3",
@@ -1117,12 +1093,14 @@
       "outputs": [
         "Release candidate",
         "Architecture developer guide",
-        "Setup manifest and draft release notes"
+        "Setup manifest and draft release notes",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Fresh checkout reproduces demo on declared hardware",
         "No production-readiness claim",
-        "Independent reviews and final evidence precede approval"
+        "Independent reviews and final evidence precede approval",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Clean installation and offline demonstration",
@@ -1163,7 +1141,7 @@
       "sprint": 4,
       "deadline": "2026-11-22",
       "target_date": "2026-11-20",
-      "estimate_hours": 7,
+      "estimate_hours": 7.75,
       "dependencies": [
         "4.8",
         "5.3"
@@ -1178,12 +1156,14 @@
       "outputs": [
         "Polished UI",
         "User guide and demo",
-        "Known UX limitations"
+        "Known UX limitations",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "New user finishes core flow without developer assistance",
         "Offline/online behavior clear",
-        "Demo citations resolve"
+        "Demo citations resolve",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Clean-install walkthrough with Hares",
@@ -1223,7 +1203,7 @@
       "sprint": 4,
       "deadline": "2026-11-22",
       "target_date": "2026-11-21",
-      "estimate_hours": 6,
+      "estimate_hours": 6.75,
       "dependencies": [
         "7.1",
         "7.2"
@@ -1238,12 +1218,14 @@
       "outputs": [
         "Final QA report",
         "Case and evidence records",
-        "Defect summary and recommendation"
+        "Defect summary and recommendation",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Every Must has evidence or explicit failing/blocked status",
         "Critical/high unresolved issues are visible",
-        "Exact commit runtime model and hardware recorded"
+        "Exact commit runtime model and hardware recorded",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Manual regression clean install offline and citations",
@@ -1289,7 +1271,7 @@
       "sprint": 4,
       "deadline": "2026-11-22",
       "target_date": "2026-11-21",
-      "estimate_hours": 7,
+      "estimate_hours": 7.75,
       "dependencies": [
         "5.4",
         "7.1"
@@ -1304,13 +1286,15 @@
       "outputs": [
         "Final security report",
         "Final SRS DOCX PDF",
-        "Traceability and standards matrix"
+        "Traceability and standards matrix",
+        "One individual DOCX report, submitted on the same main delivery card"
       ],
       "acceptance": [
         "Official roster IDs only in necessary private academic documents",
         "Applicable published editions verified again",
         "No fabricated compliance or test claims",
-        "PM decision remains human"
+        "PM decision remains human",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
       ],
       "tests": [
         "Security dependency regression",
@@ -1346,859 +1330,6 @@
       "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
     },
     {
-      "id": "6.1.1",
-      "title": "Sprint 1 individual research report",
-      "owner_key": "amer",
-      "owner": "Mohamad Amer Altesheh",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 1,
-      "deadline": "2026-10-25",
-      "target_date": "2026-10-25",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "2.1",
-        "3.1"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/amer",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.1.2",
-      "title": "Sprint 1 individual research report",
-      "owner_key": "abdelmagied",
-      "owner": "Abdelmagied Farhouda",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 1,
-      "deadline": "2026-10-25",
-      "target_date": "2026-10-25",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "2.2"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/abdelmagied",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.1.3",
-      "title": "Sprint 1 individual research report",
-      "owner_key": "hares",
-      "owner": "Hares Aslami",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 1,
-      "deadline": "2026-10-25",
-      "target_date": "2026-10-25",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "2.3",
-        "5.1"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/hares",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.1.4",
-      "title": "Sprint 1 individual research report",
-      "owner_key": "nouman",
-      "owner": "Muhammad Nouman",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 1,
-      "deadline": "2026-10-25",
-      "target_date": "2026-10-25",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "2.4",
-        "4.1"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/nouman",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-1/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.2.1",
-      "title": "Sprint 2 individual work report",
-      "owner_key": "amer",
-      "owner": "Mohamad Amer Altesheh",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 2,
-      "deadline": "2026-11-08",
-      "target_date": "2026-11-01",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "4.2",
-        "4.5"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/amer",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-2/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.2.2",
-      "title": "Sprint 2 individual work report",
-      "owner_key": "abdelmagied",
-      "owner": "Abdelmagied Farhouda",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 2,
-      "deadline": "2026-11-08",
-      "target_date": "2026-11-01",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "4.4"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/abdelmagied",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-2/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.2.3",
-      "title": "Sprint 2 individual work report",
-      "owner_key": "hares",
-      "owner": "Hares Aslami",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 2,
-      "deadline": "2026-11-08",
-      "target_date": "2026-11-01",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "5.2"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/hares",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-2/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.2.4",
-      "title": "Sprint 2 individual work report",
-      "owner_key": "nouman",
-      "owner": "Muhammad Nouman",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 2,
-      "deadline": "2026-11-08",
-      "target_date": "2026-11-01",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "4.3"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/nouman",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-2/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.3.1",
-      "title": "Sprint 3 individual work report",
-      "owner_key": "amer",
-      "owner": "Mohamad Amer Altesheh",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 3,
-      "deadline": "2026-11-15",
-      "target_date": "2026-11-15",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "4.6"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/amer",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-3/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.3.2",
-      "title": "Sprint 3 individual work report",
-      "owner_key": "abdelmagied",
-      "owner": "Abdelmagied Farhouda",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 3,
-      "deadline": "2026-11-15",
-      "target_date": "2026-11-15",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "4.8"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/abdelmagied",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-3/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.3.3",
-      "title": "Sprint 3 individual work report",
-      "owner_key": "hares",
-      "owner": "Hares Aslami",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 3,
-      "deadline": "2026-11-15",
-      "target_date": "2026-11-15",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "5.3"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/hares",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-3/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.3.4",
-      "title": "Sprint 3 individual work report",
-      "owner_key": "nouman",
-      "owner": "Muhammad Nouman",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 3,
-      "deadline": "2026-11-15",
-      "target_date": "2026-11-15",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "4.7",
-        "5.4"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/nouman",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-3/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.4.1",
-      "title": "Sprint 4 individual work report",
-      "owner_key": "amer",
-      "owner": "Mohamad Amer Altesheh",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 4,
-      "deadline": "2026-11-22",
-      "target_date": "2026-11-22",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "7.1"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/amer",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-4/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.4.2",
-      "title": "Sprint 4 individual work report",
-      "owner_key": "abdelmagied",
-      "owner": "Abdelmagied Farhouda",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 4,
-      "deadline": "2026-11-22",
-      "target_date": "2026-11-22",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "7.2"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/abdelmagied",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-4/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.4.3",
-      "title": "Sprint 4 individual work report",
-      "owner_key": "hares",
-      "owner": "Hares Aslami",
-      "reviewer_key": "nouman",
-      "reviewer": "Muhammad Nouman",
-      "sprint": 4,
-      "deadline": "2026-11-22",
-      "target_date": "2026-11-22",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "5.5"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/hares",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-4/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
-      "id": "6.4.4",
-      "title": "Sprint 4 individual work report",
-      "owner_key": "nouman",
-      "owner": "Muhammad Nouman",
-      "reviewer_key": "amer",
-      "reviewer": "Mohamad Amer Altesheh",
-      "sprint": 4,
-      "deadline": "2026-11-22",
-      "target_date": "2026-11-22",
-      "estimate_hours": 0.75,
-      "dependencies": [
-        "5.6"
-      ],
-      "steps": [
-        "Use the DOCX template and official academic identity",
-        "Document actual work findings decisions tests blockers and handoffs",
-        "Add sources and AI usage with independent verification",
-        "Link or attach privately to report card and request review"
-      ],
-      "outputs": [
-        "Individual DOCX report",
-        "Evidence and sources"
-      ],
-      "acceptance": [
-        "All required report sections completed",
-        "Sprint 1 has research analysis not just links",
-        "No fabricated work or tests",
-        "Reviewer opens report and checks evidence"
-      ],
-      "tests": [
-        "Visual layout identity and evidence review",
-        "Ferdaws verifies submission"
-      ],
-      "requirements": [],
-      "category": "Report",
-      "status": "Not Started",
-      "priority": "Must",
-      "branch": "member/nouman",
-      "inputs": [
-        "AGENTS.md",
-        "docs/ARCHITECTURE.md",
-        "docs/WBS.md",
-        "docs/REQUIREMENTS.md",
-        "docs/contracts/API_DRAFT.md"
-      ],
-      "documentation": [
-        "docs/CHANGELOG.md",
-        "docs/reports/sprint-4/",
-        "Task-specific design and test evidence"
-      ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
-    },
-    {
       "id": "1.1",
       "title": "Sprint 1 review approval and retrospective",
       "owner_key": "pm",
@@ -2216,30 +1347,24 @@
         "2.3",
         "5.1",
         "2.4",
-        "4.1",
-        "6.1.1",
-        "6.1.2",
-        "6.1.3",
-        "6.1.4"
+        "4.1"
       ],
       "steps": [
-        "Review executable increment scope risks and four individual reports",
-        "Check independent QA security and peer-review evidence",
-        "Approve reject or conditionally accept with explicit actions",
-        "Record retrospective change decisions and next priorities"
+        "Review four research DOCX reports for the overall product picture and role handoffs",
+        "Compare recommendations, risks and unanswered questions",
+        "Record scope/stack decisions or follow-up research and next sprint priorities"
       ],
       "outputs": [
         "docs/reviews/SPRINT_1.md",
         "Recorded PM decision"
       ],
       "acceptance": [
-        "A working increment is actually demonstrated",
-        "No developer or AI self-certifies approval",
-        "Exam protection and November 22 final date preserved"
+        "Four reports are readable and their sources checked",
+        "Everyone can explain the proposed end-to-end system and their role",
+        "No code, executable increment or manual product test is required for this research milestone"
       ],
       "tests": [
-        "Inspect evidence and requirement coverage",
-        "Hares confirms QA representation"
+        "Open each report and check sources, clarity, assumptions and recommendations"
       ],
       "requirements": [],
       "category": "Management",
@@ -2258,7 +1383,7 @@
         "docs/reports/sprint-1/",
         "Task-specific design and test evidence"
       ],
-      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+      "handoff": "Ferdaws shares decisions and a consolidated direction with the team before Sprint 2 implementation."
     },
     {
       "id": "1.2",
@@ -2276,11 +1401,7 @@
         "4.3",
         "4.4",
         "4.5",
-        "5.2",
-        "6.2.1",
-        "6.2.2",
-        "6.2.3",
-        "6.2.4"
+        "5.2"
       ],
       "steps": [
         "Review executable increment scope risks and four individual reports",
@@ -2336,11 +1457,7 @@
         "4.7",
         "4.8",
         "5.3",
-        "5.4",
-        "6.3.1",
-        "6.3.2",
-        "6.3.3",
-        "6.3.4"
+        "5.4"
       ],
       "steps": [
         "Review executable increment scope risks and four individual reports",
@@ -2395,11 +1512,7 @@
         "7.1",
         "7.2",
         "5.5",
-        "5.6",
-        "6.4.1",
-        "6.4.2",
-        "6.4.3",
-        "6.4.4"
+        "5.6"
       ],
       "steps": [
         "Review executable increment scope risks and four individual reports",
@@ -2768,7 +1881,7 @@
   "delivery_groups": [
     {
       "id": "S1-amer",
-      "title": "Research RAG and demonstrate retrieval",
+      "title": "Research RAG architecture, local models and stack + report",
       "owner_key": "amer",
       "owner": "Mohamad Amer Altesheh",
       "sprint": 1,
@@ -2776,22 +1889,42 @@
       "task_ids": [
         "2.1",
         "3.1"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.1"
+      }
     },
     {
       "id": "S1-abdelmagied",
-      "title": "Research UX and sketch the app",
+      "title": "Research User journey, UX and interface options + report",
       "owner_key": "abdelmagied",
       "owner": "Abdelmagied Farhouda",
       "sprint": 1,
       "deadline": "2026-10-25",
       "task_ids": [
         "2.2"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.2"
+      }
     },
     {
       "id": "S1-hares",
-      "title": "Validate user needs and test the slice",
+      "title": "Research User problem, acceptance and QA approach + report",
       "owner_key": "hares",
       "owner": "Hares Aslami",
       "sprint": 1,
@@ -2799,11 +1932,21 @@
       "task_ids": [
         "2.3",
         "5.1"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.3"
+      }
     },
     {
       "id": "S1-nouman",
-      "title": "Research connectors and secure data access",
+      "title": "Research MCP, connectors and security + report",
       "owner_key": "nouman",
       "owner": "Muhammad Nouman",
       "sprint": 1,
@@ -2811,7 +1954,17 @@
       "task_ids": [
         "2.4",
         "4.1"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.4"
+      }
     },
     {
       "id": "S2-amer",
@@ -2823,7 +1976,17 @@
       "task_ids": [
         "4.2",
         "4.5"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.2"
+      }
     },
     {
       "id": "S2-abdelmagied",
@@ -2834,7 +1997,17 @@
       "deadline": "2026-11-08",
       "task_ids": [
         "4.4"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.4"
+      }
     },
     {
       "id": "S2-hares",
@@ -2845,7 +2018,17 @@
       "deadline": "2026-11-08",
       "task_ids": [
         "5.2"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.2"
+      }
     },
     {
       "id": "S2-nouman",
@@ -2856,7 +2039,17 @@
       "deadline": "2026-11-08",
       "task_ids": [
         "4.3"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.3"
+      }
     },
     {
       "id": "S3-amer",
@@ -2867,7 +2060,17 @@
       "deadline": "2026-11-15",
       "task_ids": [
         "4.6"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.6"
+      }
     },
     {
       "id": "S3-abdelmagied",
@@ -2878,7 +2081,17 @@
       "deadline": "2026-11-15",
       "task_ids": [
         "4.8"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.8"
+      }
     },
     {
       "id": "S3-hares",
@@ -2889,7 +2102,17 @@
       "deadline": "2026-11-15",
       "task_ids": [
         "5.3"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.3"
+      }
     },
     {
       "id": "S3-nouman",
@@ -2901,7 +2124,17 @@
       "task_ids": [
         "4.7",
         "5.4"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.7"
+      }
     },
     {
       "id": "S4-amer",
@@ -2912,7 +2145,17 @@
       "deadline": "2026-11-22",
       "task_ids": [
         "7.1"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "7.1"
+      }
     },
     {
       "id": "S4-abdelmagied",
@@ -2923,7 +2166,17 @@
       "deadline": "2026-11-22",
       "task_ids": [
         "7.2"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "7.2"
+      }
     },
     {
       "id": "S4-hares",
@@ -2934,7 +2187,17 @@
       "deadline": "2026-11-22",
       "task_ids": [
         "5.5"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.5"
+      }
     },
     {
       "id": "S4-nouman",
@@ -2945,7 +2208,17 @@
       "deadline": "2026-11-22",
       "task_ids": [
         "5.6"
-      ]
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.6"
+      }
     }
   ]
 }
