@@ -1,0 +1,28 @@
+digraph Space {
+ graph [rankdir=TB, bgcolor="transparent", pad="0.15", nodesep="0.22", ranksep="0.38", fontname="Arial"];
+ node [shape=box, style="rounded,filled", fillcolor="#EFF4F8", color="#BDD0DD", fontname="Arial", fontsize=11, margin="0.12,0.09"];
+ edge [color="#617C8E", arrowsize=0.65, fontname="Arial", fontsize=9];
+ browser [label="Local browser"];
+ ui [label="Streamlit UI\napp.py",fillcolor="#15374B",fontcolor=white];
+ hist [label="Chat + settings\nSQLite"];
+ ingest [label="Document ingestion\nSix text formats"];
+ workflow [label="Research coordinator\nBounded loop",fillcolor="#D9EEE9"];
+ roles [label="AgentRoles\nPlanner / specialists / evaluator"];
+ writer [label="Answer writer\nGrounding / provenance"];
+ mcp [label="MCP Client / Server\nIn process",fillcolor="#D9EEE9"];
+ retrieval [label="Hybrid retrieval\nrag_core.py"];
+ kb [label="Document index\nSQLite / JSON vectors"];
+ source [label="SourceStore\nQueries / snapshots"];
+ db [label="SQLite copies\nRead-only tools"];
+ web [label="Saved web text\nsources.db"];
+ net [label="Public HTTPS\nExplicit add / refresh",fillcolor="#FFF1DA"];
+ model [label="Foundry native\nChat + embeddings",fillcolor="#E5E4F4"];
+ external [label="External MCP host\nSeparate stdio process",style="rounded,dashed",fillcolor=white];
+ browser->ui;
+ ui->hist; ui->ingest; ui->workflow;
+ ingest->kb; ingest->model;
+ workflow->roles;roles->model; workflow->mcp;workflow->writer;writer->model;
+ mcp->retrieval;retrieval->kb;retrieval->model;
+ mcp->source;source->db;source->web;source->net[label="fetch / refresh"];
+ external->mcp[style=dashed,label="stdio"];
+}

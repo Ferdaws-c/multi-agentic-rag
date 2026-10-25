@@ -1,0 +1,423 @@
+{
+  "path": "Streamlit UI callbacks -> ChatJob -> CancellableChatClient -> real cached models",
+  "prompts_name_sources_or_tools": false,
+  "records": [
+    {
+      "case": "database_inventory",
+      "question": "Which item do we have the most of?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 71.88,
+      "message": {
+        "role": "assistant",
+        "content": "We have the highest number of items with the name \"Motion Sensor\" at 58.",
+        "sources": [
+          {
+            "id": "9df700fdf7124f42809b50957ee06528:AI query:1",
+            "source_type": "database",
+            "filename": "Space_example.sqlite · AI query",
+            "section": "AI query",
+            "content": "item_name = Motion Sensor; total_stock = 58",
+            "excerpt": "item_name = Motion Sensor; total_stock = 58",
+            "source_id": "9df700fdf7124f42809b50957ee06528",
+            "sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+            "queried_at": "2026-10-25T19:20:45.718705+00:00",
+            "truncated": false,
+            "parameters": [],
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 65.7773173750029,
+            "generation": 5.970051499985857,
+            "total": 71.74764029099606
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 52,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 4,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from database.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "database"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine which item we have the most of based on stock levels.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 12650,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "SELECT stock FROM products WHERE category = 'item' ORDER BY stock DESC LIMIT 1;",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: Do not invent a filter from a generic item label. The question did not request the string condition 'item'. Remove that filter and rank the actual rows by the requested quantity.",
+              "round": 1,
+              "decision_source": "system",
+              "status": "error",
+              "elapsed_ms": 20419,
+              "attempted_decision_source": "model"
+            },
+            {
+              "agent": "Source coverage check",
+              "detail": "Required source evidence is still missing: database. Evaluation must request more research.",
+              "round": 1,
+              "decision_source": "rule",
+              "status": "needs_research",
+              "elapsed_ms": 0,
+              "missing_source_types": [
+                "database"
+              ]
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON structure does not contain enough information to determine 'We",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5584,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "item name"
+              ],
+              "followups": [
+                {
+                  "specialist": "database",
+                  "query": "Retrieve details on items stored in our inventory system.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "Retrieve details on items stored in our inventory system.",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "This query retrieves the product with the highest stock level from the inventory",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 20108,
+              "tool": "database_query",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Database tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 8,
+              "tool": "database_query",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null,
+              "executed_sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+              "query_parameters": [],
+              "source_id": "9df700fdf7124f42809b50957ee06528"
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence shows that we have the most stock of Motion Sensors.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 6545,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5970,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "database"
+          ],
+          "warnings": [
+            "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: Do not invent a filter from a generic item label. The question did not request the string condition 'item'. Remove that filter and rank the actual rows by the requested quantity."
+          ],
+          "research_mode": "agentic",
+          "research_rounds": 2,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "degraded",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "unsupported",
+      "question": "Can I use Zone to make video calls?",
+      "passed": false,
+      "failure_reasons": [
+        "Manual review needed: the answer must distinguish an undocumented feature from a confirmed unsupported feature."
+      ],
+      "elapsed_seconds": 31.91,
+      "message": {
+        "role": "assistant",
+        "content": "The provided text does not contain information about video calls.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 30.872975959006,
+            "generation": 0.8963296669826377,
+            "total": 31.769612667005276
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine if Zone supports video calling based on general FAQs",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 12048,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app FAQ - Can I use Zone to make video calls? [FAQ]",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about using Zone app for making video calls",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5643,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app FAQ - Can I use Zone to make video calls?",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 14,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app FAQ - Can I use Zone to make video calls?",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app FAQ - Can I use Zone to make video calls?",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence contains relevant details about Zone being available on both App",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 13147,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 896,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+    "rag_core.py": "50726ec61bd089918d9e6d01bf5b3ebfff414087cea2d146507f4f48d1e290d3",
+    "agent_roles.py": "a27250b07be05b7e25eb4e49fdadb192ab61cb2d342f22fd017aa4c471b6d8c0",
+    "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+  },
+  "passed": 1,
+  "total": 2
+}

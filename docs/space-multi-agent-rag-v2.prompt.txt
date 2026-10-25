@@ -1,0 +1,58 @@
+Use case: infographic-diagram.
+Asset type: a shareable educational presentation image explaining the actually implemented Space multi-agent retrieval augmented generation workflow to beginners.
+Primary request: Create one polished, very legible landscape 16:9 infographic, 3840 by 2160 composition if possible, with exact short labels and unmistakable arrow directions. This is an actual software architecture explanation, with a strong clean information hierarchy, generous whitespace, and precise professional presentation design.
+
+Appearance: warm white background; charcoal typography and thin charcoal connectors; very small cool blue accents only. No purple. Crisp contemporary sans serif, straight-on flat vector-like diagram rendered as a bitmap. Subtle small pictorial line icons are allowed. No decorative fantasy, robots, planets, gradients or 3D. Use large type suitable for sharing on a phone; prioritize labels and workflow over icons.
+
+Title at upper left, very large: "SPACE"
+Subtitle below title: "How multi-agent RAG works"
+Optional small legend at top right: blue dot "AI decisions" and gray dot "Programmed tools & dispatch".
+
+Composition: one left-to-right main flow across the central area, with a clear lower return loop. Arrange seven logical columns with ample padding: question, planner, three researchers, three MCP tools, evidence evaluator, answer writer, final answer. Use a blue-tinted header or small blue accent to distinguish AI role boxes. Tools and the system coordinator have white/gray boxes. The three researchers and three tools form aligned vertical rows. Column headings and card labels must be distinct and must not overlap connectors.
+
+Leftmost question card text:
+"1. Your question"
+Arrow right to a box labeled:
+"2. AI planner"
+The planner chooses the initial research tasks, represented by arrows branching right into all three researcher cards under the column heading:
+"3. AI researchers"
+The three separate role cards are exactly:
+"Document specialist"
+"Database specialist"
+"Web specialist"
+
+To the right, under the column heading:
+"4. MCP tools"
+align each researcher with its matching real tool card. Draw a separate short right-pointing arrow from each researcher into its corresponding tool only:
+Document specialist → "Document search"
+Database specialist → "Read-only SQLite"
+Web specialist → "Saved web pages"
+Small explanatory text directly below "Saved web pages": "Connected public page snapshots"
+These saved snapshots are not whole-internet search. Do not depict web search across the internet.
+
+All three tool outputs merge through an explicit thin right-pointing collection flow labeled "Evidence" into a box with:
+"5. Evidence evaluator"
+"Enough evidence?"
+The evaluator is an AI role that checks whether the gathered facts answer the user's question.
+
+From the evaluator a right-pointing arrow labeled "Enough" goes to:
+"6. Answer writer"
+Then a right-pointing arrow goes to a final output card:
+"Answer + source passages"
+
+The feedback loop must be completely unambiguous:
+From the BOTTOM of the Evidence evaluator box, a downward arrow labeled "Need more" leads to a gray card in the lower whitespace:
+"System coordinator"
+"Follow-up searches"
+The coordinator is PROGRAMMED dispatch, not an additional AI agent.
+From the LEFT of this gray coordinator card, route a long connector LEFT along a lower horizontal lane, then UP into a branch that enters the LEFT sides of the three researcher cards. Put the arrowheads AT THE RESEARCHERS. The return path goes directly to the three researchers and NEVER to the AI planner or question. This represents additional searches chosen after the AI evidence check and dispatched by programmed code. The main initial planner arrows and bottom return loop must not imply the tools call the planner, and no arrows should point backwards on the main flow.
+Use plenty of lower whitespace to route the feedback arrow without crossing text or card interiors.
+
+A compact footer separated by a thin rule has EXACTLY this explanatory copy:
+"Specialized AI roles share one local model. Tools, validation and dispatch are programmed."
+"Research has time, round and tool limits."
+
+Architecture constraints: all AI roles use ONE shared selected local LLM with separate contexts; do not portray different downloaded models or name a model. No added AI agents beyond the planner, three specialists, evaluator, and writer. Tool outputs and validation are programmed, distinct from AI decisions. No CRM, email or cloud services. No accuracy promises, evaluation scores, grade or readiness claims. No watermark. Ensure all text is spelled correctly, all labels are fully readable, and every arrow has the correct direction.
+
+FINAL TARGETED CORRECTION PROMPT (built-in image_gen edit of the generated original):
+Edit this infographic with ONE targeted architectural correction. Preserve the entire composition, size, colors, typography, all text, all cards, and every other arrow exactly. Fix ONLY the follow-up return-loop arrows coming from System coordinator: currently all three upward arrowheads mistakenly terminate at the bottom of the Web specialist card. Erase those three upward arrow stubs. The coordinator's lower horizontal return line must lead to a thin vertical return trunk in the narrow whitespace immediately to the LEFT of the three researcher cards, around x=446 in this image. From that trunk, draw three short RIGHT-pointing arrows, one entering the LEFT edge of Document specialist, one entering the LEFT edge of Database specialist, and one entering the LEFT edge of Web specialist. Have these new arrows enter each card slightly below the existing initial planner arrows so they are distinct. Use the same small cool blue accent for this return loop so any crossing of the existing charcoal initial-planner branch is clearly a crossing, without junction dots. Only put arrowheads at the left edges of the three DIFFERENT researcher cards. The bottom coordinator loop must never end at the planner or question. Keep all tool output arrows, initial planner arrows, and evaluator-to-writer arrows unchanged. Do not change any text, do not add new content, no extra boxes or labels. Correct return direction: coordinator → Document specialist; coordinator → Database specialist; coordinator → Web specialist.

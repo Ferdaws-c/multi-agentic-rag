@@ -1,0 +1,25 @@
+{
+  "source_file_count": 67,
+  "source_files_match_review_snapshot": true,
+  "user_databases_excluded": true,
+  "raw_git_objects_excluded": true,
+  "models_and_virtual_environment_excluded": true,
+  "complete_numbered_reports": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "pdf_pages": 44,
+  "history_limitation": "Commit log only; raw historical private blobs excluded.",
+  "secret_scan_scope": "Bounded pattern scan of selected source and reports; not a guarantee or vulnerability scan."
+}

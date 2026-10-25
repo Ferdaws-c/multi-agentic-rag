@@ -1,0 +1,388 @@
+{
+  "path": "Streamlit UI callbacks -> ChatJob -> CancellableChatClient -> real cached models",
+  "prompts_name_sources_or_tools": false,
+  "records": [
+    {
+      "case": "document_warranty",
+      "question": "How long are the hub and its accessories covered?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing.",
+        "Expected source type was not used."
+      ],
+      "elapsed_seconds": 107.66,
+      "message": {
+        "role": "assistant",
+        "content": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: the length of the warranty coverage; Missing requested source: document. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "metadata": {
+          "status": "insufficient_evidence",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 107.45488737500273,
+            "generation": 0.0,
+            "total": 107.45491987500282
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 50,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from document.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "document"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "To gather information on warranty coverage and setup procedures related to the Q",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 20582,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Search 'FAQ' section of the documentation for warranty details on the SmartHome Hub and its accessories.",
+                  "reason": ""
+                },
+                {
+                  "specialist": "document",
+                  "query": "Search 'Setup Guide' section of the documentation for steps on adding a new smart device to the hub.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the warranty coverage period for the SmartHome Hub and",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9358,
+              "tool": "document_search",
+              "arguments": {
+                "query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              }
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the warranty coverage provided by the SmartHome Hub.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9443,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Search 'Setup Guide' section of the documentation for steps on adding a new smart device to the hub.",
+                "limit": 3,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 22,
+              "tool": "document_search",
+              "arguments": {
+                "query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              },
+              "evidence_count": 5,
+              "retrieval_mode": "scoped_document",
+              "retrieval_query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 958,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Search 'Setup Guide' section of the documentation for steps on adding a new smart device to the hub.",
+                "limit": 3,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              },
+              "evidence_count": 3,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "Search Setup Guide section of the documentation for steps on adding a new smart device to the hub",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "There is insufficient evidence to determine how long the hub and its accessories",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 17491,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [
+                "E1",
+                "E2",
+                "E3",
+                "E4",
+                "E5"
+              ],
+              "missing": [
+                "E9",
+                "E10"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Find documentation on the warranty coverage period for the SmartHome Hub v2.0",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Find documentation on the warranty coverage period for the SmartHome Hub v2.0",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the warranty coverage period for the SmartHome Hub v2.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8552,
+              "tool": "document_search",
+              "arguments": {
+                "query": "warranty SmartHome Hub v2.0 accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 5,
+              "tool": "document_search",
+              "arguments": {
+                "query": "warranty SmartHome Hub v2.0 accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              },
+              "evidence_count": 5,
+              "retrieval_mode": "scoped_document",
+              "retrieval_query": "warranty SmartHome Hub v2.0 accessories",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "There is insufficient evidence to determine how long the hub and its accessories",
+              "round": 2,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 16519,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "E9",
+                "E10"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Find out the duration of the warranty coverage for the SmartHome Hub v2.0 hardware units",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 3,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Find out the duration of the warranty coverage for the SmartHome Hub v2.0 hardware units",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find the specific information about the warranty period related to the Smart-",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8179,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Duration of warranty coverage for SmartHome Hub v2.0",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 3,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 10,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Duration of warranty coverage for SmartHome Hub v2.0",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              },
+              "evidence_count": 5,
+              "retrieval_mode": "scoped_document",
+              "retrieval_query": "Duration of warranty coverage for SmartHome Hub v2.0",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "There is insufficient evidence provided to determine how long the hub and its配件的",
+              "round": 3,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 15886,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "the length of the warranty coverage"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Can you provide more details on the warranty coverage timeline?",
+                  "reason": ""
+                }
+              ]
+            }
+          ],
+          "source_types": [],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 3,
+          "stop_reason": "round_limit",
+          "agentic_status": "degraded",
+          "tool_calls": 6,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "research_workflow.py": "9416645d0ca101b9dde608c34f0897eca97d80767cfd57c8156159c8f7a4fc31",
+    "rag_core.py": "afdf47f48362fc213ce5b78865dc710bb072be38f21968d4059d925bee9a611e",
+    "agent_roles.py": "e84e0a33421d24d5878edadb7e12dad8b070aa765e829410361e350c4835c9bf",
+    "space_mcp.py": "82ff7aec8f49ab63597acf28161dd1345096936dce89219d6f70d1db684edbfb"
+  },
+  "passed": 0,
+  "total": 1
+}

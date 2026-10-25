@@ -1,0 +1,10 @@
+{
+  "status": "Pass",
+  "physical_pages": 2,
+  "extracted_pages": [
+    1,
+    2
+  ],
+  "warnings": [],
+  "fixture": "Generated synthetic PDF; actual pypdf extraction, no mock, no user index write"
+}

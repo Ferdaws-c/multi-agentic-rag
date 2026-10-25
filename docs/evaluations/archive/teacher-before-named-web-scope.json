@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-24T12:25:49.667809+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agentic_evaluation.py": "1333433e159eb95090cc9bfdfcddce3fff3478b52a8cfdc6e5732eb745b9dabb",
+    "agent_roles.py": "34cf7062609cbfcf8641b6461eb2664ae024ee9c243b69ca356c8774f3784216",
+    "agent_sql_validation.py": "1f1420dacc7ff96d00c5719f3c001168f4a3561fd477a860d9074f9332018c49",
+    "research_workflow.py": "5a380ec09023c0544f694d3d53f4a57cd269491933b7b6b16f67e65425be8d82",
+    "space_mcp.py": "68d3f786870d63bc7dca751f2d2756bfef873b7fd22931cb9c22e3990f54bda2",
+    "source_connections.py": "b40c835f1ec263f06c0c3941c663485eb2568208028f8a73757af204eca7879c",
+    "web_sources.py": "a47ddf1ccd345264fc9ce59bcb3735a783e8c5c695007eee0ae87a58624d335d",
+    "rag_core.py": "f4f1bc52a41f465454523d65548fe3ca00f2d68484cb45e833378c8b473594c0",
+    "model_compat.py": "19bc979a675d433155482b89fd75faa611edfb2bf3fba7a427112d96cf529be1",
+    "sdk_utils.py": "5cc6b7bc98f32794fee465c9faf164a9fc256d544efc9848d6393efabec07d0b"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": "https://example.com/",
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "combined_live_sources",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and what the saved Example Domain web page is for. Cite each source.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document",
+        "database",
+        "web"
+      ],
+      "passed": false,
+      "latency_seconds": 76.331,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "**[1] hardware_warranty.txt**\n\n> SmartHome Hub hardware warranty\n> \n> The SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.\n\n**[2] SYNTHETIC_example_products.sqlite · AI query**\n\n> count = 3\n\n**[3] Shipping policy · SYNTHETIC FIXTURE**\n\n> SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n> \n> SmartHome Hub shipping policy\n> Standard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number."
+        },
+        {
+          "check": "three products",
+          "passed": true,
+          "actual": "**[1] hardware_warranty.txt**\n\n> SmartHome Hub hardware warranty\n> \n> The SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.\n\n**[2] SYNTHETIC_example_products.sqlite · AI query**\n\n> count = 3\n\n**[3] Shipping policy · SYNTHETIC FIXTURE**\n\n> SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n> \n> SmartHome Hub shipping policy\n> Standard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number."
+        },
+        {
+          "check": "documentation examples",
+          "passed": false,
+          "actual": "**[1] hardware_warranty.txt**\n\n> SmartHome Hub hardware warranty\n> \n> The SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.\n\n**[2] SYNTHETIC_example_products.sqlite · AI query**\n\n> count = 3\n\n**[3] Shipping policy · SYNTHETIC FIXTURE**\n\n> SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n> \n> SmartHome Hub shipping policy\n> Standard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database",
+            "document",
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web provenance",
+          "passed": false,
+          "actual": "https://example.com/"
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": true,
+          "actual": [
+            "hybrid"
+          ]
+        },
+        {
+          "check": "database evidence establishes total of 3",
+          "passed": true,
+          "actual": [
+            "count = 3"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "extractive",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "**[1] hardware_warranty.txt**\n\n> SmartHome Hub hardware warranty\n> \n> The SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.\n\n**[2] SYNTHETIC_example_products.sqlite · AI query**\n\n> count = 3\n\n**[3] Shipping policy · SYNTHETIC FIXTURE**\n\n> SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n> \n> SmartHome Hub shipping policy\n> Standard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "semantic_score": 0.6230974472217167,
+            "lexical_score": 0.5415435405682275,
+            "rank_score": 0.5594854000319951,
+            "score": 0.5594854000319951,
+            "retrieval_match": "hybrid",
+            "source_type": "document",
+            "retrieval_mode": "hybrid",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          },
+          {
+            "id": "9e9641c1a75d422286854af0d10ff07e:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 3",
+            "excerpt": "count = 3",
+            "source_id": "9e9641c1a75d422286854af0d10ff07e",
+            "sql": "SELECT COUNT(\"id\") AS \"count\" FROM \"products\"",
+            "queried_at": "2026-10-24T12:27:07.990916+00:00",
+            "truncated": false,
+            "parameters": [],
+            "evidence_id": "E2"
+          },
+          {
+            "id": "cffc1fe72b7f4f83a01f4eb12de51cd8:0",
+            "source_type": "web",
+            "source_id": "cffc1fe72b7f4f83a01f4eb12de51cd8",
+            "filename": "Shipping policy · SYNTHETIC FIXTURE",
+            "section": "Shipping policy · SYNTHETIC FIXTURE",
+            "content": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "excerpt": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "url": "https://space-demo.example/shipping",
+            "fetched_at": "2026-10-24T12:26:06.794029+00:00",
+            "truncated": 0,
+            "score": 0.3340928457751575,
+            "lexical_score": 0.3340928457751575,
+            "matched_body_bigrams": 1,
+            "evidence_id": "E3"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "extractive",
+        "timings": {
+          "retrieval": 71.89274787499744,
+          "generation": 4.43755533300282,
+          "total": 76.33042524999473
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 55,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This plan gathers necessary data using different sources while adhering to the Q",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 16061,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Retrieve the hardware warranty details from 'hardware_warranty.txt' and cite the source.",
+                "reason": ""
+              },
+              {
+                "specialist": "database",
+                "query": "Query the 'SYNTHETIC_example_products.sqlite' database table to get the total number of products and cite the source.",
+                "reason": ""
+              },
+              {
+                "specialist": "web",
+                "query": "Fetch the content of the 'Shipping policy · SYNTHETIC FIXTURE' web page from 'https://space-demo.example/shipping' and cite the source.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To retrieve the hardware warranty information from the specified text file",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 7487,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the hardware warranty details from 'hardware_warranty.txt'",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty details from 'hardware_warranty.txt' and cite the source."
+            }
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 13,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "9e9641c1a75d422286854af0d10ff07e"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Counts the number of rows in the 'products' table.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 26546,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "9e9641c1a75d422286854af0d10ff07e",
+              "table": "products",
+              "aggregate": "count",
+              "column": "id",
+              "filters": []
+            }
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "To retrieve the specific information needed from the provided URL while ensuring",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 10485,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Fetch the content of the 'Shipping policy · SYNTHETIC FIXTURE' web page from 'https://space-demo.example/shipping', fetches data from 'Example Domain'",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 22,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Fetch the content of the 'Shipping policy · SYNTHETIC FIXTURE' web page from 'https://space-demo.example/shipping', fetches data from 'Example Domain'",
+              "limit": 1
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": "the content of the Shipping policy · SYNTHETIC FIXTURE from space-demo shipping , fetches data from Example Domain"
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 30,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "9e9641c1a75d422286854af0d10ff07e",
+              "table": "products",
+              "aggregate": "count",
+              "column": "id",
+              "filters": []
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "executed_sql": "SELECT COUNT(\"id\") AS \"count\" FROM \"products\"",
+            "query_parameters": [],
+            "source_id": "9e9641c1a75d422286854af0d10ff07e"
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 958,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the hardware warranty details from 'hardware_warranty.txt'",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty details from 'hardware_warranty.txt' and cite the source."
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "hybrid",
+            "retrieval_query": "the hardware warranty details from hardware warranty"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "All sources provide the requested information.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 10242,
+            "sufficient": true,
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Showing exact source passages; no unsupported generated answer is presented.",
+            "round": 1,
+            "decision_source": "rule",
+            "status": "complete",
+            "elapsed_ms": 4438,
+            "evidence_count": 3
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 5,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "database",
+          "document",
+          "web"
+        ]
+      }
+    }
+  ],
+  "actual_chat_model_id": "qwen2.5-1.5b-instruct-generic-cpu:4",
+  "state": "complete",
+  "summary": {
+    "passed": 0,
+    "failed": 1,
+    "total": 1,
+    "actual_model_decision_steps": 5
+  }
+}

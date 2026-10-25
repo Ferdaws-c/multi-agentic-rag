@@ -1,0 +1,154 @@
+[
+  {
+    "file": "agent_roles.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "agent_sql_validation.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "agentic_evaluation.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "app.py",
+    "change": "Modified",
+    "baseline_definitions": [
+      "open_in_default_app",
+      "clean_source_preview",
+      "load_models",
+      "get_active_models"
+    ]
+  },
+  {
+    "file": "app_styles.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "cancellable_chat.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "chat_history.py",
+    "change": "Modified",
+    "baseline_definitions": [
+      "init_history_db",
+      "get_setting",
+      "set_setting",
+      "create_session",
+      "get_all_sessions",
+      "get_messages",
+      "session_exists",
+      "rename_session",
+      "add_message",
+      "delete_session"
+    ]
+  },
+  {
+    "file": "chat_jobs.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "chat_uploads.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "connections_ui.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "database_evidence.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "feature_grounding.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "ingest.py",
+    "change": "Modified",
+    "baseline_definitions": [
+      "read_txt",
+      "read_pdf",
+      "read_docx",
+      "read_document",
+      "init_database",
+      "remove_document_from_db",
+      "rename_document",
+      "load_and_chunk_documents",
+      "generate_embeddings",
+      "insert_chunks",
+      "print_report",
+      "clear_knowledge_base",
+      "run_ingestion",
+      "main"
+    ]
+  },
+  {
+    "file": "model_compat.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "rag_core.py",
+    "change": "Modified",
+    "baseline_definitions": [
+      "cosine_similarity",
+      "get_top_chunks",
+      "expand_query",
+      "answer_query",
+      "init_models"
+    ]
+  },
+  {
+    "file": "research_workflow.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "sdk_utils.py",
+    "change": "Modified",
+    "baseline_definitions": [
+      "init_sdk",
+      "load_model",
+      "get_process_memory_mb",
+      "unload_all_models",
+      "MemoryMonitor"
+    ]
+  },
+  {
+    "file": "source_connections.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "space_mcp.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  },
+  {
+    "file": "test_suite.py",
+    "change": "Modified",
+    "baseline_definitions": [
+      "run_tests",
+      "print_summary",
+      "main"
+    ]
+  },
+  {
+    "file": "web_sources.py",
+    "change": "Added relative to HEAD",
+    "baseline_definitions": []
+  }
+]

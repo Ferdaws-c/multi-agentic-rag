@@ -1,0 +1,23 @@
+flowchart TB
+  U[Browser on local computer] --> S[Streamlit app.py]
+  S --> H[Chat history and settings SQLite]
+  S --> I[ingest.py document processors]
+  I --> EM[Foundry embedding model]
+  I --> K[knowledge_base.db]
+  S --> W[research_workflow.py bounded coordinator]
+  W --> A[AgentRoles planner specialists evaluator]
+  A --> LM[Foundry local chat model]
+  W --> MC[MCP Client in process]
+  MC --> MS[space_mcp.py MCPServer]
+  MS --> R[rag_core.py document retrieval]
+  R --> K
+  R --> EM
+  MS --> C[SourceStore]
+  C --> D[Managed read-only SQLite copies]
+  C --> P[Saved web text in sources.db]
+  MS --> F[web_refresh]
+  F --> HTTPS[Validated public HTTPS pages]
+  W --> WR[Answer writer and grounding checks]
+  WR --> LM
+  WR --> S
+  X[External MCP host] -. stdio .-> MS

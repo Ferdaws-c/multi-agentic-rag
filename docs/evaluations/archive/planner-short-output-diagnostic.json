@@ -1,0 +1,57 @@
+[
+  {
+    "case": "doc_warranty",
+    "decision": {
+      "tasks": [
+        {
+          "specialist": "document",
+          "query": "Find the warranty period of the SmartHome Hub in the document.",
+          "reason": ""
+        }
+      ],
+      "reason": "Retrieve the warranty period of the SmartHome Hub from the document."
+    },
+    "passed": true,
+    "seconds": 7.53
+  },
+  {
+    "case": "sql_filtered_count",
+    "decision": {
+      "tasks": [
+        {
+          "specialist": "database",
+          "query": "SELECT COUNT(*) FROM `products` WHERE stock > 30;",
+          "reason": ""
+        }
+      ],
+      "reason": "Retrieve product details from the database."
+    },
+    "passed": true,
+    "seconds": 8.12
+  },
+  {
+    "case": "combined_sources",
+    "decision": {
+      "tasks": [
+        {
+          "specialist": "document",
+          "query": "Retrieve the hardware warranty details from the document.",
+          "reason": ""
+        },
+        {
+          "specialist": "database",
+          "query": "Query the total product count from the database.",
+          "reason": ""
+        },
+        {
+          "specialist": "web",
+          "query": "Fetch the standard shipping time from the web page.",
+          "reason": ""
+        }
+      ],
+      "reason": "The original question was too vague."
+    },
+    "passed": true,
+    "seconds": 23.27
+  }
+]

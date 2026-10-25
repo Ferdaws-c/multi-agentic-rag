@@ -1,0 +1,362 @@
+[
+  {
+    "name": "altair",
+    "version": "6.3.0",
+    "metadata_license": "Copyright (c) 2015-2025, Vega-Altair Developers",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "anyio",
+    "version": "4.15.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "certifi",
+    "version": "2026.10.19",
+    "metadata_license": "MPL-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "metadata_license": "MIT-0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.2",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "click",
+    "version": "8.5.0",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "cryptography",
+    "version": "50.0.2",
+    "metadata_license": "Apache-2.0 OR BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "flatbuffers",
+    "version": "25.12.19",
+    "metadata_license": "Apache 2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "foundry-local-sdk",
+    "version": "2.2.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.16.0",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "httpx2",
+    "version": "2.16.0",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "idna",
+    "version": "3.20",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "itsdangerous",
+    "version": "2.2.0",
+    "metadata_license": "Not stated in metadata",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "Jinja2",
+    "version": "3.1.6",
+    "metadata_license": "Not stated in metadata",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "jiter",
+    "version": "0.17.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "lxml",
+    "version": "6.1.3",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "MarkupSafe",
+    "version": "3.0.4",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "mcp",
+    "version": "2.3.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "mcp-types",
+    "version": "2.3.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "narwhals",
+    "version": "2.27.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "numpy",
+    "version": "2.5.4",
+    "metadata_license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "onnxruntime",
+    "version": "1.31.0",
+    "metadata_license": "MIT License",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "onnxruntime-genai-core",
+    "version": "0.18.0",
+    "metadata_license": "Not stated in metadata",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "openai",
+    "version": "3.36.0",
+    "metadata_license": "Apache-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.45.1",
+    "metadata_license": "Apache-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "packaging",
+    "version": "26.3",
+    "metadata_license": "Apache-2.0 OR BSD-2-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pandas",
+    "version": "3.0.6",
+    "metadata_license": "BSD 3-Clause License",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "metadata_license": "MIT-CMU",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pip",
+    "version": "24.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "protobuf",
+    "version": "7.36.2",
+    "metadata_license": "3-Clause BSD License",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "psutil",
+    "version": "7.2.2",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pyarrow",
+    "version": "26.0.0",
+    "metadata_license": "Apache-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pycparser",
+    "version": "3.11",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pydeck",
+    "version": "0.9.3",
+    "metadata_license": "Apache License 2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "pypdf",
+    "version": "6.21.2",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "python-dateutil",
+    "version": "2.9.0.post0",
+    "metadata_license": "Dual License",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "python-docx",
+    "version": "1.2.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.32",
+    "metadata_license": "Apache-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2",
+    "metadata_license": "Apache-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "sniffio",
+    "version": "1.3.1",
+    "metadata_license": "MIT OR Apache-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "sse-starlette",
+    "version": "3.5.0",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "starlette",
+    "version": "1.9.0",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "streamlit",
+    "version": "1.66.1",
+    "metadata_license": "Apache-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.5",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.4",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "metadata_license": "PSF-2.0",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "urllib3",
+    "version": "2.8.0",
+    "metadata_license": "MIT",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.54.0",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  },
+  {
+    "name": "websockets",
+    "version": "17.3",
+    "metadata_license": "BSD-3-Clause",
+    "limitation": "Metadata inventory only; authoritative distribution/model notices and compatibility require review."
+  }
+]

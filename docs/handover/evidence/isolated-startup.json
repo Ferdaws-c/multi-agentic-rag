@@ -1,0 +1,8 @@
+{
+  "status": "Pass",
+  "http_status": 200,
+  "health": "ok",
+  "isolated_copy": true,
+  "models_loaded": false,
+  "limitation": "HTTP readiness only; Streamlit browser session execution is covered by AppTest, not this health endpoint."
+}

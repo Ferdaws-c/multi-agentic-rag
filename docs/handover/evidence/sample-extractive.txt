@@ -1,0 +1,187 @@
+Space public SmartHome Hub sample evaluation
+2026-10-25T21:34:45+03:00
+Mode: extractive; model: none
+
+[01/14] PASS — Hardware warranty
+  Question: How long is the hardware warranty?
+  Scope: public sample documents
+  Expected: answered; 3 years
+  Returned: answered / extractive / 0.04s
+  Evidence: warranty.txt / Limited Hardware Warranty Coverage; troubleshooting.txt / Problem: Hub Runs Hot and Shuts Down
+  Answer: All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.
+          
+          This warranty covers defects in materials and workmanship under normal use conditions.
+          
+          If your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.
+  Timing: retrieval=0.04s, generation=0.00s, total=0.04s
+
+[02/14] PASS — Accessory warranty
+  Question: How long is the accessories warranty?
+  Scope: public sample documents
+  Expected: answered; 90 days
+  Returned: answered / extractive / 0.02s
+  Evidence: warranty.txt / Accessories Warranty; warranty.txt / What the Warranty Does Not Cover
+  Answer: Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.
+          
+          Replacement accessories can be ordered directly from our online store.
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[03/14] PASS — Refund window
+  Question: What is the return and refund policy?
+  Scope: public sample documents
+  Expected: answered; 30 days
+  Returned: answered / extractive / 0.02s
+  Evidence: warranty.txt / Return and Refund Policy
+  Answer: If you are not satisfied with your SmartHome Hub v2.0 purchase, you may return the device within 30 days of purchase for a full refund.
+          
+          The device must be in its original packaging and in unused condition.
+          
+          Returns received after 30 days or in used condition will not be accepted for a refund but may be eligible for warranty service.
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[04/14] PASS — Power adapter ratings
+  Question: What power adapter does the SmartHome Hub use?
+  Scope: specifications.txt
+  Expected: answered; 12V, 2A
+  Returned: answered / extractive / 0.01s
+  Evidence: specifications.txt / Power Supply; specifications.txt / Processor and Memory
+  Answer: The hub uses a 12V DC, 2A power adapter (included in the box).
+          
+          There is no built-in battery.
+          
+          Power consumption under normal load is approximately 8 watts.
+          
+          The device does not support Power over Ethernet (PoE).
+  Timing: retrieval=0.01s, generation=0.00s, total=0.01s
+
+[05/14] PASS — Device limit
+  Question: How many devices can the SmartHome Hub support?
+  Scope: public sample documents
+  Expected: answered; 128 devices
+  Returned: answered / extractive / 0.02s
+  Evidence: faq.txt / How many devices can the SmartHome Hub v2.0 control at once?; faq.txt / Can I use the SmartHome Hub without an internet connection?; troubleshooting.txt / Problem: Hub Runs Hot and Shuts Down
+  Answer: The SmartHome Hub v2.0 supports up to 128 simultaneously connected smart devices across all supported protocols including Zigbee, Z-Wave, and Wi-Fi.
+          
+          Performance may degrade if more than 100 devices are actively reporting sensor data at the same time.
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[06/14] PASS — Factory reset
+  Question: How do I reset the hub to factory settings?
+  Scope: public sample documents
+  Expected: answered; 10 seconds
+  Returned: answered / extractive / 0.02s
+  Evidence: faq.txt / How do I reset the SmartHome Hub v2.0 to factory settings?; faq.txt / What should I do if the hub cannot connect to my Wi-Fi network?
+  Answer: Hold the power button on the back of the device for 10 seconds until the LED ring turns solid red.
+          
+          Release the button and wait 30 seconds for the device to reboot.
+          
+          All paired devices, settings, and network configurations will be erased.
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[07/14] PASS — Offline operation
+  Question: Can I use the hub without an internet connection?
+  Scope: public sample documents
+  Expected: answered; offline or local-only operation
+  Returned: answered / extractive / 0.06s
+  Evidence: faq.txt / Can I use the SmartHome Hub without an internet connection?
+  Answer: Yes.
+          
+          The SmartHome Hub v2.0 supports a local-only mode.
+          
+          All automation rules, schedules, and device controls function entirely offline.
+          
+          An internet connection is only required for remote access via the mobile app when you are away from home, and for firmware updates.
+  Timing: retrieval=0.06s, generation=0.00s, total=0.06s
+
+[08/14] PASS — No Power over Ethernet
+  Question: Does the hub support Power over Ethernet (PoE)?
+  Scope: public sample documents
+  Expected: answered; PoE is not supported
+  Returned: answered / extractive / 0.02s
+  Evidence: specifications.txt / Power Supply
+  Answer: The hub uses a 12V DC, 2A power adapter (included in the box).
+          
+          There is no built-in battery.
+          
+          Power consumption under normal load is approximately 8 watts.
+          
+          The device does not support Power over Ethernet (PoE).
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[09/14] PASS — No built-in battery
+  Question: Does the hub have a built-in battery?
+  Scope: public sample documents
+  Expected: answered; no battery
+  Returned: answered / extractive / 0.03s
+  Evidence: specifications.txt / Power Supply
+  Answer: The hub uses a 12V DC, 2A power adapter (included in the box).
+          
+          There is no built-in battery.
+          
+          Power consumption under normal load is approximately 8 watts.
+          
+          The device does not support Power over Ethernet (PoE).
+  Timing: retrieval=0.03s, generation=0.00s, total=0.03s
+
+[10/14] PASS — Operating temperature
+  Question: What is the operating temperature range?
+  Scope: public sample documents
+  Expected: answered; 0 degrees, 40 degrees
+  Returned: answered / extractive / 0.14s
+  Evidence: specifications.txt / Physical Dimensions and Environment; troubleshooting.txt / Problem: Hub Runs Hot and Shuts Down
+  Answer: Dimensions: 120mm x 120mm x 28mm.
+          
+          Weight: 320 grams including power adapter.
+          
+          Operating temperature range: 0°C to 40°C.
+          
+          Storage temperature range: -20°C to 60°C.
+          
+          The device is rated for indoor use only and is not waterproof or dust-resistant.
+  Timing: retrieval=0.14s, generation=0.00s, total=0.14s
+
+[11/14] PASS — Wi-Fi bands
+  Question: Which Wi-Fi bands does the hub support?
+  Scope: public sample documents
+  Expected: answered; 2.4 GHz, 5 GHz
+  Returned: answered / extractive / 0.02s
+  Evidence: specifications.txt / Wireless Connectivity
+  Answer: The hub supports dual-band Wi-Fi (802.11 a/b/g/n/ac) on both 2.4GHz and 5GHz bands.
+          
+          Indoor Wi-Fi range is approximately 30 meters from the router.
+          
+          It also includes a dedicated Zigbee 3.0 radio and a Z-Wave Plus radio for direct low-power device communication without relying on Wi-Fi.
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[12/14] PASS — Unavailable price
+  Question: What is the current price of Bitcoin?
+  Scope: public sample documents
+  Expected: insufficient_evidence; refusal with no supporting sources
+  Returned: insufficient_evidence / none / 0.02s
+  Evidence: none
+  Answer: I couldn't find enough information in your documents to answer that. Try a more specific question or add a relevant document.
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[13/14] PASS — Unavailable company fact
+  Question: Who is the CEO of Microsoft?
+  Scope: public sample documents
+  Expected: insufficient_evidence; refusal with no supporting sources
+  Returned: insufficient_evidence / none / 0.02s
+  Evidence: none
+  Answer: I couldn't find enough information in your documents to answer that. Try a more specific question or add a relevant document.
+  Timing: retrieval=0.02s, generation=0.00s, total=0.02s
+
+[14/14] PASS — Document-scope assistant help
+  Question: Do you love me?
+  Scope: public sample documents
+  Expected: assistant_help; document assistant guidance
+  Returned: assistant_help / direct / 0.00s
+  Evidence: none
+  Answer: I'm here to help you explore your documents. Ask about a file, or choose a document to summarize.
+  Timing: retrieval=0.00s, generation=0.00s, total=0.00s
+
+Public sample evaluation summary
+Mode: extractive
+Chat model: none; exact-passage retrieval
+Passed: 14/14 | Failed: 0 | Average: 0.03s per question
+This is a small known-fact regression set, not a guarantee of general answer accuracy.

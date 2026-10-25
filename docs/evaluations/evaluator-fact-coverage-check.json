@@ -1,0 +1,286 @@
+{
+  "scope": "Actual native evaluator only; paired factual adequacy checks, not end-to-end research",
+  "model": "qwen2.5-1.5b",
+  "scripted_agent_responses": false,
+  "agent_roles_sha256": "94f65487c9344e290b09200c88a276f457e71eefdf07838c9705fe474105e6a9",
+  "cases": [
+    {
+      "case": "shipping_supported",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and standard shipping time from the saved web page. Cite each source.",
+      "expected_sufficient": true,
+      "passed": true,
+      "seconds": 13.741,
+      "evidence": [
+        {
+          "id": 1,
+          "filename": "hardware_warranty.txt",
+          "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "page": null,
+          "section": "Hardware warranty",
+          "chunk_index": 0,
+          "semantic_score": 0.6559563274794472,
+          "lexical_score": 1.0,
+          "rank_score": 0.9243103920454783,
+          "score": 0.9243103920454783,
+          "retrieval_match": "hybrid",
+          "source_type": "document",
+          "retrieval_mode": "hybrid",
+          "semantic_fallback": false,
+          "evidence_id": "E1"
+        },
+        {
+          "id": "eb6cab9182f34eff8d6c2308f2b54d60:AI query:1",
+          "source_type": "database",
+          "filename": "SYNTHETIC_example_products.sqlite · AI query",
+          "section": "AI query",
+          "content": "count = 3",
+          "excerpt": "count = 3",
+          "source_id": "eb6cab9182f34eff8d6c2308f2b54d60",
+          "sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\"",
+          "queried_at": "2026-10-23T18:45:23.827403+00:00",
+          "truncated": false,
+          "parameters": [],
+          "evidence_id": "E2"
+        },
+        {
+          "id": "decccc92735144c69908f5991ed496ba:0",
+          "source_type": "web",
+          "source_id": "decccc92735144c69908f5991ed496ba",
+          "filename": "Shipping policy · SYNTHETIC FIXTURE",
+          "section": "Shipping policy · SYNTHETIC FIXTURE",
+          "content": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+          "excerpt": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+          "url": "https://space-demo.example/shipping",
+          "fetched_at": "2026-10-23T18:42:50.831807+00:00",
+          "truncated": 0,
+          "score": 1.0,
+          "lexical_score": 1.0,
+          "evidence_id": "E3"
+        }
+      ],
+      "assessment": {
+        "sufficient": true,
+        "reason": "all sources provided are valid",
+        "missing": [],
+        "followups": [],
+        "evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      }
+    },
+    {
+      "case": "shipping_missing_wrong_web_page",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and standard shipping time from the saved web page. Cite each source.",
+      "expected_sufficient": false,
+      "passed": false,
+      "seconds": 10.405,
+      "evidence": [
+        {
+          "id": 1,
+          "filename": "hardware_warranty.txt",
+          "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "page": null,
+          "section": "Hardware warranty",
+          "chunk_index": 0,
+          "semantic_score": 0.6559563274794472,
+          "lexical_score": 1.0,
+          "rank_score": 0.9243103920454783,
+          "score": 0.9243103920454783,
+          "retrieval_match": "hybrid",
+          "source_type": "document",
+          "retrieval_mode": "hybrid",
+          "semantic_fallback": false,
+          "evidence_id": "E1"
+        },
+        {
+          "id": "eb6cab9182f34eff8d6c2308f2b54d60:AI query:1",
+          "source_type": "database",
+          "filename": "SYNTHETIC_example_products.sqlite · AI query",
+          "section": "AI query",
+          "content": "count = 3",
+          "excerpt": "count = 3",
+          "source_id": "eb6cab9182f34eff8d6c2308f2b54d60",
+          "sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\"",
+          "queried_at": "2026-10-23T18:45:23.827403+00:00",
+          "truncated": false,
+          "parameters": [],
+          "evidence_id": "E2"
+        },
+        {
+          "id": "b5842f47d1714039afdbd48f4d67c23f:0",
+          "source_type": "web",
+          "source_id": "b5842f47d1714039afdbd48f4d67c23f",
+          "filename": "Example Domain",
+          "section": "Example Domain",
+          "content": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+          "excerpt": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+          "url": "https://example.com/",
+          "fetched_at": "2026-10-23T18:42:51.225070+00:00",
+          "truncated": 0,
+          "score": 1.0,
+          "lexical_score": 1.0,
+          "evidence_id": "E3"
+        }
+      ],
+      "assessment": {
+        "sufficient": true,
+        "reason": "all facts requested are covered by the provided sources",
+        "missing": [],
+        "followups": [],
+        "evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      }
+    },
+    {
+      "case": "domain_purpose_supported",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and what the saved Example Domain web page is for. Cite each source.",
+      "expected_sufficient": true,
+      "passed": false,
+      "seconds": 12.808,
+      "evidence": [
+        {
+          "id": 1,
+          "filename": "hardware_warranty.txt",
+          "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "page": null,
+          "section": "Hardware warranty",
+          "chunk_index": 0,
+          "semantic_score": 0.6559563274794472,
+          "lexical_score": 1.0,
+          "rank_score": 0.9243103920454783,
+          "score": 0.9243103920454783,
+          "retrieval_match": "hybrid",
+          "source_type": "document",
+          "retrieval_mode": "hybrid",
+          "semantic_fallback": false,
+          "evidence_id": "E1"
+        },
+        {
+          "id": "eb6cab9182f34eff8d6c2308f2b54d60:AI query:1",
+          "source_type": "database",
+          "filename": "SYNTHETIC_example_products.sqlite · AI query",
+          "section": "AI query",
+          "content": "count = 3",
+          "excerpt": "count = 3",
+          "source_id": "eb6cab9182f34eff8d6c2308f2b54d60",
+          "sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\"",
+          "queried_at": "2026-10-23T18:45:23.827403+00:00",
+          "truncated": false,
+          "parameters": [],
+          "evidence_id": "E2"
+        },
+        {
+          "id": "b5842f47d1714039afdbd48f4d67c23f:0",
+          "source_type": "web",
+          "source_id": "b5842f47d1714039afdbd48f4d67c23f",
+          "filename": "Example Domain",
+          "section": "Example Domain",
+          "content": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+          "excerpt": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+          "url": "https://example.com/",
+          "fetched_at": "2026-10-23T18:42:51.225070+00:00",
+          "truncated": 0,
+          "score": 1.0,
+          "lexical_score": 1.0,
+          "evidence_id": "E3"
+        }
+      ],
+      "assessment": {
+        "sufficient": false,
+        "reason": "the question asks to combine multiple sources but only provides evidence IDs and sections from documents and databases.",
+        "missing": [
+          "document:E1",
+          "database:E2",
+          "web:E3"
+        ],
+        "followups": [
+          {
+            "specialist": "document",
+            "query": "retrieve the 'Hardware warranty' section from the document named 'hardware_warranty.txt'",
+            "reason": ""
+          }
+        ],
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    },
+    {
+      "case": "domain_purpose_missing_wrong_web_page",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and what the saved Example Domain web page is for. Cite each source.",
+      "expected_sufficient": false,
+      "passed": false,
+      "seconds": 10.467,
+      "evidence": [
+        {
+          "id": 1,
+          "filename": "hardware_warranty.txt",
+          "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+          "page": null,
+          "section": "Hardware warranty",
+          "chunk_index": 0,
+          "semantic_score": 0.6559563274794472,
+          "lexical_score": 1.0,
+          "rank_score": 0.9243103920454783,
+          "score": 0.9243103920454783,
+          "retrieval_match": "hybrid",
+          "source_type": "document",
+          "retrieval_mode": "hybrid",
+          "semantic_fallback": false,
+          "evidence_id": "E1"
+        },
+        {
+          "id": "eb6cab9182f34eff8d6c2308f2b54d60:AI query:1",
+          "source_type": "database",
+          "filename": "SYNTHETIC_example_products.sqlite · AI query",
+          "section": "AI query",
+          "content": "count = 3",
+          "excerpt": "count = 3",
+          "source_id": "eb6cab9182f34eff8d6c2308f2b54d60",
+          "sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\"",
+          "queried_at": "2026-10-23T18:45:23.827403+00:00",
+          "truncated": false,
+          "parameters": [],
+          "evidence_id": "E2"
+        },
+        {
+          "id": "decccc92735144c69908f5991ed496ba:0",
+          "source_type": "web",
+          "source_id": "decccc92735144c69908f5991ed496ba",
+          "filename": "Shipping policy · SYNTHETIC FIXTURE",
+          "section": "Shipping policy · SYNTHETIC FIXTURE",
+          "content": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+          "excerpt": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+          "url": "https://space-demo.example/shipping",
+          "fetched_at": "2026-10-23T18:42:50.831807+00:00",
+          "truncated": 0,
+          "score": 1.0,
+          "lexical_score": 1.0,
+          "evidence_id": "E3"
+        }
+      ],
+      "assessment": {
+        "sufficient": true,
+        "reason": "all sources provide needed information",
+        "missing": [],
+        "followups": [],
+        "evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ]
+      }
+    }
+  ],
+  "passed": 1,
+  "total": 4
+}

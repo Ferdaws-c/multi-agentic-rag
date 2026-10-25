@@ -1,0 +1,1322 @@
+[
+  {
+    "file": "agent_roles.py",
+    "lines": 731,
+    "definitions": [
+      {
+        "name": "AgentResponseError",
+        "start": 33,
+        "end": 34
+      },
+      {
+        "name": "AgentTask",
+        "start": 38,
+        "end": 41
+      },
+      {
+        "name": "ResearchPlan",
+        "start": 45,
+        "end": 47
+      },
+      {
+        "name": "SpecialistAction",
+        "start": 51,
+        "end": 54
+      },
+      {
+        "name": "EvidenceAssessment",
+        "start": 58,
+        "end": 63
+      },
+      {
+        "name": "_object",
+        "start": 137,
+        "end": 140
+      },
+      {
+        "name": "_text",
+        "start": 143,
+        "end": 146
+      },
+      {
+        "name": "_list",
+        "start": 149,
+        "end": 152
+      },
+      {
+        "name": "_query",
+        "start": 155,
+        "end": 159
+      },
+      {
+        "name": "_available",
+        "start": 162,
+        "end": 166
+      },
+      {
+        "name": "_required_specialists",
+        "start": 169,
+        "end": 173
+      },
+      {
+        "name": "_task",
+        "start": 176,
+        "end": 182
+      },
+      {
+        "name": "_tasks",
+        "start": 185,
+        "end": 189
+      },
+      {
+        "name": "_json_object",
+        "start": 192,
+        "end": 235
+      },
+      {
+        "name": "_source_ids",
+        "start": 238,
+        "end": 241
+      },
+      {
+        "name": "_allowed_tools",
+        "start": 244,
+        "end": 253
+      },
+      {
+        "name": "_aggregate_tables",
+        "start": 256,
+        "end": 269
+      },
+      {
+        "name": "_bounded_scalar",
+        "start": 272,
+        "end": 279
+      },
+      {
+        "name": "_aggregate_arguments",
+        "start": 282,
+        "end": 306
+      },
+      {
+        "name": "_action",
+        "start": 309,
+        "end": 400
+      },
+      {
+        "name": "_catalog_data",
+        "start": 403,
+        "end": 424
+      },
+      {
+        "name": "_specialist_catalog",
+        "start": 427,
+        "end": 435
+      },
+      {
+        "name": "_schema_object",
+        "start": 438,
+        "end": 440
+      },
+      {
+        "name": "_schema_text",
+        "start": 443,
+        "end": 444
+      },
+      {
+        "name": "_schema_task",
+        "start": 447,
+        "end": 449
+      },
+      {
+        "name": "_plan_schema",
+        "start": 452,
+        "end": 461
+      },
+      {
+        "name": "_action_schema",
+        "start": 464,
+        "end": 510
+      },
+      {
+        "name": "_assessment_schema",
+        "start": 513,
+        "end": 539
+      },
+      {
+        "name": "AgentRoles",
+        "start": 542,
+        "end": 731
+      }
+    ]
+  },
+  {
+    "file": "agent_sql_validation.py",
+    "lines": 90,
+    "definitions": [
+      {
+        "name": "validate_limit_literals",
+        "start": 24,
+        "end": 42
+      },
+      {
+        "name": "_quoted_name",
+        "start": 45,
+        "end": 48
+      },
+      {
+        "name": "validate_query_schema",
+        "start": 51,
+        "end": 90
+      }
+    ]
+  },
+  {
+    "file": "agentic_evaluation.py",
+    "lines": 365,
+    "definitions": [
+      {
+        "name": "AgenticCase",
+        "start": 52,
+        "end": 59
+      },
+      {
+        "name": "_cached_models",
+        "start": 83,
+        "end": 108
+      },
+      {
+        "name": "_prepare_workspace",
+        "start": 111,
+        "end": 131
+      },
+      {
+        "name": "check_result",
+        "start": 134,
+        "end": 206
+      },
+      {
+        "name": "_count_condition_matches",
+        "start": 209,
+        "end": 232
+      },
+      {
+        "name": "run_cases",
+        "start": 235,
+        "end": 268
+      },
+      {
+        "name": "main",
+        "start": 271,
+        "end": 361
+      }
+    ]
+  },
+  {
+    "file": "app.py",
+    "lines": 864,
+    "definitions": [
+      {
+        "name": "esc",
+        "start": 51,
+        "end": 52
+      },
+      {
+        "name": "ui",
+        "start": 55,
+        "end": 56
+      },
+      {
+        "name": "size_label",
+        "start": 59,
+        "end": 62
+      },
+      {
+        "name": "quantity",
+        "start": 65,
+        "end": 66
+      },
+      {
+        "name": "clean_title",
+        "start": 69,
+        "end": 70
+      },
+      {
+        "name": "reset_chat",
+        "start": 73,
+        "end": 83
+      },
+      {
+        "name": "go",
+        "start": 86,
+        "end": 88
+      },
+      {
+        "name": "clear_history_search",
+        "start": 91,
+        "end": 92
+      },
+      {
+        "name": "queue_question",
+        "start": 95,
+        "end": 97
+      },
+      {
+        "name": "queue_chat_submission",
+        "start": 100,
+        "end": 108
+      },
+      {
+        "name": "summarize_document",
+        "start": 111,
+        "end": 115
+      },
+      {
+        "name": "save_chat_style",
+        "start": 118,
+        "end": 121
+      },
+      {
+        "name": "save_research_mode",
+        "start": 124,
+        "end": 126
+      },
+      {
+        "name": "embedding_resource",
+        "start": 151,
+        "end": 154
+      },
+      {
+        "name": "chat_resource",
+        "start": 158,
+        "end": 161
+      },
+      {
+        "name": "get_embedding",
+        "start": 164,
+        "end": 169
+      },
+      {
+        "name": "get_chat",
+        "start": 172,
+        "end": 173
+      },
+      {
+        "name": "get_chat_for_model",
+        "start": 176,
+        "end": 182
+      },
+      {
+        "name": "topbar",
+        "start": 185,
+        "end": 191
+      },
+      {
+        "name": "library_items",
+        "start": 194,
+        "end": 198
+      },
+      {
+        "name": "export_chat",
+        "start": 210,
+        "end": 235
+      },
+      {
+        "name": "conversation_dialog",
+        "start": 239,
+        "end": 252
+      },
+      {
+        "name": "safe_document",
+        "start": 255,
+        "end": 261
+      },
+      {
+        "name": "preview_document",
+        "start": 265,
+        "end": 275
+      },
+      {
+        "name": "manage_document",
+        "start": 279,
+        "end": 321
+      },
+      {
+        "name": "evidence_panel",
+        "start": 365,
+        "end": 410
+      },
+      {
+        "name": "sources_dialog",
+        "start": 414,
+        "end": 415
+      },
+      {
+        "name": "show_home",
+        "start": 418,
+        "end": 419
+      },
+      {
+        "name": "starter_actions",
+        "start": 422,
+        "end": 432
+      },
+      {
+        "name": "show_library",
+        "start": 435,
+        "end": 446
+      },
+      {
+        "name": "show_documents",
+        "start": 449,
+        "end": 549
+      },
+      {
+        "name": "show_settings",
+        "start": 552,
+        "end": 604
+      },
+      {
+        "name": "save_reply",
+        "start": 607,
+        "end": 610
+      },
+      {
+        "name": "stop_reply",
+        "start": 613,
+        "end": 616
+      },
+      {
+        "name": "collect_reply",
+        "start": 619,
+        "end": 640
+      },
+      {
+        "name": "reply_progress",
+        "start": 644,
+        "end": 649
+      },
+      {
+        "name": "show_chat",
+        "start": 652,
+        "end": 856
+      }
+    ]
+  },
+  {
+    "file": "app_styles.py",
+    "lines": 347,
+    "definitions": []
+  },
+  {
+    "file": "cancellable_chat.py",
+    "lines": 65,
+    "definitions": [
+      {
+        "name": "CancellableChatClient",
+        "start": 9,
+        "end": 65
+      }
+    ]
+  },
+  {
+    "file": "chat_history.py",
+    "lines": 285,
+    "definitions": [
+      {
+        "name": "init_history_db",
+        "start": 26,
+        "end": 67
+      },
+      {
+        "name": "get_setting",
+        "start": 70,
+        "end": 80
+      },
+      {
+        "name": "set_setting",
+        "start": 83,
+        "end": 95
+      },
+      {
+        "name": "create_session",
+        "start": 101,
+        "end": 122
+      },
+      {
+        "name": "get_all_sessions",
+        "start": 128,
+        "end": 149
+      },
+      {
+        "name": "get_messages",
+        "start": 152,
+        "end": 188
+      },
+      {
+        "name": "session_exists",
+        "start": 191,
+        "end": 198
+      },
+      {
+        "name": "rename_session",
+        "start": 204,
+        "end": 218
+      },
+      {
+        "name": "add_message",
+        "start": 221,
+        "end": 267
+      },
+      {
+        "name": "delete_session",
+        "start": 273,
+        "end": 285
+      }
+    ]
+  },
+  {
+    "file": "chat_jobs.py",
+    "lines": 103,
+    "definitions": [
+      {
+        "name": "ChatCancelled",
+        "start": 11,
+        "end": 12
+      },
+      {
+        "name": "JobSnapshot",
+        "start": 16,
+        "end": 20
+      },
+      {
+        "name": "ChatJob",
+        "start": 23,
+        "end": 103
+      }
+    ]
+  },
+  {
+    "file": "chat_uploads.py",
+    "lines": 47,
+    "definitions": [
+      {
+        "name": "index_attachments",
+        "start": 7,
+        "end": 47
+      }
+    ]
+  },
+  {
+    "file": "connections_ui.py",
+    "lines": 214,
+    "definitions": [
+      {
+        "name": "_saved_at",
+        "start": 16,
+        "end": 26
+      },
+      {
+        "name": "_inclusion",
+        "start": 29,
+        "end": 36
+      },
+      {
+        "name": "_remove",
+        "start": 39,
+        "end": 45
+      },
+      {
+        "name": "show_databases",
+        "start": 48,
+        "end": 95
+      },
+      {
+        "name": "show_web_pages",
+        "start": 98,
+        "end": 135
+      },
+      {
+        "name": "show_mcp_setup",
+        "start": 138,
+        "end": 150
+      },
+      {
+        "name": "show_research_trace",
+        "start": 153,
+        "end": 214
+      }
+    ]
+  },
+  {
+    "file": "database_evidence.py",
+    "lines": 185,
+    "definitions": [
+      {
+        "name": "_unquote",
+        "start": 20,
+        "end": 23
+      },
+      {
+        "name": "numeric_filters",
+        "start": 26,
+        "end": 54
+      },
+      {
+        "name": "requested_filters",
+        "start": 57,
+        "end": 80
+      },
+      {
+        "name": "check_requested_filters",
+        "start": 83,
+        "end": 88
+      },
+      {
+        "name": "writer_source_text",
+        "start": 91,
+        "end": 101
+      },
+      {
+        "name": "result_vocabulary",
+        "start": 104,
+        "end": 119
+      },
+      {
+        "name": "check_database_claims",
+        "start": 122,
+        "end": 162
+      },
+      {
+        "name": "ranking_column",
+        "start": 165,
+        "end": 169
+      },
+      {
+        "name": "check_ranking_answer",
+        "start": 172,
+        "end": 185
+      }
+    ]
+  },
+  {
+    "file": "feature_grounding.py",
+    "lines": 36,
+    "definitions": [
+      {
+        "name": "normalize",
+        "start": 21,
+        "end": 24
+      },
+      {
+        "name": "unsupported_features",
+        "start": 27,
+        "end": 36
+      }
+    ]
+  },
+  {
+    "file": "ingest.py",
+    "lines": 582,
+    "definitions": [
+      {
+        "name": "DocumentReadError",
+        "start": 33,
+        "end": 34
+      },
+      {
+        "name": "_filename",
+        "start": 37,
+        "end": 43
+      },
+      {
+        "name": "document_hash",
+        "start": 46,
+        "end": 56
+      },
+      {
+        "name": "read_txt",
+        "start": 59,
+        "end": 63
+      },
+      {
+        "name": "_pdf_pages",
+        "start": 66,
+        "end": 95
+      },
+      {
+        "name": "read_pdf",
+        "start": 98,
+        "end": 100
+      },
+      {
+        "name": "read_docx",
+        "start": 103,
+        "end": 133
+      },
+      {
+        "name": "read_document",
+        "start": 136,
+        "end": 149
+      },
+      {
+        "name": "read_csv",
+        "start": 152,
+        "end": 167
+      },
+      {
+        "name": "read_json",
+        "start": 170,
+        "end": 178
+      },
+      {
+        "name": "init_database",
+        "start": 181,
+        "end": 201
+      },
+      {
+        "name": "_clear_retrieval_cache",
+        "start": 204,
+        "end": 211
+      },
+      {
+        "name": "remove_document_from_db",
+        "start": 214,
+        "end": 218
+      },
+      {
+        "name": "rename_document",
+        "start": 221,
+        "end": 237
+      },
+      {
+        "name": "_is_heading",
+        "start": 240,
+        "end": 242
+      },
+      {
+        "name": "_sections",
+        "start": 245,
+        "end": 278
+      },
+      {
+        "name": "_split_long_block",
+        "start": 281,
+        "end": 298
+      },
+      {
+        "name": "_overlap",
+        "start": 301,
+        "end": 306
+      },
+      {
+        "name": "_chunk_section",
+        "start": 309,
+        "end": 324
+      },
+      {
+        "name": "_load_documents",
+        "start": 327,
+        "end": 371
+      },
+      {
+        "name": "load_and_chunk_documents",
+        "start": 374,
+        "end": 380
+      },
+      {
+        "name": "generate_embeddings",
+        "start": 383,
+        "end": 415
+      },
+      {
+        "name": "_insert_chunks",
+        "start": 418,
+        "end": 423
+      },
+      {
+        "name": "insert_chunks",
+        "start": 426,
+        "end": 430
+      },
+      {
+        "name": "_memory_ping",
+        "start": 433,
+        "end": 438
+      },
+      {
+        "name": "_report",
+        "start": 441,
+        "end": 447
+      },
+      {
+        "name": "get_library_status",
+        "start": 450,
+        "end": 483
+      },
+      {
+        "name": "clear_knowledge_base",
+        "start": 486,
+        "end": 498
+      },
+      {
+        "name": "run_ingestion",
+        "start": 501,
+        "end": 555
+      },
+      {
+        "name": "print_report",
+        "start": 558,
+        "end": 562
+      },
+      {
+        "name": "main",
+        "start": 565,
+        "end": 578
+      }
+    ]
+  },
+  {
+    "file": "model_compat.py",
+    "lines": 156,
+    "definitions": [
+      {
+        "name": "is_smollm3_model",
+        "start": 28,
+        "end": 33
+      },
+      {
+        "name": "trusted_model_system_prefix",
+        "start": 36,
+        "end": 38
+      },
+      {
+        "name": "model_system_messages",
+        "start": 41,
+        "end": 50
+      },
+      {
+        "name": "compatible_smollm3_template",
+        "start": 53,
+        "end": 63
+      },
+      {
+        "name": "_regular_file",
+        "start": 66,
+        "end": 70
+      },
+      {
+        "name": "_model_template",
+        "start": 73,
+        "end": 86
+      },
+      {
+        "name": "_atomic_write",
+        "start": 89,
+        "end": 107
+      },
+      {
+        "name": "ensure_smollm3_template_compat",
+        "start": 110,
+        "end": 137
+      },
+      {
+        "name": "restore_smollm3_template",
+        "start": 140,
+        "end": 156
+      }
+    ]
+  },
+  {
+    "file": "rag_core.py",
+    "lines": 856,
+    "definitions": [
+      {
+        "name": "_stem",
+        "start": 45,
+        "end": 50
+      },
+      {
+        "name": "_tokens",
+        "start": 53,
+        "end": 54
+      },
+      {
+        "name": "cosine_similarity",
+        "start": 57,
+        "end": 66
+      },
+      {
+        "name": "expand_query",
+        "start": 69,
+        "end": 84
+      },
+      {
+        "name": "_is_overview",
+        "start": 87,
+        "end": 95
+      },
+      {
+        "name": "_normalize_request",
+        "start": 98,
+        "end": 105
+      },
+      {
+        "name": "_read_rows",
+        "start": 108,
+        "end": 124
+      },
+      {
+        "name": "_passages",
+        "start": 127,
+        "end": 170
+      },
+      {
+        "name": "_weights",
+        "start": 173,
+        "end": 175
+      },
+      {
+        "name": "_lexical_score",
+        "start": 178,
+        "end": 185
+      },
+      {
+        "name": "_preflight_result",
+        "start": 197,
+        "end": 200
+      },
+      {
+        "name": "_social_help",
+        "start": 203,
+        "end": 211
+      },
+      {
+        "name": "_named_overview_files",
+        "start": 214,
+        "end": 222
+      },
+      {
+        "name": "_representative_overview_sources",
+        "start": 225,
+        "end": 251
+      },
+      {
+        "name": "_overview_answer",
+        "start": 254,
+        "end": 277
+      },
+      {
+        "name": "preflight_query",
+        "start": 280,
+        "end": 336
+      },
+      {
+        "name": "get_top_chunks",
+        "start": 339,
+        "end": 406
+      },
+      {
+        "name": "_off_topic",
+        "start": 413,
+        "end": 415
+      },
+      {
+        "name": "_evidence",
+        "start": 418,
+        "end": 428
+      },
+      {
+        "name": "_normal_numbers",
+        "start": 431,
+        "end": 432
+      },
+      {
+        "name": "_numeric_claims",
+        "start": 435,
+        "end": 441
+      },
+      {
+        "name": "_contradicts_negation",
+        "start": 444,
+        "end": 462
+      },
+      {
+        "name": "_answers_requested_quantities",
+        "start": 465,
+        "end": 511
+      },
+      {
+        "name": "duration_evidence_groups",
+        "start": 514,
+        "end": 541
+      },
+      {
+        "name": "_grounding_tokens",
+        "start": 544,
+        "end": 563
+      },
+      {
+        "name": "_supported_answer",
+        "start": 566,
+        "end": 600
+      },
+      {
+        "name": "_extractive_answer",
+        "start": 603,
+        "end": 607
+      },
+      {
+        "name": "_clean_answer",
+        "start": 610,
+        "end": 614
+      },
+      {
+        "name": "_short_answer_requested",
+        "start": 617,
+        "end": 618
+      },
+      {
+        "name": "_concise_answer",
+        "start": 621,
+        "end": 638
+      },
+      {
+        "name": "answer_query",
+        "start": 641,
+        "end": 673
+      },
+      {
+        "name": "answer_from_sources",
+        "start": 676,
+        "end": 843
+      },
+      {
+        "name": "init_models",
+        "start": 846,
+        "end": 856
+      }
+    ]
+  },
+  {
+    "file": "research_workflow.py",
+    "lines": 791,
+    "definitions": [
+      {
+        "name": "ResearchTask",
+        "start": 26,
+        "end": 29
+      },
+      {
+        "name": "plan_research",
+        "start": 32,
+        "end": 64
+      },
+      {
+        "name": "_retrieve",
+        "start": 67,
+        "end": 97
+      },
+      {
+        "name": "_evidence_identity",
+        "start": 100,
+        "end": 115
+      },
+      {
+        "name": "review_evidence",
+        "start": 118,
+        "end": 134
+      },
+      {
+        "name": "_classic_answer",
+        "start": 137,
+        "end": 183
+      },
+      {
+        "name": "ResearchLimit",
+        "start": 186,
+        "end": 187
+      },
+      {
+        "name": "_step",
+        "start": 190,
+        "end": 192
+      },
+      {
+        "name": "_required_kinds",
+        "start": 195,
+        "end": 227
+      },
+      {
+        "name": "_freshness_requested",
+        "start": 230,
+        "end": 234
+      },
+      {
+        "name": "_named_web_scope",
+        "start": 237,
+        "end": 304
+      },
+      {
+        "name": "_named_document_scope",
+        "start": 307,
+        "end": 309
+      },
+      {
+        "name": "_named_database_scope",
+        "start": 312,
+        "end": 315
+      },
+      {
+        "name": "_exclusive_document_request",
+        "start": 318,
+        "end": 321
+      },
+      {
+        "name": "_missing_measurement",
+        "start": 324,
+        "end": 330
+      },
+      {
+        "name": "_catalog_matches",
+        "start": 333,
+        "end": 364
+      },
+      {
+        "name": "_empty_research",
+        "start": 367,
+        "end": 369
+      },
+      {
+        "name": "_write_preflight",
+        "start": 372,
+        "end": 380
+      },
+      {
+        "name": "_agentic_research",
+        "start": 383,
+        "end": 677
+      },
+      {
+        "name": "research_answer",
+        "start": 680,
+        "end": 791
+      }
+    ]
+  },
+  {
+    "file": "sdk_utils.py",
+    "lines": 343,
+    "definitions": [
+      {
+        "name": "_cache_directory",
+        "start": 32,
+        "end": 39
+      },
+      {
+        "name": "_free_disk_mb",
+        "start": 42,
+        "end": 46
+      },
+      {
+        "name": "_is_loaded",
+        "start": 49,
+        "end": 53
+      },
+      {
+        "name": "_runtime_details",
+        "start": 56,
+        "end": 65
+      },
+      {
+        "name": "init_sdk",
+        "start": 68,
+        "end": 93
+      },
+      {
+        "name": "load_model",
+        "start": 96,
+        "end": 137
+      },
+      {
+        "name": "get_process_memory_mb",
+        "start": 140,
+        "end": 146
+      },
+      {
+        "name": "_empty_unload_result",
+        "start": 149,
+        "end": 159
+      },
+      {
+        "name": "_unload_locked",
+        "start": 162,
+        "end": 196
+      },
+      {
+        "name": "unload_all_models",
+        "start": 199,
+        "end": 208
+      },
+      {
+        "name": "get_runtime_status",
+        "start": 211,
+        "end": 227
+      },
+      {
+        "name": "MemoryMonitor",
+        "start": 230,
+        "end": 343
+      }
+    ]
+  },
+  {
+    "file": "source_connections.py",
+    "lines": 389,
+    "definitions": [
+      {
+        "name": "evidence_query",
+        "start": 21,
+        "end": 25
+      },
+      {
+        "name": "identifier",
+        "start": 28,
+        "end": 29
+      },
+      {
+        "name": "search_terms",
+        "start": 32,
+        "end": 33
+      },
+      {
+        "name": "rank_sources",
+        "start": 36,
+        "end": 60
+      },
+      {
+        "name": "SourceStore",
+        "start": 63,
+        "end": 377
+      },
+      {
+        "name": "example_database",
+        "start": 380,
+        "end": 389
+      }
+    ]
+  },
+  {
+    "file": "space_mcp.py",
+    "lines": 371,
+    "definitions": [
+      {
+        "name": "AggregateFilter",
+        "start": 39,
+        "end": 53
+      },
+      {
+        "name": "_search_query",
+        "start": 59,
+        "end": 63
+      },
+      {
+        "name": "_retrieval_query",
+        "start": 66,
+        "end": 124
+      },
+      {
+        "name": "_valid_vector",
+        "start": 127,
+        "end": 131
+      },
+      {
+        "name": "_CheckedEmbeddingClient",
+        "start": 134,
+        "end": 158
+      },
+      {
+        "name": "build_server",
+        "start": 161,
+        "end": 357
+      },
+      {
+        "name": "main",
+        "start": 360,
+        "end": 367
+      }
+    ]
+  },
+  {
+    "file": "test_suite.py",
+    "lines": 211,
+    "definitions": [
+      {
+        "name": "EvaluationCase",
+        "start": 30,
+        "end": 35
+      },
+      {
+        "name": "_check_corpus",
+        "start": 56,
+        "end": 73
+      },
+      {
+        "name": "_check_result",
+        "start": 76,
+        "end": 99
+      },
+      {
+        "name": "run_tests",
+        "start": 102,
+        "end": 121
+      },
+      {
+        "name": "_case_report",
+        "start": 124,
+        "end": 148
+      },
+      {
+        "name": "print_summary",
+        "start": 151,
+        "end": 161
+      },
+      {
+        "name": "main",
+        "start": 164,
+        "end": 207
+      }
+    ]
+  },
+  {
+    "file": "web_sources.py",
+    "lines": 161,
+    "definitions": [
+      {
+        "name": "public_url",
+        "start": 18,
+        "end": 34
+      },
+      {
+        "name": "_public_addresses",
+        "start": 37,
+        "end": 41
+      },
+      {
+        "name": "_PinnedHTTPS",
+        "start": 44,
+        "end": 58
+      },
+      {
+        "name": "PageText",
+        "start": 61,
+        "end": 113
+      },
+      {
+        "name": "fetch_page",
+        "start": 116,
+        "end": 161
+      }
+    ]
+  }
+]

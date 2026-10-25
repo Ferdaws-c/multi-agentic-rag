@@ -1,0 +1,36 @@
+[
+  {
+    "check": "filtered_SQL_2",
+    "error": "The agent returned an invalid decision after one repair attempt: SQL does not match the inspected database schema: SQL does not compile against the selected database schema: no such table: SYNTHETIC_example_products.sqlite.products. Actual allowed table names: [\"products\"]. Rebuild SQL from these tables and actual columns, preserving the requested filters. A database filename is not a table.",
+    "passed": false,
+    "seconds": 28.12
+  },
+  {
+    "check": "total_SQL_3",
+    "error": "The agent returned an invalid decision after one repair attempt: sql must be one read-only SELECT or WITH statement without comments.",
+    "passed": false,
+    "seconds": 36.9
+  },
+  {
+    "check": "all_three_evidence",
+    "decision": {
+      "sufficient": true,
+      "reason": "All sources provided by the user match the question.",
+      "missing": [],
+      "followups": [],
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    "passed": true,
+    "seconds": 6.29
+  },
+  {
+    "check": "actual_web_purpose",
+    "error": "Rejected direct purpose evidence EvidenceAssessment(sufficient=False, reason='The source provides no direct evidence about the purpose of the domain.', missing=['The URL provided does not match any existing web pages.', 'No evidence ID was generated due to the lack of matching web page content.'], followups=[AgentTask(specialist='web', query='What is the purpose of this domain?', reason='To understand the intended usage of the domain as per the source information.')], evidence_ids=[])",
+    "passed": false,
+    "seconds": 8.18
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "question": "Use only warranty.txt. What are the warranty durations for the SmartHome Hub hardware and its included accessories? Answer briefly and cite the document.",
+  "passed": true,
+  "path": "app callbacks / ChatJob / CancellableChatClient / cached Qwen",
+  "message": {
+    "role": "assistant",
+    "content": "The SmartHome Hub hardware has a 3-year limited hardware warranty from the original date of purchase. Accessories like the power adapter, Ethernet cable, and mounting bracket come with a 90-day warranty from the original date of purchase.",
+    "sources": [
+      {
+        "id": 60,
+        "filename": "warranty.txt",
+        "content": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+        "excerpt": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+        "page": null,
+        "section": "Limited Hardware Warranty Coverage",
+        "chunk_index": 0,
+        "source_type": "document",
+        "retrieval_mode": "scoped_document",
+        "semantic_fallback": false,
+        "evidence_id": "E1"
+      },
+      {
+        "id": 61,
+        "filename": "warranty.txt",
+        "content": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+        "excerpt": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+        "page": null,
+        "section": "Accessories Warranty",
+        "chunk_index": 1,
+        "source_type": "document",
+        "retrieval_mode": "scoped_document",
+        "semantic_fallback": false,
+        "evidence_id": "E2"
+      }
+    ],
+    "metadata": {
+      "status": "answered",
+      "answer_method": "generated",
+      "timings": {
+        "retrieval": 35.194957125000656,
+        "generation": 5.692449291993398,
+        "total": 40.887479500001064
+      },
+      "answer_kind": "research",
+      "research_trace": [
+        {
+          "agent": "MCP connection",
+          "detail": "Discovered 8 source tools through MCP.",
+          "round": 0,
+          "decision_source": "tool",
+          "status": "complete",
+          "elapsed_ms": 0
+        },
+        {
+          "agent": "MCP source tool",
+          "detail": "MCP tool completed.",
+          "round": 0,
+          "decision_source": "tool",
+          "status": "complete",
+          "elapsed_ms": 52,
+          "tool": "list_sources",
+          "arguments": {},
+          "evidence_count": 0,
+          "retrieval_mode": null,
+          "retrieval_query": null,
+          "source_scope": null,
+          "scoped": null
+        },
+        {
+          "agent": "Source scope",
+          "detail": "Only the document explicitly requested by the user is available to the research agents.",
+          "round": 0,
+          "decision_source": "rule",
+          "status": "complete",
+          "elapsed_ms": 0,
+          "document_names": [
+            "warranty.txt"
+          ]
+        },
+        {
+          "agent": "Research planner",
+          "detail": "Extract specific warranty periods related to the SmartHome Hub and its included/",
+          "round": 1,
+          "decision_source": "model",
+          "status": "complete",
+          "elapsed_ms": 4051,
+          "tasks": [
+            {
+              "specialist": "document",
+              "query": "Retrieve warranty details for the SmartHome Hub and its accessories from 'warranty.txt'.",
+              "reason": ""
+            }
+          ]
+        },
+        {
+          "agent": "Document specialist",
+          "detail": "To find the warranty information related to the SmartHome Hub and its included配件",
+          "round": 1,
+          "decision_source": "model",
+          "status": "complete",
+          "elapsed_ms": 5841,
+          "tool": "document_search",
+          "arguments": {
+            "query": "Retrieve warranty details for the SmartHome Hub and its accessories from 'warranty.txt'",
+            "limit": 3,
+            "document_filter": [
+              "warranty.txt"
+            ],
+            "focus_query": "Retrieve warranty details for the SmartHome Hub and its accessories from 'warranty.txt'."
+          }
+        },
+        {
+          "agent": "Document tool",
+          "detail": "MCP tool completed.",
+          "round": 1,
+          "decision_source": "tool",
+          "status": "complete",
+          "elapsed_ms": 16,
+          "tool": "document_search",
+          "arguments": {
+            "query": "Retrieve warranty details for the SmartHome Hub and its accessories from 'warranty.txt'",
+            "limit": 3,
+            "document_filter": [
+              "warranty.txt"
+            ],
+            "focus_query": "Retrieve warranty details for the SmartHome Hub and its accessories from 'warranty.txt'."
+          },
+          "evidence_count": 5,
+          "retrieval_mode": "scoped_document",
+          "retrieval_query": "warranty details for the SmartHome Hub and its accessories from warranty",
+          "source_scope": null,
+          "scoped": null
+        },
+        {
+          "agent": "Evidence evaluator",
+          "detail": "The evidence includes the warranty periods for both the SmartHome Hub hardware (",
+          "round": 1,
+          "decision_source": "model",
+          "status": "sufficient",
+          "elapsed_ms": 24793,
+          "sufficient": true,
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "missing": [],
+          "followups": []
+        },
+        {
+          "agent": "Answer writer",
+          "detail": "Local AI answer passed grounding checks.",
+          "round": 1,
+          "decision_source": "model",
+          "status": "complete",
+          "elapsed_ms": 5692,
+          "evidence_count": 2
+        }
+      ],
+      "source_types": [
+        "document"
+      ],
+      "warnings": [],
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "stop_reason": "sufficient_evidence",
+      "agentic_status": "complete",
+      "tool_calls": 2,
+      "model": "qwen2.5-1.5b"
+    }
+  },
+  "rendered": true
+}

@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-23T01:30:39.850234+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agent_roles.py": "01bad11fa29de19a75ef5976af194c12d095e01f0d9c33888df50528df434f98",
+    "agent_sql_validation.py": "1f1420dacc7ff96d00c5719f3c001168f4a3561fd477a860d9074f9332018c49",
+    "research_workflow.py": "520c816ca7c01cd2913cbcadf0b35e01f0bff8981c624b764a83384ec28686aa",
+    "space_mcp.py": "4b6017bde63dc00c5af891ddfcf15bc79cb418b6632dd9f7fd443a3faf93be8f",
+    "source_connections.py": "4cab342eca21a1ceb1ad6e70ee3ef98bb08e2504da859125108a585a6c2f204f",
+    "web_sources.py": "a47ddf1ccd345264fc9ce59bcb3735a783e8c5c695007eee0ae87a58624d335d",
+    "rag_core.py": "938a6492532670d67c7249a5490f39ade027326dacab65a8231ed76ebf3e7a9f"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": "https://example.com/",
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "doc_warranty",
+      "question": "What is the SmartHome Hub hardware warranty duration in the document?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document"
+      ],
+      "passed": false,
+      "latency_seconds": 135.684,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": false,
+          "actual": "insufficient_evidence"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "3-year warranty",
+          "passed": false,
+          "actual": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: Warranty duration; Missing requested source: document. Try a more specific question or add a relevant source. See Research steps for the searches attempted."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": false,
+          "actual": "round_limit"
+        },
+        {
+          "check": "requested source types",
+          "passed": false,
+          "actual": []
+        },
+        {
+          "check": "source passages retained",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": false,
+          "actual": []
+        }
+      ],
+      "status": "insufficient_evidence",
+      "answer_method": "none",
+      "research_mode": "agentic",
+      "research_rounds": 3,
+      "agentic_status": "degraded",
+      "stop_reason": "round_limit",
+      "result": {
+        "answer": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: Warranty duration; Missing requested source: document. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "sources": [],
+        "status": "insufficient_evidence",
+        "answer_method": "none",
+        "timings": {
+          "retrieval": 135.68313216599927,
+          "generation": 0.0,
+          "total": 135.6831638750009
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 100,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "The question asks about the SmartHome Hub hardware warranty duration.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 19593,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "SELECT warranty_duration FROM `synthetic_example_products` WHERE product_name = 'SmartHome Hub Hardware Warranty'",
+                "reason": "Find the warranty duration for the SmartHome Hub Hardware Warranty."
+              }
+            ]
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "0a7fb1f159484129948b86d2e1febee9"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: SQL does not match the inspected database schema: SQL does not compile against the selected database schema: no such table: synthetic_example_products. Actual allowed table names: [\"products\"]. Rebuild SQL from these tables and actual columns, preserving the requested filters. A database filename is not a table.",
+            "round": 1,
+            "decision_source": "system",
+            "status": "error",
+            "elapsed_ms": 47148,
+            "attempted_decision_source": "model"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "No specific warranty information found.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 12384,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "Warranty duration",
+              "document"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "SmartHome Hub warranty details",
+                "reason": "Retrieve warranty information directly related to the product."
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "SmartHome Hub warranty details",
+                "reason": "Retrieve warranty information directly related to the product."
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Retrieve warranty information from the specified smart home hub document.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 14678,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub warranty details",
+              "source_id": "0c3a8b14636d4ff5a4184ab77d5d60de"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 25,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub warranty details",
+              "source_id": "0c3a8b14636d4ff5a4184ab77d5d60de"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "No specific warranty information found.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 12611,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "SmartHome Hub warranty duration",
+              "document"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "smarthome hub warranty details",
+                "reason": "Search for warranty information related to smart home hubs."
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 3,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "smarthome hub warranty details",
+                "reason": "Search for warranty information related to smart home hubs."
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Find the warranty period for a smart home hub from the provided URL.",
+            "round": 3,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 16607,
+            "tool": "web_search",
+            "arguments": {
+              "query": "smarthome hub warranty details",
+              "source_id": "0c3a8b14636d4ff5a4184ab77d5d60de"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 3,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 10,
+            "tool": "web_search",
+            "arguments": {
+              "query": "smarthome hub warranty details",
+              "source_id": "0c3a8b14636d4ff5a4184ab77d5d60de"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "No direct evidence found on the smart home hub warranty period.",
+            "round": 3,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 12391,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "Warranty duration",
+              "document"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "SmartHome Hub warranty information",
+                "reason": "To get the specific warranty details."
+              }
+            ]
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 3,
+        "stop_reason": "round_limit",
+        "tool_calls": 4,
+        "agentic_status": "degraded",
+        "answer_kind": "research",
+        "warnings": [
+          "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: SQL does not match the inspected database schema: SQL does not compile against the selected database schema: no such table: synthetic_example_products. Actual allowed table names: [\"products\"]. Rebuild SQL from these tables and actual columns, preserving the requested filters. A database filename is not a table."
+        ],
+        "source_types": []
+      }
+    }
+  ],
+  "state": "running"
+}
