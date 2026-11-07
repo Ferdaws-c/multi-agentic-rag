@@ -1,0 +1,1757 @@
+{
+  "path": "Streamlit UI callbacks -> ChatJob -> CancellableChatClient -> real cached models",
+  "prompts_name_sources_or_tools": false,
+  "records": [
+    {
+      "case": "document_warranty",
+      "question": "How long are the hub and its accessories covered?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing.",
+        "Expected source type was not used."
+      ],
+      "elapsed_seconds": 66.43,
+      "message": {
+        "role": "assistant",
+        "content": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: The requested duration is absent from the selected passages.. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "metadata": {
+          "status": "insufficient_evidence",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 66.22126500000013,
+            "generation": 0.0,
+            "total": 66.2212908329966
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 52,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine the warranty period by querying the website of Example Domain.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9384,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "What is the warranty period for the hub and its accessories on Example Domain? If unavailable, search online using 'hub and accessories' as keywords.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To find information about the warranty period of hubs and their accessories on a",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 7717,
+              "tool": "web_search",
+              "arguments": {
+                "query": "warranty period hub accessories example domain",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 18,
+              "tool": "web_search",
+              "arguments": {
+                "query": "warranty period hub accessories example domain",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "warranty period hub accessories example domain",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence coverage check",
+              "detail": "The requested duration is absent from the selected passages.",
+              "round": 1,
+              "decision_source": "rule",
+              "status": "needs_research",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON contains the necessary details about the duration of the hub's",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5701,
+              "sufficient": true,
+              "accepted": false,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Research planner",
+              "detail": "To gather factual information directly from the web related to the warranty of h",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9350,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "What is the warranty period on hubs and accessories?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about the warranty period on hubs and their accessories",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8758,
+              "tool": "web_search",
+              "arguments": {
+                "query": "warranty period on hubs and accessories",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 21,
+              "tool": "web_search",
+              "arguments": {
+                "query": "warranty period on hubs and accessories",
+                "limit": 1
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "warranty period on hubs and accessories",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence coverage check",
+              "detail": "The requested duration is absent from the selected passages.",
+              "round": 2,
+              "decision_source": "rule",
+              "status": "needs_research",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON contains the necessary details to determine how long the hub's",
+              "round": 2,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 6049,
+              "sufficient": true,
+              "accepted": false,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine the warranty period by querying the web.",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 10533,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "What is the warranty period on hubs and accessories?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about the warranty period on hubs and their accessories",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8208,
+              "tool": "web_search",
+              "arguments": {
+                "query": "warranty period on hubs and accessories",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Research limits",
+              "detail": "Skipped an identical tool action already attempted.",
+              "round": 3,
+              "decision_source": "system",
+              "status": "skipped",
+              "elapsed_ms": 0,
+              "tool": "web_search",
+              "arguments": {
+                "query": "warranty period on hubs and accessories",
+                "limit": 1
+              }
+            }
+          ],
+          "source_types": [],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 3,
+          "stop_reason": "no_progress",
+          "agentic_status": "degraded",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "document_power",
+      "question": "What power adapter does the hub need?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 36.55,
+      "message": {
+        "role": "assistant",
+        "content": "The hub needs a 12V DC, 2A power adapter included with the box. There is no built-in battery.",
+        "sources": [
+          {
+            "id": 52,
+            "filename": "specifications.txt",
+            "content": "The hub uses a 12V DC, 2A power adapter (included in the box).\n\nThere is no built-in battery.\n\nPower consumption under normal load is approximately 8 watts.\n\nThe device does not support Power over Ethernet (PoE).",
+            "excerpt": "The hub uses a 12V DC, 2A power adapter (included in the box).\n\nThere is no built-in battery.\n\nPower consumption under normal load is approximately 8 watts.\n\nThe device does not support Power over Ethernet (PoE).",
+            "page": null,
+            "section": "Power Supply",
+            "chunk_index": 3,
+            "semantic_score": 0.6286579295254052,
+            "lexical_score": 1.0,
+            "rank_score": 0.8438834749972599,
+            "score": 0.8438834749972599,
+            "retrieval_match": "hybrid",
+            "source_type": "document",
+            "retrieval_mode": "hybrid",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 32.962020416001906,
+            "generation": 3.4680442079989007,
+            "total": 36.430358916011755
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "To gather information directly from the source about the specific power adapter.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8481,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Find out what power adapter the hub requires on the website Example Domain.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To gather information about the power adapter required by a hub from the Example",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 7396,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Find out what power adapter the hub needs on the website Example Domain."
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 15,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Find out what power adapter the hub needs on the website Example Domain."
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "Find out what power adapter the hub needs on the website Example Domain",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON lacks necessary details for determining what power adapter the",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5460,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "hub"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Find information about the power requirements of hubs",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Find information about the power requirements of hubs",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information on what power adapter a hub needs",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5146,
+              "tool": "document_search",
+              "arguments": {
+                "query": "power adapter for hub",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "Find information about the power requirements of hubs"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 734,
+              "tool": "document_search",
+              "arguments": {
+                "query": "power adapter for hub",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "Find information about the power requirements of hubs"
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "power adapter for hub",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The document specifies that the hub uses a 12V DC, 2A power adapter.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 5708,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 3468,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "document"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 2,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "database_count",
+      "question": "How many of our products have more than 30 in stock?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing."
+      ],
+      "elapsed_seconds": 45.38,
+      "message": {
+        "role": "assistant",
+        "content": "I found source passages, but couldn't generate a verified answer from them. Try again or open Sources to inspect the evidence.",
+        "sources": [
+          {
+            "id": "9df700fdf7124f42809b50957ee06528:AI query:1",
+            "source_type": "database",
+            "filename": "Space_example.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 2",
+            "excerpt": "count = 2",
+            "source_id": "9df700fdf7124f42809b50957ee06528",
+            "sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\" WHERE \"stock\" >= ?",
+            "queried_at": "2026-10-24T14:56:55.701216+00:00",
+            "truncated": false,
+            "parameters": [
+              30
+            ],
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "generation_unavailable",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 38.54319470800692,
+            "generation": 6.700103583003511,
+            "total": 45.243595207997714
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This task will provide the necessary SQL query to retrieve the required data.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9519,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Retrieve product inventory levels from the 'Space_example.sqlite' database table named 'products'. Filter by quantity > 30 and count the results.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find out how many items have a quantity greater than 30",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8619,
+              "tool": "web_search",
+              "arguments": {
+                "query": "retrieve product inventory levels from 'Space_example.sqlite' table named 'products', filter by quantity > 30, count results",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 30,
+              "tool": "web_search",
+              "arguments": {
+                "query": "retrieve product inventory levels from 'Space_example.sqlite' table named 'products', filter by quantity > 30, count results",
+                "limit": 1
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "product inventory levels from Space example.sqlite table products , filter by quantity > 30, count results",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON lacks necessary details for answering the question.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5115,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "product names",
+                "stock levels"
+              ],
+              "followups": [
+                {
+                  "specialist": "database",
+                  "query": "Retrieve product names and current stock levels.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "Retrieve product names and current stock levels.",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 9,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "This query retrieves the number of products with stock greater than 30.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9787,
+              "tool": "database_aggregate",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "table": "products",
+                "aggregate": "count",
+                "column": "name",
+                "filters": [
+                  {
+                    "column": "stock",
+                    "operator": ">=",
+                    "value": 30
+                  }
+                ]
+              }
+            },
+            {
+              "agent": "Database tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 9,
+              "tool": "database_aggregate",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "table": "products",
+                "aggregate": "count",
+                "column": "name",
+                "filters": [
+                  {
+                    "column": "stock",
+                    "operator": ">=",
+                    "value": 30
+                  }
+                ]
+              },
+              "evidence_count": 1,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null,
+              "executed_sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\" WHERE \"stock\" >= ?",
+              "query_parameters": [
+                30
+              ],
+              "source_id": "9df700fdf7124f42809b50957ee06528"
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The SQL query provided matches exactly with the requested information.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 5430,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "The local writer could not produce a verified answer. Source passages are available separately.",
+              "round": 2,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 6700,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "database"
+          ],
+          "warnings": [
+            "The local writer could not produce a supported answer after two attempts."
+          ],
+          "generation_note": "The local writer could not produce a supported answer after two attempts.",
+          "research_mode": "agentic",
+          "research_rounds": 2,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "degraded",
+          "tool_calls": 4,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "database_inventory",
+      "question": "Which item do we have the most of?",
+      "passed": false,
+      "failure_reasons": [
+        "Expected factual coverage was missing.",
+        "Expected source type was not used."
+      ],
+      "elapsed_seconds": 35.75,
+      "message": {
+        "role": "assistant",
+        "content": "We have the most of the data layer in MCP, particularly the set of primitives, as it is considered the most interesting part for developers. This includes the basic functionality provided by tools like file operations, API calls, and database queries.",
+        "sources": [
+          {
+            "id": "5a29f33b7f2c4c5283c7b209591dcaa7:4",
+            "source_type": "web",
+            "source_id": "5a29f33b7f2c4c5283c7b209591dcaa7",
+            "filename": "Architecture overview - Model Context Protocol",
+            "section": "Architecture overview - Model Context Protocol",
+            "content": "A core part of MCP is defining the schema and semantics between MCP clients and MCP servers. Developers will likely find the data layer — in particular, the set of primitives — to be the most interesting part of MCP. It is the part of MCP that defines the ways developers can share context from MCP servers to MCP clients.\nMCP uses JSON-RPC 2.0 as its underlying RPC protocol. Client and servers send requests to each other and respond accordingly. Notifications can be used when no response is required.\n\n​\n\nStatelessness and discovery\n\nMCP is a . Every request carries the protocol version and the relevant to that request in its _meta field, so the server can process each request on its own. Clients should also identify themselves in the same field unless configured not to. Servers advertise their supported versions and capabilities through the mandatory server/discover request, which clients may send before any other request. Detailed information can be found in the specification, and the example showcases the per-request metadata and the discovery sequence.\n\n​\n\nPrimitives\n\nMCP primitives are the most important concept within MCP. They define what clients and servers can offer each other. These primitives specify the types of contextual information that can be shared with AI applications and the range of actions that can be performed.\nMCP defines three core primitives that servers can expose:\n\nTools: Executable functions that AI applications can invoke to perform actions (e.g., file operations, API calls, database queries)",
+            "excerpt": "A core part of MCP is defining the schema and semantics between MCP clients and MCP servers. Developers will likely find the data layer — in particular, the set of primitives — to be the most interesting part of MCP. It is the part of MCP that defines the ways developers can share context from MCP servers to MCP clients.\nMCP uses JSON-RPC 2.0 as its underlying RPC protocol. Client and servers send requests to each other and respond accordingly. Notifications can be used when no response is required.\n\n​\n\nStatelessness and discovery\n\nMCP is a . Every request carries the protocol version and the relevant to that request in its _meta field, so the server can process each request on its own. Clients should also identify themselves in the same field unless configured not to. Servers advertise their supported versions and capabilities through the mandatory server/discover request, which clients may send before any other request. Detailed information can be found in the specification, and the example showcases the per-request metadata and the discovery sequence.\n\n​\n\nPrimitives\n\nMCP primitives are the most important concept within MCP. They define what clients and servers can offer each other. These primitives specify the types of contextual information that can be shared with AI applications and the range of actions that can be performed.\nMCP defines three core primitives that servers can expose:\n\nTools: Executable functions that AI applications can invoke to perform actions (e.g., file operations, API calls, database queries)",
+            "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+            "fetched_at": "2026-10-22T17:26:35.946166+00:00",
+            "truncated": 0,
+            "score": 0.3804396742715734,
+            "lexical_score": 0.3804396742715734,
+            "matched_body_bigrams": 0,
+            "retrieval_mode": "lexical",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 28.747118915998726,
+            "generation": 6.870825959005742,
+            "total": 35.618225958009134
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "To gather details about the product offered by Example Domain and check if the '",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 10232,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "What does Example Domain offer? What items do they provide? Is there any documentation on their website? If so, what can be found on it? Does the space example.sqlite database contain information related to these items?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To find out which items Example Domain provides and if there is any document on",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8843,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Example Domain offers items",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 21,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Example Domain offers items",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "Example Domain offers items",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON contains multiple pieces of information related to the topic.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 9633,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 6871,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 2,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "web_zone",
+      "question": "What's Zone? What would I use it for?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing.",
+        "Expected source type was not used.",
+        "An unrelated website was cited."
+      ],
+      "elapsed_seconds": 45.08,
+      "message": {
+        "role": "assistant",
+        "content": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: zone. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "metadata": {
+          "status": "insufficient_evidence",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 44.943153000000166,
+            "generation": 0.0,
+            "total": 44.94317279099778
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "To gather information about Zone from Example Domain.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8959,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Search 'Zone' on Example Domain and provide links to related pages.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To find information about what Zone is and potential uses.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 7044,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 16,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone",
+                "limit": 1
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "Zone",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON structure does not contain any factual claims related to 'Zone",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5516,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "zone"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Define 'Zone' as used by various organizations",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Define 'Zone' as used by various organizations",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find a definition of 'Zone' from various documents",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5665,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Define 'Zone' as used by various organizations",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "Define 'Zone' as used by various organizations"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 730,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Define 'Zone' as used by various organizations",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "Define 'Zone' as used by various organizations"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "Define Zone as used by various organizations",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON structure does not contain any factual claims related to 'Zone",
+              "round": 2,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5263,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "zone"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Retrieve information about what 'Zone' refers to",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 3,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Retrieve information about what 'Zone' refers to",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find out what 'Zone' means and potential uses from available documents",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5538,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Retrieve information about what 'Zone' refers to",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "Retrieve information about what 'Zone' refers to"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 3,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 997,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Retrieve information about what 'Zone' refers to",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "Retrieve information about what 'Zone' refers to"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "information about what Zone refers to",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON structure does not contain any factual claims related to 'Zone",
+              "round": 3,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5190,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "zone"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Retrieve information about what 'Zone' refers to",
+                  "reason": ""
+                }
+              ]
+            }
+          ],
+          "source_types": [],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 3,
+          "stop_reason": "round_limit",
+          "agentic_status": "degraded",
+          "tool_calls": 4,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "web_zone_followup",
+      "question": "Will it alert me when someone gets home?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing.",
+        "Expected source type was not used.",
+        "An unrelated website was cited."
+      ],
+      "elapsed_seconds": 57.16,
+      "message": {
+        "role": "assistant",
+        "content": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: _. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "metadata": {
+          "status": "insufficient_evidence",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 56.98224470799323,
+            "generation": 0.0,
+            "total": 56.98226612499275
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This search will provide details on how the Zone app communicates with contacts'",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 11030,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app alerts on people getting home\n\nA feature that sends notifications to users' devices when their contacts arrive at home.\n\n[Reason] The question asks specifically about the functionality of the Zone app related to",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To find information about whether the Zone app will send alerts when a contact's",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 7967,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app alerts on people getting home",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 15,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app alerts on people getting home",
+                "limit": 1
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "Zone app alerts on people getting home",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The question does not provide enough context to determine if the system will be",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 6225,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "the specifics of the system's functionality related to alerts for people getting home"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "What features does the system have that would trigger an alert based on whether someone is at home?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "What features does the system have that would trigger an alert based on whether someone is at home?",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about features of the system that could trigger alerts based",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5569,
+              "tool": "document_search",
+              "arguments": {
+                "query": "features for alerts triggered by people getting home",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt"
+                ],
+                "focus_query": "What features does the system have that would trigger an alert based on whether someone is at home?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 689,
+              "tool": "document_search",
+              "arguments": {
+                "query": "features for alerts triggered by people getting home",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt"
+                ],
+                "focus_query": "What features does the system have that would trigger an alert based on whether someone is at home?"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "features for alerts triggered by people getting home",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The question asks about alerts related to people getting home but the provided `",
+              "round": 2,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 8374,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "alerts"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "What types of alerts can be triggered by untrusted input data?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 3,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "What types of alerts can be triggered by untrusted input data?",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about alerts triggered by untrusted input data",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8527,
+              "tool": "document_search",
+              "arguments": {
+                "query": "alerts triggered by untrusted input data",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What types of alerts can be triggered by untrusted input data?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 3,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 1767,
+              "tool": "document_search",
+              "arguments": {
+                "query": "alerts triggered by untrusted input data",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What types of alerts can be triggered by untrusted input data?"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "alerts triggered by untrusted input data",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The question does not provide enough context to determine if the system will be",
+              "round": 3,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 6792,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "_"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Does the document mention anything about alerts for people getting home?",
+                  "reason": ""
+                }
+              ]
+            }
+          ],
+          "source_types": [],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 3,
+          "stop_reason": "round_limit",
+          "agentic_status": "degraded",
+          "tool_calls": 4,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "web_zone_arabic",
+      "question": "هل أقدر أشوف تنقلات عائلتي خلال اليوم في زون؟",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing.",
+        "Expected source type was not used.",
+        "An unrelated website was cited."
+      ],
+      "elapsed_seconds": 53.1,
+      "message": {
+        "role": "assistant",
+        "content": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: information. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "metadata": {
+          "status": "insufficient_evidence",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 52.956392959007644,
+            "generation": 0.0,
+            "total": 52.95644308401097
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "الأساس هو الحصول على معلومات حول التحويلات اليومية لعائلتك في التطبيق Zon.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 11390,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "أضف ترقيم للبيانات في جدول التحويلات لعائلتك في زون يوم اليوم الحالي.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about transferring contact lists to a Zon app on the current",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 8514,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app transfer family contacts today",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 22,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app transfer family contacts today",
+                "limit": 1
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "Zone app transfer family contacts today",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The question asks about family movements during the day on Zoon, but there is no",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 6618,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "Zoon"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "What is Zoon? Is it a place where people can move around?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "What is Zoon? Is it a place where people can move around?",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "Search for information about Zoon related to moving family members within the US",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 6934,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Zoon",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What is Zoon? Is it a place where people can move around?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 629,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Zoon",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What is Zoon? Is it a place where people can move around?"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "Zoon",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The question does not provide enough context about what 'UNTRUSTED INPUT DATA' (",
+              "round": 2,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 6118,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "What is UNTRUSTED INPUT DATA?"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Please define UNTRUSTED INPUT DATA.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 3,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Please define UNTRUSTED INPUT DATA.",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about family transfers within a zone.",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5387,
+              "tool": "document_search",
+              "arguments": {
+                "query": "نقلات عائلة",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt"
+                ],
+                "focus_query": "Please define UNTRUSTED INPUT DATA."
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 3,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 787,
+              "tool": "document_search",
+              "arguments": {
+                "query": "نقلات عائلة",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt"
+                ],
+                "focus_query": "Please define UNTRUSTED INPUT DATA."
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "نقلات عائلة",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The question asks about family movements during the day on Zoon, but there is no",
+              "round": 3,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 6525,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "information"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "What is the meaning of 'Zoon'?",
+                  "reason": ""
+                }
+              ]
+            }
+          ],
+          "source_types": [],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 3,
+          "stop_reason": "round_limit",
+          "agentic_status": "degraded",
+          "tool_calls": 4,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "research_workflow.py": "bc7fae5f8e41f4b22087125047e41d7272234776daeda5bd7a4449b7c07c8730",
+    "rag_core.py": "98eaafdbad06e3c6524dde58a2a504e8f5ffc4de12dd0fbe0b9cb5d557673c1a",
+    "agent_roles.py": "339fe867b87eaa351a5479bac0c56ca718be483e824e7a7f83271bae3481f4fa",
+    "space_mcp.py": "d0fdb3c90bb25c1b631cad6190244806587f91262072632d1feb482fac478a75"
+  },
+  "passed": 1,
+  "total": 7
+}

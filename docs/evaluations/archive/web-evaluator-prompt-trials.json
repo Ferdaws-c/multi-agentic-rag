@@ -1,0 +1,82 @@
+[
+  {
+    "variant": "title-prefixed",
+    "decision": {
+      "sufficient": false,
+      "reason": "The source URL provided is not a web page but an external link.",
+      "missing": [
+        "web"
+      ],
+      "followups": [
+        {
+          "specialist": "web",
+          "query": "What is the purpose of this example domain?",
+          "reason": "The question asks about the intended use of the domain."
+        }
+      ],
+      "evidence_ids": []
+    },
+    "passed": false,
+    "seconds": 5.17
+  },
+  {
+    "variant": "short-question",
+    "decision": {
+      "sufficient": false,
+      "reason": "The source URL provided does not contain information about the purpose of the 'X",
+      "missing": [
+        "true"
+      ],
+      "followups": [
+        {
+          "specialist": "web",
+          "query": "Is Example Domain related to any particular field?",
+          "reason": "To understand the context of Example Domain usage."
+        }
+      ],
+      "evidence_ids": []
+    },
+    "passed": false,
+    "seconds": 6.78
+  },
+  {
+    "variant": "simple-prompt",
+    "decision": {
+      "sufficient": false,
+      "reason": "The source provides no specific name for the domain.",
+      "missing": [
+        "name"
+      ],
+      "followups": [
+        {
+          "specialist": "web",
+          "query": "What does this domain serve?",
+          "reason": "To understand the purpose of the domain from the fetched information."
+        }
+      ],
+      "evidence_ids": []
+    },
+    "passed": false,
+    "seconds": 7.05
+  },
+  {
+    "variant": "simple-plus-title",
+    "decision": {
+      "sufficient": false,
+      "reason": "No information provided to fill in the blank.",
+      "missing": [
+        "name"
+      ],
+      "followups": [
+        {
+          "specialist": "web",
+          "query": "What does this domain represent?",
+          "reason": "The question asks about the purpose of the domain."
+        }
+      ],
+      "evidence_ids": []
+    },
+    "passed": false,
+    "seconds": 7.06
+  }
+]

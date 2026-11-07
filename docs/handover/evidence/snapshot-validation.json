@@ -1,0 +1,13 @@
+{
+  "source_files_verified": 67,
+  "snapshot_changed_files": [],
+  "source_references_checked": 202,
+  "invalid_references": [],
+  "all_13_numbered_documents_present": true,
+  "original_user_databases_match_initial_sha256": {
+    "chat_history.db": true,
+    "knowledge_base.db": true
+  },
+  "final_snapshot_regressions": "357 passed in 19.452 seconds",
+  "limitations": "Snapshot matches captured files; original source concurrently evolved. Line validity alone is not proof of claim."
+}

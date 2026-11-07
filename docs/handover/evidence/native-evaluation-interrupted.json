@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-25T18:34:46.529324+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agentic_evaluation.py": "1333433e159eb95090cc9bfdfcddce3fff3478b52a8cfdc6e5732eb745b9dabb",
+    "agent_roles.py": "949cb9a313165f2b3951412d9bef92cccf16ed51119e2ae83fd1ab87cd0e67db",
+    "agent_sql_validation.py": "1f1420dacc7ff96d00c5719f3c001168f4a3561fd477a860d9074f9332018c49",
+    "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+    "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff",
+    "source_connections.py": "659d8229e5d5ccb98555f5b4437256070416a0e21b86d3b241a95cba29a09673",
+    "web_sources.py": "a47ddf1ccd345264fc9ce59bcb3735a783e8c5c695007eee0ae87a58624d335d",
+    "rag_core.py": "4e4867b272ee172a3f098820ef7c38603df924040d265119b99d5f0d1d3d0eec",
+    "model_compat.py": "19bc979a675d433155482b89fd75faa611edfb2bf3fba7a427112d96cf529be1",
+    "sdk_utils.py": "5cc6b7bc98f32794fee465c9faf164a9fc256d544efc9848d6393efabec07d0b"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180.0,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": null,
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "doc_warranty",
+      "question": "What is the SmartHome Hub hardware warranty duration in the document?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document"
+      ],
+      "passed": false,
+      "latency_seconds": 52.771,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware warranty lasts for 3 years from the original purchase date."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "document"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": false,
+          "actual": [
+            "scoped_document"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "The SmartHome Hub hardware warranty lasts for 3 years from the original purchase date.",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 44.00744145800127,
+          "generation": 8.75147583297803,
+          "total": 52.77102650000597
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 198,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 7,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "8d060ced3d1047b4a4dacbb467dab459"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "To obtain the specific information on the SmartHome Hub hardware warranty period",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 20098,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Retrieve the 'Hardware warranty' topic from the `hardware_warranty.txt' document.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To find the specific information about the SmartHome Hub's hardware warranty.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 10157,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Hardware warranty in smarthome hub",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "What is the SmartHome Hub hardware warranty duration in the document?"
+            }
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 34,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Hardware warranty in smarthome hub",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "What is the SmartHome Hub hardware warranty duration in the document?"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "scoped_document",
+            "retrieval_query": "Hardware warranty in smarthome hub",
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The SmartHome Hub hardware warranty duration of '3 years' is directly stated in",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 13319,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 8751,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "document"
+        ]
+      }
+    }
+  ],
+  "actual_chat_model_id": "qwen2.5-1.5b-instruct-generic-cpu:4",
+  "state": "running"
+}

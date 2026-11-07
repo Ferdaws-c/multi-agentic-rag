@@ -1,0 +1,30 @@
+ M .gitignore
+ M README.md
+ M app.py
+ M chat_history.py
+ M ingest.py
+ M rag_core.py
+ M requirements.txt
+ M sdk_utils.py
+ M test_suite.py
+?? .streamlit/
+?? LOCAL_SETUP.md
+?? agent_roles.py
+?? agent_sql_validation.py
+?? agentic_evaluation.py
+?? app_styles.py
+?? cancellable_chat.py
+?? chat_jobs.py
+?? chat_uploads.py
+?? connections_ui.py
+?? database_evidence.py
+?? docs/
+?? feature_grounding.py
+?? model_compat.py
+?? requirements-local.lock.txt
+?? research_workflow.py
+?? source_connections.py
+?? space_mcp.py
+?? start.command
+?? tests/
+?? web_sources.py

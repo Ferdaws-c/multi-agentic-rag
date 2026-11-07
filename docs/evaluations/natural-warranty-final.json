@@ -1,0 +1,254 @@
+{
+  "path": "Streamlit UI callbacks -> ChatJob -> CancellableChatClient -> real cached models",
+  "prompts_name_sources_or_tools": false,
+  "records": [
+    {
+      "case": "document_warranty",
+      "question": "How long are the hub and its accessories covered?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing."
+      ],
+      "elapsed_seconds": 60.87,
+      "message": {
+        "role": "assistant",
+        "content": "I found source passages, but couldn't generate a verified answer from them. Try again or open Sources to inspect the evidence.",
+        "sources": [
+          {
+            "id": 60,
+            "filename": "warranty.txt",
+            "content": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+            "excerpt": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+            "page": null,
+            "section": "Limited Hardware Warranty Coverage",
+            "chunk_index": 0,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          },
+          {
+            "id": 61,
+            "filename": "warranty.txt",
+            "content": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+            "excerpt": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+            "page": null,
+            "section": "Accessories Warranty",
+            "chunk_index": 1,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E2"
+          },
+          {
+            "id": 62,
+            "filename": "warranty.txt",
+            "content": "The warranty does not cover damage caused by accidents, unauthorized modifications, use outside the specified operating environment, or power surges.\n\nPhysical damage such as cracked casings or broken ports voids the warranty.\n\nDamage caused by third-party accessories not certified for use with the SmartHome Hub v2.0 is also not covered.",
+            "excerpt": "The warranty does not cover damage caused by accidents, unauthorized modifications, use outside the specified operating environment, or power surges.\n\nPhysical damage such as cracked casings or broken ports voids the warranty.\n\nDamage caused by third-party accessories not certified for use with the SmartHome Hub v2.0 is also not covered.",
+            "page": null,
+            "section": "What the Warranty Does Not Cover",
+            "chunk_index": 2,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E3"
+          },
+          {
+            "id": 63,
+            "filename": "warranty.txt",
+            "content": "To initiate a warranty claim, contact our support team at support@smarthomehub.com with your proof of purchase and a description of the defect.\n\nOur team will respond within 2 business days with instructions for returning the device.\n\nYou will receive a prepaid shipping label for warranty replacements within the first year of ownership.",
+            "excerpt": "To initiate a warranty claim, contact our support team at support@smarthomehub.com with your proof of purchase and a description of the defect.\n\nOur team will respond within 2 business days with instructions for returning the device.\n\nYou will receive a prepaid shipping label for warranty replacements within the first year of ownership.",
+            "page": null,
+            "section": "How to File a Warranty Claim",
+            "chunk_index": 3,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E4"
+          },
+          {
+            "id": 64,
+            "filename": "warranty.txt",
+            "content": "If you are not satisfied with your SmartHome Hub v2.0 purchase, you may return the device within 30 days of purchase for a full refund.\n\nThe device must be in its original packaging and in unused condition.\n\nReturns received after 30 days or in used condition will not be accepted for a refund but may be eligible for warranty service.",
+            "excerpt": "If you are not satisfied with your SmartHome Hub v2.0 purchase, you may return the device within 30 days of purchase for a full refund.\n\nThe device must be in its original packaging and in unused condition.\n\nReturns received after 30 days or in used condition will not be accepted for a refund but may be eligible for warranty service.",
+            "page": null,
+            "section": "Return and Refund Policy",
+            "chunk_index": 4,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E5"
+          }
+        ],
+        "metadata": {
+          "status": "generation_unavailable",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 44.463033665990224,
+            "generation": 16.180120459001046,
+            "total": 60.643428458002745
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 79,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 5,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from document.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "document"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This task will directly retrieve the relevant information from the FAQ section,",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 16996,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Search 'FAQ' section of the documentation for warranty details on the SmartHome Hub and its accessories.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the warranty coverage period for the SmartHome Hub and",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 11517,
+              "tool": "document_search",
+              "arguments": {
+                "query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 25,
+              "tool": "document_search",
+              "arguments": {
+                "query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              },
+              "evidence_count": 5,
+              "retrieval_mode": "scoped_document",
+              "retrieval_query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence provides details on the coverage periods for the SmartHome Hub v2.0",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 15361,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1",
+                "E2",
+                "E3",
+                "E4",
+                "E5"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "The local writer could not produce a verified answer. Source passages are available separately.",
+              "round": 1,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 16180,
+              "evidence_count": 5
+            }
+          ],
+          "source_types": [
+            "document"
+          ],
+          "warnings": [
+            "The local writer could not produce a supported answer after two attempts."
+          ],
+          "generation_note": "The local writer could not produce a supported answer after two attempts.",
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "degraded",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "research_workflow.py": "9416645d0ca101b9dde608c34f0897eca97d80767cfd57c8156159c8f7a4fc31",
+    "rag_core.py": "afdf47f48362fc213ce5b78865dc710bb072be38f21968d4059d925bee9a611e",
+    "agent_roles.py": "284345b3703f622c826af66b315f0675a6a68bc3ee03f6532378c8a678dac7d6",
+    "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+  },
+  "passed": 0,
+  "total": 1
+}

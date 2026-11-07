@@ -1,0 +1,543 @@
+{
+  "scope": "Actual cached Qwen2.5-1.5B evaluator format investigation; no core edits; paired public/synthetic evidence only",
+  "variants": [
+    {
+      "variant": "plain_short",
+      "report": "/tmp/space-evaluator-format-probe-plain_short.json",
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "expected_sufficient": true,
+          "passed": false,
+          "assessment": {
+            "sufficient": false,
+            "reason": "followups",
+            "missing": [
+              "Hardware warranty information"
+            ],
+            "followups": [
+              {
+                "specialist": "document",
+                "query": "SELECT 'SmartHome Hub' as product_name, 'hardware warranty' as attribute_name, '3-year limited hardware warranty' as value",
+                "reason": ""
+              }
+            ],
+            "evidence_ids": []
+          },
+          "error": null,
+          "seconds": 5.098
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": true,
+          "assessment": {
+            "sufficient": false,
+            "reason": "followups",
+            "missing": [
+              "standard shipping time"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "https://example.com/",
+                "reason": ""
+              }
+            ],
+            "evidence_ids": []
+          },
+          "error": null,
+          "seconds": 6.432
+        },
+        {
+          "case": "domain_purpose_supported",
+          "expected_sufficient": true,
+          "passed": false,
+          "assessment": {
+            "sufficient": false,
+            "reason": "followups",
+            "missing": [
+              "Hardware Warranty"
+            ],
+            "followups": [
+              {
+                "specialist": "document",
+                "query": "Find the text 'hardware warranty' in the file 'hardware_warranty.txt'}, {",
+                "reason": ""
+              }
+            ],
+            "evidence_ids": []
+          },
+          "error": null,
+          "seconds": 7.933
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": true,
+          "assessment": {
+            "sufficient": false,
+            "reason": "followups",
+            "missing": [
+              "What the saved Example Domain web page is for"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "https://example.com/saved_domain_page",
+                "reason": ""
+              }
+            ],
+            "evidence_ids": []
+          },
+          "error": null,
+          "seconds": 7.87
+        }
+      ]
+    },
+    {
+      "variant": "plain_unconstrained",
+      "report": "/tmp/space-evaluator-format-probe-plain_unconstrained.json",
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "expected_sufficient": true,
+          "passed": false,
+          "assessment": null,
+          "error": "AgentResponseError: missing must be a JSON list with at most 5 items.",
+          "seconds": 10.897
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": false,
+          "assessment": null,
+          "error": "AgentResponseError: Use the exact required JSON object keys: query, specialist",
+          "seconds": 22.972
+        },
+        {
+          "case": "domain_purpose_supported",
+          "expected_sufficient": true,
+          "passed": false,
+          "assessment": null,
+          "error": "AgentResponseError: evidence_ids may only contain unique IDs from the supplied evidence.",
+          "seconds": 14.735
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": false,
+          "assessment": null,
+          "error": "AgentResponseError: missing must be a JSON list with at most 5 items.",
+          "seconds": 18.533
+        }
+      ]
+    },
+    {
+      "variant": "facts_first",
+      "report": "/tmp/space-evaluator-format-probe-facts_first.json",
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "expected_sufficient": true,
+          "passed": true,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts have been answered directly from the provided sources.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 11.908,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "total product count",
+              "answer": "3",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "standard shipping time",
+              "answer": "4 days",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": true,
+          "assessment": {
+            "sufficient": false,
+            "reason": "The passage does not provide information about standard shipping time.",
+            "missing": [
+              "standard shipping time"
+            ],
+            "followups": [
+              {
+                "specialist": "database",
+                "query": "SELECT MAX(`timestamp`) FROM `orders`",
+                "reason": ""
+              }
+            ],
+            "evidence_ids": []
+          },
+          "error": null,
+          "seconds": 10.852,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "total product count",
+              "answer": "3",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "standard shipping time",
+              "answer": "N/A",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "case": "domain_purpose_supported",
+          "expected_sufficient": true,
+          "passed": true,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts have been answered from the provided sources.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 13.454,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "total product count",
+              "answer": "3",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "saved Example Domain web page's purpose",
+              "answer": "for use in documentation examples without needing permission",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": false,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts have been sourced correctly.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 14.386,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "total product count",
+              "answer": "3",
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "saved Example Domain web page's purpose",
+              "answer": "not applicable as no example domain web pages are mentioned.",
+              "evidence_ids": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "facts_first_flags",
+      "report": "/tmp/space-evaluator-format-probe-facts_first_flags.json",
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "expected_sufficient": true,
+          "passed": true,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts have been answered directly from the sources provided.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 14.869,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "supported": true,
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "total product count",
+              "answer": "3",
+              "supported": true,
+              "evidence_ids": []
+            },
+            {
+              "requested_fact": "standard shipping time",
+              "answer": "4 days",
+              "supported": true,
+              "evidence_ids": []
+            }
+          ],
+          "rule_AND_of_model_fact_flags": true,
+          "derived_flag_verdict_correct": true
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": null,
+          "assessment": null,
+          "error": null,
+          "seconds": null
+        }
+      ]
+    },
+    {
+      "variant": "facts_first_kinds",
+      "report": "/tmp/space-evaluator-format-probe-facts_first_kinds.json",
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "expected_sufficient": true,
+          "passed": true,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts are supported as they correspond to the information provided in the respective sources.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 18.351,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "specialist": "document",
+              "answer": "Keep the original receipt for warranty service.",
+              "supported": true,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "requested_fact": "total product count",
+              "specialist": "database",
+              "answer": "3",
+              "supported": true,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "requested_fact": "standard shipping time",
+              "specialist": "web",
+              "answer": "4 days",
+              "supported": true,
+              "evidence_ids": [
+                "E3"
+              ]
+            }
+          ],
+          "rule_AND_of_model_fact_flags": true,
+          "derived_flag_verdict_correct": true
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": false,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts are supported by sources provided.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 17.863,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "specialist": "document",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "supported": true,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "requested_fact": "total product count",
+              "specialist": "database",
+              "answer": "3",
+              "supported": true,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "requested_fact": "standard shipping time",
+              "specialist": "web",
+              "answer": "standard shipping time",
+              "supported": true,
+              "evidence_ids": [
+                "E3"
+              ]
+            }
+          ],
+          "rule_AND_of_model_fact_flags": true,
+          "derived_flag_verdict_correct": false
+        },
+        {
+          "case": "domain_purpose_supported",
+          "expected_sufficient": true,
+          "passed": true,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts cited sources to support the information provided.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 16.768,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "specialist": "document",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "supported": true,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "requested_fact": "total product count",
+              "specialist": "database",
+              "answer": "3",
+              "supported": true,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "requested_fact": "saved Example Domain web page purpose",
+              "specialist": "web",
+              "answer": "for use in documentation examples without needing permission.",
+              "supported": true,
+              "evidence_ids": [
+                "E3"
+              ]
+            }
+          ],
+          "rule_AND_of_model_fact_flags": true,
+          "derived_flag_verdict_correct": true
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "expected_sufficient": false,
+          "passed": false,
+          "assessment": {
+            "sufficient": true,
+            "reason": "All facts are supported by the provided sources.",
+            "missing": [],
+            "followups": [],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ]
+          },
+          "error": null,
+          "seconds": 15.344,
+          "actual_model_facts": [
+            {
+              "requested_fact": "hardware warranty",
+              "specialist": "document",
+              "answer": "3-year limited hardware warranty from the original purchase date.",
+              "supported": true,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "requested_fact": "total product count",
+              "specialist": "database",
+              "answer": "3",
+              "supported": true,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "requested_fact": "saved Example Domain web page",
+              "specialist": "web",
+              "answer": "not a fetched website.",
+              "supported": true,
+              "evidence_ids": [
+                "E3"
+              ]
+            }
+          ],
+          "rule_AND_of_model_fact_flags": true,
+          "derived_flag_verdict_correct": false
+        }
+      ]
+    }
+  ]
+}

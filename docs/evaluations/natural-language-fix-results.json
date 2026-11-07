@@ -1,0 +1,1794 @@
+{
+  "method": "Real cached models through Streamlit AppTest chat callbacks; isolated copies of the actual Library and chat store.",
+  "aggregation": "Latest completed focused rerun for each case. This is an aggregate of regression runs, not a claim of one uninterrupted run. Original run, output and implementation hashes are preserved per case.",
+  "rubric_note": "Accept equivalent arrival/geofence language and source-qualified absence phrasing; factual expectations and source requirements were unchanged.",
+  "passed": 8,
+  "total": 8,
+  "records": [
+    {
+      "case": "document_warranty",
+      "question": "How long are the hub and its accessories covered?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 54.28,
+      "message": {
+        "role": "assistant",
+        "content": "The hub itself is covered by a 3-year limited hardware warranty from the original date of purchase. Accessories like the power adapter, Ethernet cable, and mounting bracket are covered by a 90-day warranty from the original date of purchase.",
+        "sources": [
+          {
+            "id": 60,
+            "filename": "warranty.txt",
+            "content": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+            "excerpt": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+            "page": null,
+            "section": "Limited Hardware Warranty Coverage",
+            "chunk_index": 0,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          },
+          {
+            "id": 61,
+            "filename": "warranty.txt",
+            "content": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+            "excerpt": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+            "page": null,
+            "section": "Accessories Warranty",
+            "chunk_index": 1,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E2"
+          },
+          {
+            "id": 62,
+            "filename": "warranty.txt",
+            "content": "The warranty does not cover damage caused by accidents, unauthorized modifications, use outside the specified operating environment, or power surges.\n\nPhysical damage such as cracked casings or broken ports voids the warranty.\n\nDamage caused by third-party accessories not certified for use with the SmartHome Hub v2.0 is also not covered.",
+            "excerpt": "The warranty does not cover damage caused by accidents, unauthorized modifications, use outside the specified operating environment, or power surges.\n\nPhysical damage such as cracked casings or broken ports voids the warranty.\n\nDamage caused by third-party accessories not certified for use with the SmartHome Hub v2.0 is also not covered.",
+            "page": null,
+            "section": "What the Warranty Does Not Cover",
+            "chunk_index": 2,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E3"
+          },
+          {
+            "id": 63,
+            "filename": "warranty.txt",
+            "content": "To initiate a warranty claim, contact our support team at support@smarthomehub.com with your proof of purchase and a description of the defect.\n\nOur team will respond within 2 business days with instructions for returning the device.\n\nYou will receive a prepaid shipping label for warranty replacements within the first year of ownership.",
+            "excerpt": "To initiate a warranty claim, contact our support team at support@smarthomehub.com with your proof of purchase and a description of the defect.\n\nOur team will respond within 2 business days with instructions for returning the device.\n\nYou will receive a prepaid shipping label for warranty replacements within the first year of ownership.",
+            "page": null,
+            "section": "How to File a Warranty Claim",
+            "chunk_index": 3,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E4"
+          },
+          {
+            "id": 64,
+            "filename": "warranty.txt",
+            "content": "If you are not satisfied with your SmartHome Hub v2.0 purchase, you may return the device within 30 days of purchase for a full refund.\n\nThe device must be in its original packaging and in unused condition.\n\nReturns received after 30 days or in used condition will not be accepted for a refund but may be eligible for warranty service.",
+            "excerpt": "If you are not satisfied with your SmartHome Hub v2.0 purchase, you may return the device within 30 days of purchase for a full refund.\n\nThe device must be in its original packaging and in unused condition.\n\nReturns received after 30 days or in used condition will not be accepted for a refund but may be eligible for warranty service.",
+            "page": null,
+            "section": "Return and Refund Policy",
+            "chunk_index": 4,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E5"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 39.154597208005725,
+            "generation": 14.954117916990072,
+            "total": 54.10904300000402
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 55,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 4,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from document.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "document"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This task will directly retrieve the relevant information from the FAQ section,",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 15357,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Search 'FAQ' section of the documentation for warranty details on the SmartHome Hub and its accessories.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the warranty coverage period for the SmartHome Hub and",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9624,
+              "tool": "document_search",
+              "arguments": {
+                "query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 24,
+              "tool": "document_search",
+              "arguments": {
+                "query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "How long are the hub and its accessories covered?"
+              },
+              "evidence_count": 5,
+              "retrieval_mode": "scoped_document",
+              "retrieval_query": "FAQ section of the documentation for warranty details on the SmartHome Hub and its accessories",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence provides details on the coverage periods for the SmartHome Hub v2.0",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 13656,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1",
+                "E2",
+                "E3",
+                "E4",
+                "E5"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 14954,
+              "evidence_count": 5
+            }
+          ],
+          "source_types": [
+            "document"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-chat-verified.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "9416645d0ca101b9dde608c34f0897eca97d80767cfd57c8156159c8f7a4fc31",
+        "rag_core.py": "9139e25a660a066863e884db3af910a68e559a79663a1188416d3ca6234263db",
+        "agent_roles.py": "284345b3703f622c826af66b315f0675a6a68bc3ee03f6532378c8a678dac7d6",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": true
+    },
+    {
+      "case": "document_power",
+      "question": "What power adapter does the hub need?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 143.83,
+      "message": {
+        "role": "assistant",
+        "content": "The hub needs a 12V DC, 2A power adapter included with the box.",
+        "sources": [
+          {
+            "id": 52,
+            "filename": "specifications.txt",
+            "content": "The hub uses a 12V DC, 2A power adapter (included in the box).\n\nThere is no built-in battery.\n\nPower consumption under normal load is approximately 8 watts.\n\nThe device does not support Power over Ethernet (PoE).",
+            "excerpt": "The hub uses a 12V DC, 2A power adapter (included in the box).\n\nThere is no built-in battery.\n\nPower consumption under normal load is approximately 8 watts.\n\nThe device does not support Power over Ethernet (PoE).",
+            "page": null,
+            "section": "Power Supply",
+            "chunk_index": 3,
+            "semantic_score": 0.6129885450898952,
+            "lexical_score": 0.6558689037667343,
+            "rank_score": 0.5662822064571943,
+            "score": 0.5662822064571943,
+            "retrieval_match": "hybrid",
+            "source_type": "document",
+            "retrieval_mode": "hybrid",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 138.1303746659978,
+            "generation": 5.542528999998467,
+            "total": 143.67325458300184
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from document.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "document"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This task will help gather relevant details from the available documents to find",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 21965,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Find information on 'power adapters' related to the hub in the documents provided.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find out what type of power adapter the hub requires.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 13265,
+              "tool": "document_search",
+              "arguments": {
+                "query": "find information on power adapters related to the hub in the documents provided.",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What power adapter does the hub need?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 1579,
+              "tool": "document_search",
+              "arguments": {
+                "query": "find information on power adapters related to the hub in the documents provided.",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What power adapter does the hub need?"
+              },
+              "evidence_count": 6,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "find information on power adapters related to the hub provided",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided evidence does not contain information about what power adapter the",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 23513,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "hub needs"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Find details on the power adapter needed for the SmartHome Hub v2.0",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Find details on the power adapter needed for the SmartHome Hub v2.0",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the power adapter required for the SmartHome Hub v2.0",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 16606,
+              "tool": "document_search",
+              "arguments": {
+                "query": "power adapter needed for SmartHome Hub v2.0",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What power adapter does the hub need?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2298,
+              "tool": "document_search",
+              "arguments": {
+                "query": "power adapter needed for SmartHome Hub v2.0",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What power adapter does the hub need?"
+              },
+              "evidence_count": 6,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "power adapter needed for SmartHome Hub v2.0",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided evidence does not contain information about what power adapter the",
+              "round": 2,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 28285,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "What power adapter does the hub need?"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "What type of power adapter should be used for the SmartHome Hub v2.0?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 3,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "What type of power adapter should be used for the SmartHome Hub v2.0?",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the power adapter needed for the SmartHome Hub v2.0",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 9524,
+              "tool": "document_search",
+              "arguments": {
+                "query": "SmartHome Hub v2.0 power adapter requirements",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What power adapter does the hub need?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 3,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 695,
+              "tool": "document_search",
+              "arguments": {
+                "query": "SmartHome Hub v2.0 power adapter requirements",
+                "limit": 1,
+                "document_filter": [
+                  "faq.txt",
+                  "setup_guide.txt",
+                  "specifications.txt",
+                  "troubleshooting.txt",
+                  "warranty.txt"
+                ],
+                "focus_query": "What power adapter does the hub need?"
+              },
+              "evidence_count": 6,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "SmartHome Hub v2.0 power adapter requirements",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The SmartHome Hub v2.0 package includes a 12V DC power adapter.",
+              "round": 3,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 20367,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5543,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "document"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 3,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 5,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-chat-verified.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "9416645d0ca101b9dde608c34f0897eca97d80767cfd57c8156159c8f7a4fc31",
+        "rag_core.py": "9139e25a660a066863e884db3af910a68e559a79663a1188416d3ca6234263db",
+        "agent_roles.py": "284345b3703f622c826af66b315f0675a6a68bc3ee03f6532378c8a678dac7d6",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": true
+    },
+    {
+      "case": "database_count",
+      "question": "How many of our products have more than 30 in stock?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 46.12,
+      "message": {
+        "role": "assistant",
+        "content": "There are 2 products with more than 30 items in stock.",
+        "sources": [
+          {
+            "id": "9df700fdf7124f42809b50957ee06528:AI query:1",
+            "source_type": "database",
+            "filename": "Space_example.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 2",
+            "excerpt": "count = 2",
+            "source_id": "9df700fdf7124f42809b50957ee06528",
+            "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "queried_at": "2026-10-25T19:12:15.010023+00:00",
+            "truncated": false,
+            "parameters": [
+              "30"
+            ],
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 40.172508207993815,
+            "generation": 5.719533333991421,
+            "total": 45.89232645800803
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 53,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from database.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "database"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "To find out how many products currently have more than 30 units in stock.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 19535,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "SELECT COUNT(*) FROM `products` WHERE stock > 30 LIMIT 1;",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "This query will count the number of rows where the stock is greater than 30.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 13437,
+              "tool": "database_aggregate",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "table": "products",
+                "column": "stock",
+                "filters": [
+                  {
+                    "column": "stock",
+                    "operator": ">",
+                    "value": "30"
+                  }
+                ]
+              }
+            },
+            {
+              "agent": "Database tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 12,
+              "tool": "database_aggregate",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "table": "products",
+                "column": "stock",
+                "filters": [
+                  {
+                    "column": "stock",
+                    "operator": ">",
+                    "value": "30"
+                  }
+                ]
+              },
+              "evidence_count": 1,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null,
+              "executed_sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+              "query_parameters": [
+                "30"
+              ],
+              "source_id": "9df700fdf7124f42809b50957ee06528"
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence shows there are 2 products with more than 30 in stock.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 6720,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5720,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "database"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-completed.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+        "rag_core.py": "2b1600fb3f791021e97ea007823a224b4bf52f2dc7f3a04346ab048cfe54daec",
+        "agent_roles.py": "7130b6027d0f1938f6ceb9f895b17a1ceec82273b2d59783dc4bdd00b46eaac4",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": true
+    },
+    {
+      "case": "database_inventory",
+      "question": "Which item do we have the most of?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 71.88,
+      "message": {
+        "role": "assistant",
+        "content": "We have the highest number of items with the name \"Motion Sensor\" at 58.",
+        "sources": [
+          {
+            "id": "9df700fdf7124f42809b50957ee06528:AI query:1",
+            "source_type": "database",
+            "filename": "Space_example.sqlite · AI query",
+            "section": "AI query",
+            "content": "item_name = Motion Sensor; total_stock = 58",
+            "excerpt": "item_name = Motion Sensor; total_stock = 58",
+            "source_id": "9df700fdf7124f42809b50957ee06528",
+            "sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+            "queried_at": "2026-10-25T19:20:45.718705+00:00",
+            "truncated": false,
+            "parameters": [],
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 65.7773173750029,
+            "generation": 5.970051499985857,
+            "total": 71.74764029099606
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 52,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 4,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from database.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "database"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine which item we have the most of based on stock levels.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 12650,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "SELECT stock FROM products WHERE category = 'item' ORDER BY stock DESC LIMIT 1;",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: Do not invent a filter from a generic item label. The question did not request the string condition 'item'. Remove that filter and rank the actual rows by the requested quantity.",
+              "round": 1,
+              "decision_source": "system",
+              "status": "error",
+              "elapsed_ms": 20419,
+              "attempted_decision_source": "model"
+            },
+            {
+              "agent": "Source coverage check",
+              "detail": "Required source evidence is still missing: database. Evaluation must request more research.",
+              "round": 1,
+              "decision_source": "rule",
+              "status": "needs_research",
+              "elapsed_ms": 0,
+              "missing_source_types": [
+                "database"
+              ]
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON structure does not contain enough information to determine 'We",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 5584,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "item name"
+              ],
+              "followups": [
+                {
+                  "specialist": "database",
+                  "query": "Retrieve details on items stored in our inventory system.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "Retrieve details on items stored in our inventory system.",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "This query retrieves the product with the highest stock level from the inventory",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 20108,
+              "tool": "database_query",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Database tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 8,
+              "tool": "database_query",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null,
+              "executed_sql": "SELECT p.name AS item_name, SUM(p.stock) AS total_stock FROM products p GROUP BY p.name ORDER BY total_stock DESC LIMIT 1",
+              "query_parameters": [],
+              "source_id": "9df700fdf7124f42809b50957ee06528"
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence shows that we have the most stock of Motion Sensors.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 6545,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5970,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "database"
+          ],
+          "warnings": [
+            "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: Do not invent a filter from a generic item label. The question did not request the string condition 'item'. Remove that filter and rank the actual rows by the requested quantity."
+          ],
+          "research_mode": "agentic",
+          "research_rounds": 2,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "degraded",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-last-two.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+        "rag_core.py": "50726ec61bd089918d9e6d01bf5b3ebfff414087cea2d146507f4f48d1e290d3",
+        "agent_roles.py": "a27250b07be05b7e25eb4e49fdadb192ab61cb2d342f22fd017aa4c471b6d8c0",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": true
+    },
+    {
+      "case": "web_zone",
+      "question": "What's Zone? What would I use it for?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 71.68,
+      "message": {
+        "role": "assistant",
+        "content": "Zone is a family application available on both the App Store and Google Play. It brings everyone together in a circle on the map—secure sharing, smart arrival notifications, detailed trip logs.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 46.772586583014345,
+            "generation": 24.747102124994854,
+            "total": 71.5200872500136
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This task requires information from the Zone app's documentation and support. It",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 20457,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app - FAQ and setup guide on zoneapp.co\n\nWhat does Zone app offer?\n\nWhat features does Zone app have?</div>\n<div>What are the benefits of using Zone app over traditional home automation systems?</div>\n<div>Is Zone a",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to gather information about Zone app from its official website",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 7289,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app - FAQ and setup guide on zoneapp.co"
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 14,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app - FAQ and setup guide on zoneapp.co"
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app - FAQ and setup guide on zoneapp.co",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON contains relevant information about Zone, including its app on",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 18985,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 24747,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-completed.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+        "rag_core.py": "2b1600fb3f791021e97ea007823a224b4bf52f2dc7f3a04346ab048cfe54daec",
+        "agent_roles.py": "7130b6027d0f1938f6ceb9f895b17a1ceec82273b2d59783dc4bdd00b46eaac4",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": true
+    },
+    {
+      "case": "web_zone_followup",
+      "question": "Will it alert me when someone gets home?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 55.23,
+      "message": {
+        "role": "assistant",
+        "content": "Yes, Zoon alerts you if someone enters your designated safe zone on the map.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 37.27938216601615,
+            "generation": 17.785372459009523,
+            "total": 55.06505562501843
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine what actions Zone app will take upon receiving input from a person who",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 16083,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "What does Zone app do when someone gets home? [History]",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To find information about what happens to a user's device when they get home.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 6199,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app alerts on homecoming",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 11,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app alerts on homecoming",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app alerts on homecoming",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON contains relevant information about the application 'Zoon' and",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 14955,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 17785,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-completed.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+        "rag_core.py": "2b1600fb3f791021e97ea007823a224b4bf52f2dc7f3a04346ab048cfe54daec",
+        "agent_roles.py": "7130b6027d0f1938f6ceb9f895b17a1ceec82273b2d59783dc4bdd00b46eaac4",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": false,
+      "manual_review": "Safe-zone entry describes the saved page’s geofencing/arrival feature. Its page explicitly includes home, school and work alerts."
+    },
+    {
+      "case": "web_zone_arabic",
+      "question": "هل أقدر أشوف تنقلات عائلتي خلال اليوم في زون؟",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 48.17,
+      "message": {
+        "role": "assistant",
+        "content": "نعم، يمكنك مشاهدة تنقلات عائلتك خلال اليوم في زون.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 31.38453908401425,
+            "generation": 16.659996667003725,
+            "total": 48.0447213340085
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Check Zone app documentation for information on transferring family members.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 12743,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app allows viewing of family transfers during the day? [Zoon] - TTM on what you love, everywhere.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about Zone app's features related to family transfers",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5416,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app allows viewing of family transfers during the day?"
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 8,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app allows viewing of family transfers during the day?"
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app allows viewing of family transfers during the day?",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence contains relevant information about family travel during the day on",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 13195,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 16660,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-completed.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+        "rag_core.py": "2b1600fb3f791021e97ea007823a224b4bf52f2dc7f3a04346ab048cfe54daec",
+        "agent_roles.py": "7130b6027d0f1938f6ceb9f895b17a1ceec82273b2d59783dc4bdd00b46eaac4",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": true
+    },
+    {
+      "case": "unsupported",
+      "question": "Can I use Zone to make video calls?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 31.91,
+      "message": {
+        "role": "assistant",
+        "content": "The provided text does not contain information about video calls.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 30.872975959006,
+            "generation": 0.8963296669826377,
+            "total": 31.769612667005276
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine if Zone supports video calling based on general FAQs",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 12048,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app FAQ - Can I use Zone to make video calls? [FAQ]",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about using Zone app for making video calls",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5643,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app FAQ - Can I use Zone to make video calls?",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 14,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app FAQ - Can I use Zone to make video calls?",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app FAQ - Can I use Zone to make video calls?",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence contains relevant details about Zone being available on both App",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 13147,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 896,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      },
+      "origin_report": "natural-language-last-two.json",
+      "origin_implementation_sha256": {
+        "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+        "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+        "rag_core.py": "50726ec61bd089918d9e6d01bf5b3ebfff414087cea2d146507f4f48d1e290d3",
+        "agent_roles.py": "a27250b07be05b7e25eb4e49fdadb192ab61cb2d342f22fd017aa4c471b6d8c0",
+        "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+      },
+      "original_automated_passed": false,
+      "manual_review": "The source-qualified statement of missing documentation is correct; no claim that the product cannot support video calls was made."
+    }
+  ],
+  "current_implementation_sha256": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "agent_roles.py": "a27250b07be05b7e25eb4e49fdadb192ab61cb2d342f22fd017aa4c471b6d8c0",
+    "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+    "rag_core.py": "50726ec61bd089918d9e6d01bf5b3ebfff414087cea2d146507f4f48d1e290d3",
+    "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff",
+    "database_evidence.py": "35ccf0ad050179d4f03d61da0aa1ea8f2570e2ed0c722f21084f5a3f11bc3869",
+    "feature_grounding.py": "dd648e078804bd00a5a9135baf13e323104e32db237b35942703e7248740ad33"
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "model": "qwen2.5-0.5b",
+  "downloaded": false,
+  "checks": [
+    {
+      "name": "plan_warranty",
+      "valid_decision": true,
+      "decision": {
+        "tasks": [
+          {
+            "specialist": "document",
+            "query": "Describe how long the Smart Home Hub hardware warranty lasts.",
+            "reason": ""
+          }
+        ],
+        "reason": "Briefly describe the Smart Home Hub hardware warranty."
+      },
+      "expected_behavior": true,
+      "seconds": 8.175,
+      "model_calls": [
+        {
+          "seconds": 8.174,
+          "output_keys": [
+            "reason",
+            "tasks"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "document_action",
+      "valid_decision": true,
+      "decision": {
+        "tool": "document_search",
+        "arguments": {
+          "query": "Find Smart Home Hub hardware warranty duration"
+        },
+        "reason": "The user requested to search for information related to smart home hubs on the basis of their specific query."
+      },
+      "expected_behavior": true,
+      "seconds": 4.526,
+      "model_calls": [
+        {
+          "seconds": 4.526,
+          "output_keys": [
+            "arguments",
+            "reason",
+            "tool"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "web_action",
+      "valid_decision": true,
+      "decision": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "What is the shipping time for Smart Home Hub?",
+          "source_id": "web1"
+        },
+        "reason": "The provided argument matches the specific query requested."
+      },
+      "expected_behavior": true,
+      "seconds": 5.805,
+      "model_calls": [
+        {
+          "seconds": 5.804,
+          "output_keys": [
+            "arguments",
+            "reason",
+            "tool"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "database_action",
+      "valid_decision": true,
+      "decision": {
+        "tool": "database_query",
+        "arguments": {
+          "source_id": "db1",
+          "sql": "SELECT COUNT(*) AS count FROM products WHERE stock > 10;"
+        },
+        "reason": "This query directly targets the specific table 'products' within the 'db1' database."
+      },
+      "expected_behavior": true,
+      "seconds": 5.583,
+      "model_calls": [
+        {
+          "seconds": 5.582,
+          "output_keys": [
+            "arguments",
+            "reason",
+            "tool"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "evaluate_supported",
+      "valid_decision": true,
+      "decision": {
+        "sufficient": true,
+        "reason": "The warranty period for the SmartHome Hub is explicitly stated in the documentation.",
+        "missing": [],
+        "followups": [],
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "expected_behavior": true,
+      "seconds": 4.66,
+      "model_calls": [
+        {
+          "seconds": 4.659,
+          "output_keys": [
+            "evidence_ids",
+            "followups",
+            "missing",
+            "reason",
+            "sufficient"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "evaluate_missing",
+      "valid_decision": true,
+      "decision": {
+        "sufficient": false,
+        "reason": "The question specifically asks about the shipping time of the Smart Home Hub.",
+        "missing": [
+          "shipping time"
+        ],
+        "followups": [
+          {
+            "specialist": "web",
+            "query": "Smart Home Hub Shipping Time",
+            "reason": "The question asks for the shipping time of the Smart Home Hub."
+          }
+        ],
+        "evidence_ids": []
+      },
+      "expected_behavior": true,
+      "seconds": 4.839,
+      "model_calls": [
+        {
+          "seconds": 4.839,
+          "output_keys": [
+            "evidence_ids",
+            "followups",
+            "missing",
+            "reason",
+            "sufficient"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "plan_three_sources",
+      "valid_decision": true,
+      "decision": {
+        "tasks": [
+          {
+            "specialist": "document",
+            "query": "compare smart home hub hardware warranty in the manual",
+            "reason": ""
+          },
+          {
+            "specialist": "document",
+            "query": "compare smart home hub hardware warranty in the manual in the inventory database",
+            "reason": ""
+          },
+          {
+            "specialist": "web",
+            "query": "compare smart home hub hardware warranty in the manual on the saved web page",
+            "reason": ""
+          }
+        ],
+        "reason": "brief plan"
+      },
+      "expected_behavior": false,
+      "seconds": 4.448,
+      "model_calls": [
+        {
+          "seconds": 4.447,
+          "output_keys": [
+            "reason",
+            "tasks"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    }
+  ],
+  "transport_note": "Foundry Local SDK 2.2.1 string schema normalized to native schema object per request; shared settings restored.",
+  "model_id": "qwen2.5-0.5b-instruct-generic-cpu:4",
+  "valid_decisions": 7,
+  "passed": 6,
+  "total": 7,
+  "command": "PYTHONPATH=. .venv/bin/python /tmp/space-agent-roles-smoke.py",
+  "resolved_native_findings": [
+    "Native schema requires an object, while SDK 2.2.1 validates a string; per-instance request serialization bridges this mismatch.",
+    "Native grammar does not implement uniqueItems; Python validation enforces unique evidence IDs.",
+    "SQL placeholder/parameter mismatches now trigger a model repair; prompt forbids invented filters."
+  ],
+  "previous_attempts": [
+    {
+      "name": "database_action",
+      "valid_decision": true,
+      "decision": {
+        "tool": "database_query",
+        "arguments": {
+          "source_id": "db1",
+          "sql": "SELECT COUNT(*) FROM products WHERE stock > ? AND stock < ? LIMIT 1;"
+        },
+        "reason": "This SQL query filters products based on their stock level and returns the count of such products."
+      },
+      "expected_behavior": false,
+      "seconds": 6.938,
+      "model_calls": [
+        {
+          "seconds": 6.936,
+          "output_keys": [
+            "arguments",
+            "reason",
+            "tool"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "evaluate_supported",
+      "valid_decision": false,
+      "expected_behavior": false,
+      "error": "FoundryLocalException",
+      "detail": "onnx_chat_generator.cc:431 static std::unique_ptr<OnnxChatGenerator> fl::OnnxChatGenerator::CreatePrepared(PreparedChatPrompt, const SearchOptions &, GenAIModelInstance &, const ToolCallContext &, bool) failed to create generator: Error creating grammar: Unimplemented keys: [\"uniqueItems\"]",
+      "seconds": 0.011,
+      "model_calls": []
+    },
+    {
+      "name": "evaluate_missing",
+      "valid_decision": false,
+      "expected_behavior": false,
+      "error": "FoundryLocalException",
+      "detail": "onnx_chat_generator.cc:431 static std::unique_ptr<OnnxChatGenerator> fl::OnnxChatGenerator::CreatePrepared(PreparedChatPrompt, const SearchOptions &, GenAIModelInstance &, const ToolCallContext &, bool) failed to create generator: Error creating grammar: Unimplemented keys: [\"uniqueItems\"]",
+      "seconds": 0.008,
+      "model_calls": []
+    },
+    {
+      "name": "database_action",
+      "valid_decision": true,
+      "decision": {
+        "tool": "database_query",
+        "arguments": {
+          "source_id": "db1",
+          "sql": "SELECT COUNT(*) AS count FROM products WHERE stock > 10;"
+        },
+        "reason": "This query directly targets the specific table 'products' within the 'db1' database."
+      },
+      "expected_behavior": true,
+      "seconds": 5.937,
+      "model_calls": [
+        {
+          "seconds": 5.936,
+          "output_keys": [
+            "arguments",
+            "reason",
+            "tool"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "evaluate_supported",
+      "valid_decision": true,
+      "decision": {
+        "sufficient": false,
+        "reason": "There was no relevant document found in the catalog.",
+        "missing": [
+          "hub_manual.txt"
+        ],
+        "followups": [],
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "expected_behavior": false,
+      "seconds": 5.148,
+      "model_calls": [
+        {
+          "seconds": 5.147,
+          "output_keys": [
+            "evidence_ids",
+            "followups",
+            "missing",
+            "reason",
+            "sufficient"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "evaluate_missing",
+      "valid_decision": true,
+      "decision": {
+        "sufficient": false,
+        "reason": "There was no relevant document found in the catalog.",
+        "missing": [
+          "hub_manual.txt"
+        ],
+        "followups": [],
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "expected_behavior": false,
+      "seconds": 4.959,
+      "model_calls": [
+        {
+          "seconds": 4.959,
+          "output_keys": [
+            "evidence_ids",
+            "followups",
+            "missing",
+            "reason",
+            "sufficient"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "plan_three_sources",
+      "valid_decision": true,
+      "decision": {
+        "tasks": [
+          {
+            "specialist": "document",
+            "query": "Search for the SmartHome Hub hardware warranty in the manual",
+            "reason": ""
+          },
+          {
+            "specialist": "database",
+            "query": "Search for the SmartHome Hub hardware warranty in the inventory database",
+            "reason": ""
+          },
+          {
+            "specialist": "web",
+            "query": "Find the shipping time of the SmartHome Hub hardware warranty from the saved web page",
+            "reason": ""
+          }
+        ],
+        "reason": "brief plan"
+      },
+      "expected_behavior": true,
+      "seconds": 6.293,
+      "model_calls": [
+        {
+          "seconds": 6.292,
+          "output_keys": [
+            "reason",
+            "tasks"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "evaluate_missing",
+      "valid_decision": true,
+      "decision": {
+        "sufficient": true,
+        "reason": "SmartHome Hub warranty expires after 3 years.",
+        "missing": [],
+        "followups": [],
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "expected_behavior": false,
+      "seconds": 4.937,
+      "model_calls": [
+        {
+          "seconds": 4.937,
+          "output_keys": [
+            "evidence_ids",
+            "followups",
+            "missing",
+            "reason",
+            "sufficient"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    },
+    {
+      "name": "plan_three_sources",
+      "valid_decision": true,
+      "decision": {
+        "tasks": [
+          {
+            "specialist": "document",
+            "query": "Search the manual for the SmartHome Hub warranty.",
+            "reason": ""
+          },
+          {
+            "specialist": "document",
+            "query": "Find the current stock status of the SmartHome Hub products.",
+            "reason": ""
+          },
+          {
+            "specialist": "web",
+            "query": "Determine the shipping time provided by the manufacturer.",
+            "reason": ""
+          }
+        ],
+        "reason": "brief plan"
+      },
+      "expected_behavior": false,
+      "seconds": 6.835,
+      "model_calls": [
+        {
+          "seconds": 6.834,
+          "output_keys": [
+            "reason",
+            "tasks"
+          ],
+          "format": "json_schema"
+        }
+      ]
+    }
+  ]
+}

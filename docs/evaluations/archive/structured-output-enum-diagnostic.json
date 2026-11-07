@@ -1,0 +1,25 @@
+[
+  {
+    "enum": [
+      "database",
+      "document",
+      "web"
+    ],
+    "raw": "{\"source\": \"document\"}",
+    "seconds": 1.92
+  },
+  {
+    "enum": [
+      "web",
+      "document",
+      "database"
+    ],
+    "raw": "{\"source\": \"document\"}",
+    "seconds": 0.41
+  },
+  {
+    "format": "json_object",
+    "raw": "{\"source\":\"document\"}",
+    "seconds": 0.42
+  }
+]

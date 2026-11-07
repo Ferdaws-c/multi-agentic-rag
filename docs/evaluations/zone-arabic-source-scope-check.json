@@ -1,0 +1,148 @@
+{
+  "question": "بناءً على موقع زون المحفوظ في المكتبة، ما هو تطبيق زون؟ ولمن هو مخصص؟ وما أبرز مميزاته؟ اذكر المصدر.",
+  "model": "qwen2.5-1.5b",
+  "passed": true,
+  "result": {
+    "answer": "**[1] زون — تطمن على من تحب، في كل مكان**\n\n> متاح على App Store و Google Play\n> \n> تطمن على من تحب،\n> \n> في كل مكان.\n> \n> زون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n> \n> حمّل زون\n>  اعرف أكثر\n> \n> بياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n> \n> +10K\n> \n> عائلة تثق بنا\n> \n> 4.9★\n> \n> متوسط التقييم\n> \n> 100%\n> \n> آمن ومشفّر\n> \n> أ\n> \n> أحمد · الآن\n> \n> ن\n> \n> نورة\n> \n> س\n> \n> سارة\n> \n> دائرة العائلة\n>  الكل بأمان\n> \n> أ\n>  ن\n>  س\n>  +2\n> \n> ٣ أعضاء متصلين الآن\n> \n> المميزات\n> \n> كل اللي تحتاجه لراحة بالك\n> \n> مميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n> \n> موقع لحظي\n> \n> شف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n> \n> تنبيهات الوصول والمغادرة\n> \n> إشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n> \n> خصوصية أولاً\n> \n> بياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n> \n> دوائر متعددة\n> \n> عائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n> \n> حدود جغرافية\n> \n> ارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n> \n> سجل الرحلات\n> \n> راجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n> \n> البداية سهلة\n> \n> ثلاث خطوات وبس\n> \n> من التحميل لأول تنبيه — أقل من دقيقتين.\n> \n> ١\n> \n> حمّل التطبيق\n> \n> نزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n> \n> ٢\n> \n> أنشئ دائرتك\n> \n> ادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n> \n> ٣\n> \n> اطمن دائماً\n> \n> شف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n> \n> جاهز تجرّب زون؟\n> \n> انضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n> \n> حمّل منApp Store\n> \n> حمّل منGoogle Play",
+    "sources": [
+      {
+        "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+        "source_type": "web",
+        "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+        "filename": "زون — تطمن على من تحب، في كل مكان",
+        "section": "زون — تطمن على من تحب، في كل مكان",
+        "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+        "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+        "url": "https://zoneapp.co/",
+        "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+        "truncated": 0,
+        "retrieval_mode": "scoped_snapshot",
+        "evidence_id": "E1"
+      }
+    ],
+    "status": "answered",
+    "answer_method": "extractive",
+    "timings": {
+      "retrieval": 49.95265104199643,
+      "generation": 21.110427459003404,
+      "total": 71.06349149999733
+    },
+    "research_trace": [
+      {
+        "agent": "Source scope",
+        "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+        "round": 0,
+        "decision_source": "rule",
+        "status": "complete",
+        "elapsed_ms": 0,
+        "source_ids": [
+          "cdb5c62bf82246fa9014a81c5d2c2a34"
+        ]
+      },
+      {
+        "agent": "MCP connection",
+        "detail": "Discovered 8 source tools through MCP.",
+        "round": 0,
+        "decision_source": "tool",
+        "status": "complete",
+        "elapsed_ms": 0
+      },
+      {
+        "agent": "MCP source tool",
+        "detail": "MCP tool completed.",
+        "round": 0,
+        "decision_source": "tool",
+        "status": "complete",
+        "elapsed_ms": 54,
+        "tool": "list_sources",
+        "arguments": {},
+        "evidence_count": 0,
+        "retrieval_mode": null,
+        "retrieval_query": null,
+        "source_scope": null,
+        "scoped": null
+      },
+      {
+        "agent": "Research planner",
+        "detail": "I need to find out what the Zone app does and who it's designed for based on the",
+        "round": 1,
+        "decision_source": "model",
+        "status": "complete",
+        "elapsed_ms": 20947,
+        "tasks": [
+          {
+            "specialist": "web",
+            "query": "Show me the description of Zone app on the website zoneapp.co\n\nWeb search results:\n\n* The Zone app is a social media platform that allows users to connect with people they like.\n* It offers features such as sharing posts",
+            "reason": ""
+          }
+        ]
+      },
+      {
+        "agent": "Web specialist",
+        "detail": "To find the description of Zone app on the website zoneapp.co",
+        "round": 1,
+        "decision_source": "model",
+        "status": "complete",
+        "elapsed_ms": 10049,
+        "tool": "web_search",
+        "arguments": {
+          "query": "Zone app description zoneapp.co",
+          "limit": 1
+        }
+      },
+      {
+        "agent": "Web tool",
+        "detail": "MCP tool completed.",
+        "round": 1,
+        "decision_source": "tool",
+        "status": "complete",
+        "elapsed_ms": 25,
+        "tool": "web_search",
+        "arguments": {
+          "query": "Zone app description zoneapp.co",
+          "limit": 1
+        },
+        "evidence_count": 1,
+        "retrieval_mode": "scoped_snapshot",
+        "retrieval_query": "Zone app description zoneapp.co",
+        "source_scope": [
+          "cdb5c62bf82246fa9014a81c5d2c2a34"
+        ],
+        "scoped": true
+      },
+      {
+        "agent": "Evidence evaluator",
+        "detail": "The provided JSON contains factual information about Zoon, its features, and how",
+        "round": 1,
+        "decision_source": "model",
+        "status": "sufficient",
+        "elapsed_ms": 18815,
+        "sufficient": true,
+        "evidence_ids": [
+          "E1"
+        ],
+        "missing": [],
+        "followups": []
+      },
+      {
+        "agent": "Answer writer",
+        "detail": "Showing exact source passages; no unsupported generated answer is presented.",
+        "round": 1,
+        "decision_source": "rule",
+        "status": "complete",
+        "elapsed_ms": 21110,
+        "evidence_count": 1
+      }
+    ],
+    "research_mode": "agentic",
+    "research_rounds": 1,
+    "stop_reason": "sufficient_evidence",
+    "tool_calls": 2,
+    "agentic_status": "complete",
+    "answer_kind": "research",
+    "warnings": [],
+    "source_types": [
+      "web"
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-23T01:38:33.023514+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agent_roles.py": "5410cf05c23c75c5dfaf445cc33bbd8b3211b23f4262a2cf5e2ff205b23f7a8d",
+    "agent_sql_validation.py": "1f1420dacc7ff96d00c5719f3c001168f4a3561fd477a860d9074f9332018c49",
+    "research_workflow.py": "0474eab0c7d183169429e894df994e6d28a828ad655357b551df632daf6e347d",
+    "space_mcp.py": "4b6017bde63dc00c5af891ddfcf15bc79cb418b6632dd9f7fd443a3faf93be8f",
+    "source_connections.py": "4cab342eca21a1ceb1ad6e70ee3ef98bb08e2504da859125108a585a6c2f204f",
+    "web_sources.py": "a47ddf1ccd345264fc9ce59bcb3735a783e8c5c695007eee0ae87a58624d335d",
+    "rag_core.py": "938a6492532670d67c7249a5490f39ade027326dacab65a8231ed76ebf3e7a9f"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": "https://example.com/",
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "doc_warranty",
+      "question": "What is the SmartHome Hub hardware warranty duration in the document?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document"
+      ],
+      "passed": false,
+      "latency_seconds": 28.603,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": false,
+          "actual": "agent_unavailable"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "3-year warranty",
+          "passed": false,
+          "actual": "AI research could not complete a valid decision. Open Details to inspect the research steps. Check your local model in Settings, or turn off Agentic research to use Quick search."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": false,
+          "actual": "agent_error"
+        },
+        {
+          "check": "requested source types",
+          "passed": false,
+          "actual": []
+        },
+        {
+          "check": "source passages retained",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": false,
+          "actual": []
+        }
+      ],
+      "status": "agent_unavailable",
+      "answer_method": "none",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "unavailable",
+      "stop_reason": "agent_error",
+      "result": {
+        "answer": "AI research could not complete a valid decision. Open Details to inspect the research steps. Check your local model in Settings, or turn off Agentic research to use Quick search.",
+        "sources": [],
+        "status": "agent_unavailable",
+        "answer_method": "none",
+        "timings": {
+          "retrieval": 28.602818208004464,
+          "generation": 0.0,
+          "total": 28.602833249999094
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 51,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "AI research stopped: AgentResponseError: The agent returned an invalid decision after one repair attempt: The plan omitted explicitly requested available specialists: document. Include them and write a concrete task query for each; do not replace the requested source with another kind.",
+            "round": 1,
+            "decision_source": "system",
+            "status": "error",
+            "elapsed_ms": 0,
+            "attempted_decision_source": "model"
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "agent_error",
+        "tool_calls": 1,
+        "agentic_status": "unavailable",
+        "answer_kind": "research",
+        "warnings": [
+          "AI research stopped: AgentResponseError: The agent returned an invalid decision after one repair attempt: The plan omitted explicitly requested available specialists: document. Include them and write a concrete task query for each; do not replace the requested source with another kind."
+        ],
+        "source_types": []
+      }
+    }
+  ],
+  "state": "running"
+}

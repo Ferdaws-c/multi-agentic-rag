@@ -1,0 +1,50 @@
+[
+  {
+    "case": "actual_web",
+    "decision": {
+      "sufficient": true,
+      "reason": "The source provides a clear explanation of the purpose of the domain.",
+      "missing": [],
+      "followups": [],
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    "passed": true,
+    "seconds": 7.73
+  },
+  {
+    "case": "document",
+    "decision": {
+      "sufficient": true,
+      "reason": "The evidence directly states 'The SmartHome Hub hardware has a 3-year limited\u4fdd\u4fee\u671f",
+      "missing": [],
+      "followups": [],
+      "evidence_ids": [
+        "E1"
+      ]
+    },
+    "passed": true,
+    "seconds": 5.78
+  },
+  {
+    "case": "unsupported",
+    "decision": {
+      "sufficient": false,
+      "reason": "The provided evidence contains information about a domain example but does not p",
+      "missing": [
+        "SmartHome Hub stock price"
+      ],
+      "followups": [
+        {
+          "specialist": "document",
+          "query": "Find historical stock prices of SmartHome Hub",
+          "reason": ""
+        }
+      ],
+      "evidence_ids": []
+    },
+    "passed": true,
+    "seconds": 6.73
+  }
+]

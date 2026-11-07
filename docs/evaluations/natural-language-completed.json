@@ -1,0 +1,1076 @@
+{
+  "path": "Streamlit UI callbacks -> ChatJob -> CancellableChatClient -> real cached models",
+  "prompts_name_sources_or_tools": false,
+  "records": [
+    {
+      "case": "database_count",
+      "question": "How many of our products have more than 30 in stock?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 46.12,
+      "message": {
+        "role": "assistant",
+        "content": "There are 2 products with more than 30 items in stock.",
+        "sources": [
+          {
+            "id": "9df700fdf7124f42809b50957ee06528:AI query:1",
+            "source_type": "database",
+            "filename": "Space_example.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 2",
+            "excerpt": "count = 2",
+            "source_id": "9df700fdf7124f42809b50957ee06528",
+            "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "queried_at": "2026-10-25T19:12:15.010023+00:00",
+            "truncated": false,
+            "parameters": [
+              "30"
+            ],
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 40.172508207993815,
+            "generation": 5.719533333991421,
+            "total": 45.89232645800803
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 53,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from database.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "database"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "To find out how many products currently have more than 30 units in stock.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 19535,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "SELECT COUNT(*) FROM `products` WHERE stock > 30 LIMIT 1;",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "This query will count the number of rows where the stock is greater than 30.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 13437,
+              "tool": "database_aggregate",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "table": "products",
+                "column": "stock",
+                "filters": [
+                  {
+                    "column": "stock",
+                    "operator": ">",
+                    "value": "30"
+                  }
+                ]
+              }
+            },
+            {
+              "agent": "Database tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 12,
+              "tool": "database_aggregate",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "table": "products",
+                "column": "stock",
+                "filters": [
+                  {
+                    "column": "stock",
+                    "operator": ">",
+                    "value": "30"
+                  }
+                ]
+              },
+              "evidence_count": 1,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null,
+              "executed_sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+              "query_parameters": [
+                "30"
+              ],
+              "source_id": "9df700fdf7124f42809b50957ee06528"
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence shows there are 2 products with more than 30 in stock.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 6720,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5720,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "database"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "database_inventory",
+      "question": "Which item do we have the most of?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing."
+      ],
+      "elapsed_seconds": 49.91,
+      "message": {
+        "role": "assistant",
+        "content": "I found source passages, but couldn't generate a verified answer from them. Try again or open Sources to inspect the evidence.",
+        "sources": [
+          {
+            "source_type": "database",
+            "filename": "Space_example.sqlite",
+            "content": "The read-only SQL query returned zero matching rows.",
+            "source_id": "9df700fdf7124f42809b50957ee06528",
+            "sql": "SELECT DISTINCT `name` AS `item`, stock FROM `products` WHERE `category` = 'item' ORDER BY stock DESC LIMIT 1",
+            "parameters": [],
+            "queried_at": "2026-10-25T19:13:03.558227+00:00",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "generation_unavailable",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 42.42135420901468,
+            "generation": 7.294336499995552,
+            "total": 49.71598437501234
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Catalog coverage",
+              "detail": "The question matches indexed document topics or live table columns; require evidence from database.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "required_source_types": [
+                "database"
+              ]
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine which item we have the most of based on stock levels.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 14606,
+              "tasks": [
+                {
+                  "specialist": "database",
+                  "query": "SELECT stock FROM products WHERE category = 'item' ORDER BY stock DESC LIMIT 1;",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Database specialist",
+              "detail": "This query will select distinct items sorted by stock descending limit one",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 21172,
+              "tool": "database_query",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "sql": "SELECT DISTINCT `name` AS `item`, stock FROM `products` WHERE `category` = 'item' ORDER BY stock DESC LIMIT 1",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Database tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 13,
+              "tool": "database_query",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528",
+                "sql": "SELECT DISTINCT `name` AS `item`, stock FROM `products` WHERE `category` = 'item' ORDER BY stock DESC LIMIT 1",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null,
+              "executed_sql": "SELECT DISTINCT `name` AS `item`, stock FROM `products` WHERE `category` = 'item' ORDER BY stock DESC LIMIT 1",
+              "query_parameters": [],
+              "source_id": "9df700fdf7124f42809b50957ee06528"
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence shows that there is no item with more than one entry in the stock.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 6608,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "The local writer could not produce a verified answer. Source passages are available separately.",
+              "round": 1,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 7294,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "database"
+          ],
+          "warnings": [
+            "The local writer could not produce a supported answer after two attempts."
+          ],
+          "generation_note": "The local writer could not produce a supported answer after two attempts.",
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "degraded",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "web_zone",
+      "question": "What's Zone? What would I use it for?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 71.68,
+      "message": {
+        "role": "assistant",
+        "content": "Zone is a family application available on both the App Store and Google Play. It brings everyone together in a circle on the map—secure sharing, smart arrival notifications, detailed trip logs.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 46.772586583014345,
+            "generation": 24.747102124994854,
+            "total": 71.5200872500136
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This task requires information from the Zone app's documentation and support. It",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 20457,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app - FAQ and setup guide on zoneapp.co\n\nWhat does Zone app offer?\n\nWhat features does Zone app have?</div>\n<div>What are the benefits of using Zone app over traditional home automation systems?</div>\n<div>Is Zone a",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to gather information about Zone app from its official website",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 7289,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app - FAQ and setup guide on zoneapp.co"
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 14,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app - FAQ and setup guide on zoneapp.co"
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app - FAQ and setup guide on zoneapp.co",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON contains relevant information about Zone, including its app on",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 18985,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 24747,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "web_zone_followup",
+      "question": "Will it alert me when someone gets home?",
+      "passed": false,
+      "failure_reasons": [
+        "Expected factual coverage was missing."
+      ],
+      "elapsed_seconds": 55.23,
+      "message": {
+        "role": "assistant",
+        "content": "Yes, Zoon alerts you if someone enters your designated safe zone on the map.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 37.27938216601615,
+            "generation": 17.785372459009523,
+            "total": 55.06505562501843
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine what actions Zone app will take upon receiving input from a person who",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 16083,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "What does Zone app do when someone gets home? [History]",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To find information about what happens to a user's device when they get home.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 6199,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app alerts on homecoming",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 11,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app alerts on homecoming",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app alerts on homecoming",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON contains relevant information about the application 'Zoon' and",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 14955,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 17785,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "web_zone_arabic",
+      "question": "هل أقدر أشوف تنقلات عائلتي خلال اليوم في زون؟",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 48.17,
+      "message": {
+        "role": "assistant",
+        "content": "نعم، يمكنك مشاهدة تنقلات عائلتك خلال اليوم في زون.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 31.38453908401425,
+            "generation": 16.659996667003725,
+            "total": 48.0447213340085
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Check Zone app documentation for information on transferring family members.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 12743,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app allows viewing of family transfers during the day? [Zoon] - TTM on what you love, everywhere.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about Zone app's features related to family transfers",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 5416,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app allows viewing of family transfers during the day?"
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 8,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app allows viewing of family transfers during the day?"
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app allows viewing of family transfers during the day?",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence contains relevant information about family travel during the day on",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 13195,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 16660,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "unsupported",
+      "question": "Can I use Zone to make video calls?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated explanation of the missing capability."
+      ],
+      "elapsed_seconds": 52.63,
+      "message": {
+        "role": "assistant",
+        "content": "I found source passages, but couldn't generate a verified answer from them. Try again or open Sources to inspect the evidence.",
+        "sources": [
+          {
+            "id": "cdb5c62bf82246fa9014a81c5d2c2a34:0",
+            "source_type": "web",
+            "source_id": "cdb5c62bf82246fa9014a81c5d2c2a34",
+            "filename": "زون — تطمن على من تحب، في كل مكان",
+            "section": "زون — تطمن على من تحب، في كل مكان",
+            "content": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "excerpt": "متاح على App Store و Google Play\n\nتطمن على من تحب،\n\nفي كل مكان.\n\nزون يجمع عائلتك في دائرة واحدة على الخريطة — مشاركة موقع آمنة، تنبيهات وصول ذكية، وسجل رحلات تفصيلي. كل ذلك بخصوصية عربية كاملة.\n\nحمّل زون\n اعرف أكثر\n\nبياناتك مشفّرة بالكامل — أنت من يتحكم بكل شيء\n\n+10K\n\nعائلة تثق بنا\n\n4.9★\n\nمتوسط التقييم\n\n100%\n\nآمن ومشفّر\n\nأ\n\nأحمد · الآن\n\nن\n\nنورة\n\nس\n\nسارة\n\nدائرة العائلة\n الكل بأمان\n\nأ\n ن\n س\n +2\n\n٣ أعضاء متصلين الآن\n\nالمميزات\n\nكل اللي تحتاجه لراحة بالك\n\nمميزات مصممة للعائلة العربية، بخصوصية وأمان كاملين.\n\nموقع لحظي\n\nشف مواقع أحبابك على الخريطة في الوقت الفعلي وبدقة عالية، أينما كانوا.\n\nتنبيهات الوصول والمغادرة\n\nإشعار تلقائي لمّا يوصل أحدهم أو يغادر البيت، المدرسة، أو الشغل.\n\nخصوصية أولاً\n\nبياناتك مشفّرة ومحمية بالكامل. أنت وحدك تتحكم بمن يشوف موقعك ومتى.\n\nدوائر متعددة\n\nعائلة، أصدقاء، شغل — دوائر منفصلة لكل مجموعة بأعضاء وإعدادات مختلفة.\n\nحدود جغرافية\n\nارسم مناطق آمنة على الخريطة، واستلم تنبيهاً فور دخول أحدهم أو خروجه منها.\n\nسجل الرحلات\n\nراجع تنقلات اليوم بخريطة تفصيلية وأوقات دقيقة لكل محطة.\n\nالبداية سهلة\n\nثلاث خطوات وبس\n\nمن التحميل لأول تنبيه — أقل من دقيقتين.\n\n١\n\nحمّل التطبيق\n\nنزّل زون مجاناً وسجّل حسابك في دقيقة واحدة فقط.\n\n٢\n\nأنشئ دائرتك\n\nادعُ عائلتك وأصدقاءك عبر كود الدعوة الخاص بك.\n\n٣\n\nاطمن دائماً\n\nشف مواقع دائرتك واستلم تنبيهات الوصول تلقائياً.\n\nجاهز تجرّب زون؟\n\nانضم لآلاف العائلات التي اختارت زون كطريقة أأمن للبقاء على تواصل.\n\nحمّل منApp Store\n\nحمّل منGoogle Play",
+            "url": "https://zoneapp.co/",
+            "fetched_at": "2026-10-24T12:52:26.794471+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "generation_unavailable",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 33.55862308299402,
+            "generation": 18.940375209000194,
+            "total": 52.49945299999672
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "Source scope",
+              "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+              "round": 0,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "source_ids": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ]
+            },
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Determine if Zone supports video calling based on general FAQs",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 13036,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Zone app FAQ - Can I use Zone to make video calls? [FAQ]",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "to find information about using Zone app for making video calls",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 6165,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app FAQ - Can I use Zone to make video calls?",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 11,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Zone app FAQ - Can I use Zone to make video calls?",
+                "limit": 1
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "scoped_snapshot",
+              "retrieval_query": "Zone app FAQ - Can I use Zone to make video calls?",
+              "source_scope": [
+                "cdb5c62bf82246fa9014a81c5d2c2a34"
+              ],
+              "scoped": true
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence contains relevant details about Zone being available on both App",
+              "round": 1,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 14321,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "The local writer could not produce a verified answer. Source passages are available separately.",
+              "round": 1,
+              "decision_source": "rule",
+              "status": "complete",
+              "elapsed_ms": 18940,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "web"
+          ],
+          "warnings": [
+            "The local writer could not produce a supported answer after two attempts."
+          ],
+          "generation_note": "The local writer could not produce a supported answer after two attempts.",
+          "research_mode": "agentic",
+          "research_rounds": 1,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "degraded",
+          "tool_calls": 3,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "research_workflow.py": "10489a0887bbd87da332078e2a8eff299e0eafa6e37a85f06158fb9cce6c5b4b",
+    "rag_core.py": "2b1600fb3f791021e97ea007823a224b4bf52f2dc7f3a04346ab048cfe54daec",
+    "agent_roles.py": "7130b6027d0f1938f6ceb9f895b17a1ceec82273b2d59783dc4bdd00b46eaac4",
+    "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff"
+  },
+  "passed": 3,
+  "total": 6
+}

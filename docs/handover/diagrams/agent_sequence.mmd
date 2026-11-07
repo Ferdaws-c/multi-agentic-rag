@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant UI as Streamlit
+  participant C as Coordinator
+  participant P as Planner AI
+  participant S as Specialist AI roles
+  participant M as MCP tools
+  participant E as Evaluator AI
+  participant W as Answer writer
+  UI->>C: Question and selected source scope
+  C->>M: Discover tools, sources and schemas
+  C->>P: Request bounded research plan
+  P-->>C: Validated tasks
+  loop Until sufficient or limits reached
+    C->>S: Source tasks and scoped catalog
+    S-->>C: Validated tool actions
+    C->>M: Execute permitted actions
+    M-->>C: Sources, receipts and warnings
+    C->>E: Evidence pool and original request
+    E-->>C: Selected IDs or follow-up tasks
+  end
+  C->>W: Evidence or incomplete status
+  W-->>UI: Checked answer and provenance

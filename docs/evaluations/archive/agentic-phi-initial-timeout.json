@@ -1,0 +1,14 @@
+{
+  "model": "phi-3.5-mini",
+  "date": "2026-10-22",
+  "evaluation": "Initial native CPU run with 512-token role limit",
+  "completed": false,
+  "observed_first_case": {
+    "case": "doc_warranty",
+    "elapsed_seconds": 161.74,
+    "stop_reason": "time_budget",
+    "stage_reached": "planner",
+    "passed": false
+  },
+  "note": "Stopped the isolated evaluation process during the second case because the first planning decision exceeded the default between-step budget. No successful full-pipeline result is claimed. User app data was untouched."
+}

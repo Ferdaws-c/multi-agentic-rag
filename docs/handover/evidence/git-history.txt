@@ -1,0 +1,91 @@
+170920a 2026-07-23T15:41:08+03:00 Replace private source documents with standard public test documents (faq, setup_guide, specifications, troubleshooting, warranty)
+fae5aef 2026-07-23T15:21:24+03:00 Restore clean_source_preview function in app.py
+a9ffb90 2026-07-23T15:17:36+03:00 Fix missing Path import in app.py
+af73d26 2026-07-23T15:14:43+03:00 Fix codebase inconsistencies, align top_k defaults, and open documents directly in OS default application
+155e781 2026-07-23T01:18:08+03:00 perf: optimize embedding generation in ingest.py with batch_size=128 and live progress reporting
+3b72cfb 2026-07-23T00:50:21+03:00 fix: prevent offloading mid-ingestion and enforce Keep setting in force_unload_after
+4c684ce 2026-07-22T23:07:04+03:00 docs: add Google Drive live demo video link to README.md and DEMO_SCRIPT.md
+3cd7542 2026-07-22T22:30:17+03:00 feat: convert and ingest 5 formatted DOCX profile documents with 100% test pass rate
+5e752a3 2026-07-22T22:00:30+03:00 test: update knowledge base document and achieve 100% pass rate across 12 test cases
+8d30ad6 2026-07-22T21:54:16+03:00 docs: polish README.md relative documentation link for GitHub rendering
+309022f 2026-07-22T21:51:34+03:00 docs: finalize PROJECT_REPORT.md, DEMO_SCRIPT.md, DOCUMENTATION.md, and README.md
+cb11adf 2026-07-22T21:47:41+03:00 feat: include source documents knowledge base in repository
+9f5e2fd 2026-07-22T21:29:32+03:00 refactor: enforce UNIFIED_APP_NAME ('local_rag_assistant') across all scripts to prevent C: drive model cache duplication
+e48a5e3 2026-07-22T19:56:45+03:00 docs: add Grounded RAG Extraction Rules section to README.md
+050385d 2026-07-22T19:52:51+03:00 feat: complete 5-stage CUDA memory offloading engine, persistent settings, self-healing model state, and clean RAG output
+7cccd02 2026-07-22T02:22:27+03:00 Remove private source documents from GitHub tracking and ignore source_documents contents
+1c7406e 2026-07-22T02:19:59+03:00 Clear model status widget after loading so it doesn't flash on cached queries
+68f12fe 2026-07-22T02:17:45+03:00 Ignore scratch directory in git
+c5133bf 2026-07-22T02:16:12+03:00 Set MAX_TOKENS to 140 to prevent mid-sentence truncation while preserving 22s average latency
+16dae7f 2026-07-22T02:00:14+03:00 Optimize context line deduplication and token cap for faster local CPU generation
+e2fe41e 2026-07-22T01:53:30+03:00 Expand MAX_CHUNK_CHARS to 800 and ban (Note: ...) meta-commentary disclaimers
+e7efdad 2026-07-22T01:40:53+03:00 Convert raw TXT files to formatted Word DOCX documents and upgrade ingest.py to parse Word tables and paragraphs
+fdaf2cd 2026-07-22T01:26:41+03:00 Add 4-sentence response cap to prompt to enforce brevity
+e957a59 2026-07-22T01:22:45+03:00 Require minimum 3-sentence answers and raise MAX_TOKENS to 350 to give the model room to elaborate
+9284dfe 2026-07-22T01:20:04+03:00 Increase chunk overlap from 5 to 8 lines to prevent Student ID and Document ID from being split across chunk boundaries
+cb39c80 2026-07-22T01:14:34+03:00 Inject conversational context directly into embedding search to solve pronoun resolution database misses natively
+f46ca1d 2026-07-22T01:12:48+03:00 Add Entity Resolution and strict answering constraint to Phi-3.5-mini prompt to fix pronoun resolution extraction failures
+7db5570 2026-07-22T01:09:32+03:00 Update default auto-free memory timeout from 30 seconds to 2 minutes
+d20d040 2026-07-22T01:01:55+03:00 Isolate Phi-3.5-mini as the exclusive chat model for the system and remove Qwen 0.5B
+39807ed 2026-07-22T00:58:57+03:00 Restore Phi-3.5-mini as the default model and increase top_k back to 5 to prevent context starvation
+fb469ea 2026-07-22T00:52:09+03:00 Pack all RAG rules and context directly into the final User message to bypass broken system-role chat templates in local inference servers
+a70ec54 2026-07-22T00:49:44+03:00 Add tail-end enforcement reminder to user queries to physically prevent pre-trained weight hallucinations in Phi models
+c65e619 2026-07-22T00:48:04+03:00 Restore phi-3.5-mini to the UI dropdown options
+98cc954 2026-07-22T00:44:44+03:00 Optimize system prompt heavily for 0.5B model capacity to eliminate out-of-context hallucinations
+71fe3cb 2026-07-22T00:42:17+03:00 Fix Qwen 0.5B instruction forgetting by injecting a final system reminder right before the user query
+cfcf125 2026-07-22T00:37:10+03:00 Fix IndexError when reingesting documents by updating hardcoded model fallback index
+4ede4e6 2026-07-22T00:32:46+03:00 Fix out-of-bounds index error in model selectbox after removing Phi options
+95740e2 2026-07-22T00:29:59+03:00 Execute aggressive speed optimization plan: hardcode Qwen 0.5B, reduce top_k retrieval, and shrink conversational memory
+15488d0 2026-07-22T00:23:52+03:00 Fix instruction-following hallucination by banning meta-commentary and re-introducing a safe few-shot refusal example
+7c4cfea 2026-07-22T00:09:04+03:00 Fix LLM formatting hallucination by rewriting system prompt rules and removing confusing few-shot examples
+32cebec 2026-07-22T00:03:00+03:00 Add explicit PII authorization to system prompt to bypass RLHF privacy refusal guardrails
+d5ebb73 2026-07-21T23:56:02+03:00 Optimize system prompt by heavily compressing rules to reduce token count and improve inference speed
+77d1b0f 2026-07-21T23:50:55+03:00 Generalize entity resolution rule to apply globally across all entities (people, machines, manuals) within the knowledge base
+6906d90 2026-07-21T23:46:21+03:00 Fix entity resolution hallucination by explicitly allowing LLM to link facts across chunks with identical source names
+f70320d 2026-07-21T23:45:09+03:00 Streamline RAG system prompt to prevent small models from hallucinating on complex negative constraints
+3cc7085 2026-07-21T23:43:22+03:00 Fix UI formatting for source previews by stripping large visual dividers and collapsing whitespace
+b1d0fe2 2026-07-21T23:37:38+03:00 Fix NameError by importing 're' globally in rag_core.py
+2a8dc2b 2026-07-21T23:33:25+03:00 Fix tabular data grade extraction and strip Document prefix from chunk content directly
+1808c93 2026-07-21T23:07:01+03:00 Fix Streamlit chat history UI bug by injecting zero-width spaces to force uniqueness on duplicate chat titles
+c665e6a 2026-07-21T23:06:26+03:00 Fix Streamlit selectbox bug that incorrectly routed duplicate chat titles by injecting zero-width spaces to guarantee unique format_func keys
+7c82a85 2026-07-21T23:03:57+03:00 Enforce strict AI protocols: RAG caching, memory unload defaults, numeric rule injection, and post-ingestion purge
+dc6914c 2026-07-21T22:44:05+03:00 Completely remove all memory unloading logic to fix critical SDK memory leak. Streamlit cache will now hold a single, stable instance of the models permanently.
+4ca987a 2026-07-21T22:33:46+03:00 Fix memory leak: iterate over a copy of loaded models to prevent skipping during unload
+77c63e3 2026-07-21T22:29:13+03:00 Add explicit gc.collect() to force_unload to fully release Python-held model references back to the OS
+a6f5253 2026-07-21T22:17:26+03:00 Fix GPA hallucination: add no-calculation rule to system prompt, and strip metadata from sources panel display
+347813b 2026-07-21T21:43:30+03:00 Fix timer never counting down: remove ping() from set_timeout and set_busy to prevent Streamlit re-renders from resetting the idle clock
+0898044 2026-07-21T21:38:41+03:00 Fix chat history duplicate selection glitch using invisible padding and update default auto-unload timer to 2 minutes
+95b9e16 2026-07-21T21:28:29+03:00 Add explicit force_unload to MemoryMonitor and trigger it immediately after ingestion and knowledge base clearance
+933b55c 2026-07-21T21:20:32+03:00 Fix source attribution confusion by stripping chunk metadata before building prompt and using explicit START/END source blocks
+34133ca 2026-07-21T21:06:50+03:00 Add is_busy flag to MemoryMonitor to prevent models from unloading while actively generating answers or ingesting documents
+a4a0b7c 2026-07-21T20:57:42+03:00 Remove hardcoded personalization from document chunk metadata to make system completely generic
+b291aae 2026-07-21T20:41:17+03:00 Relocate Auto-Free Memory dropdown higher up in the sidebar to prevent mobile cutoff
+f3828fc 2026-07-21T20:40:22+03:00 Force sidebar scrollability and add bottom padding to prevent dropdown cutoff
+ba6e793 2026-07-21T20:37:10+03:00 Replace manual Free Memory button with an automated background idle timer
+86fd7eb 2026-07-21T20:31:03+03:00 Lower MIN_SCORE_THRESHOLD to 0.25 and increase top_k to 8 to improve retrieval of structural transcript chunks
+e4a037e 2026-07-21T20:18:29+03:00 Add few-shot prompting to force small models to adhere to refusal rules
+9eb06b1 2026-07-21T20:14:02+03:00 Add 'Free Memory' button to explicitly unload models from SDK and clear Streamlit cache
+71f8b0f 2026-07-21T19:56:32+03:00 Rewrite demo script to plain English
+52fef96 2026-07-21T19:50:46+03:00 Set sidebar colors: dark=#0e1117 light=#ffffff
+392db45 2026-07-21T19:48:30+03:00 Fix light mode sidebar: use MutationObserver to dynamically apply correct background
+6875280 2026-07-21T19:46:25+03:00 Add off-white sidebar background for light mode
+d9f25ed 2026-07-21T19:45:32+03:00 Configure off-white light mode background overrides
+ff67f71 2026-07-21T19:37:26+03:00 Set sidebar background color to #0e1117
+c38e7b3 2026-07-21T19:35:11+03:00 Set sidebar background to match main app background color
+3cf30e9 2026-07-21T19:34:00+03:00 Restore default Streamlit theme colors and use native secondary background variable for sidebar
+18e0165 2026-07-21T19:32:55+03:00 Change sidebar color to black
+2c647cc 2026-07-21T19:30:54+03:00 Fix mobile sidebar transparency via config.toml theme + aggressive CSS
+4852ba5 2026-07-21T19:28:15+03:00 Fix mobile sidebar transparency
+fa088f1 2026-07-20T19:03:57+03:00 Add comprehensive project report
+93f5520 2026-07-20T17:35:51+03:00 Finalize Ferdaws Qaem Local RAG Assistant
+2a222c0 2026-07-19T14:32:32+03:00 fix: Resolve New Chat selectbox widget state mismatch
+84b0c3f 2026-07-19T14:29:47+03:00 feat: Add selectbox chat history dropdown, lazy session instantiation, and search filter
+c1c095e 2026-07-19T14:28:05+03:00 feat: Implement lazy session instantiation to prevent database bloating
+ecc89eb 2026-07-19T14:24:42+03:00 feat: Add selectbox chat history, search query, and auto-cleanup of empty sessions
+fa5f674 2026-07-19T14:18:20+03:00 style: Clean up chat history sidebar UI
+813ca6f 2026-07-19T14:13:52+03:00 style: Simplify chat history UI sidebar buttons
+54e4f1d 2026-07-19T14:13:03+03:00 fix: Update query expansion prompt mapping & improve keyboard shortcut interceptor
+47ba17c 2026-07-19T14:08:56+03:00 feat: Add Query Expansion for synonym-friendly vector retrieval
+1b3d134 2026-07-19T14:02:41+03:00 feat: Add persistent chat history with full CRUD
+5e1bfa4 2026-07-19T11:32:26+03:00 Add source documents (knowledge base)
+bfc2c22 2026-07-19T11:05:11+03:00 Initial commit: SmartHome Hub v2.0 Local RAG Assistant

@@ -1,0 +1,546 @@
+{
+  "path": "Streamlit UI callbacks -> ChatJob -> CancellableChatClient -> real cached models",
+  "prompts_name_sources_or_tools": false,
+  "records": [
+    {
+      "case": "document_warranty",
+      "question": "How long are the hub and its accessories covered?",
+      "passed": false,
+      "failure_reasons": [
+        "No AI-generated answer.",
+        "Expected factual coverage was missing.",
+        "Expected source type was not used."
+      ],
+      "elapsed_seconds": 100.21,
+      "message": {
+        "role": "assistant",
+        "content": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: duration. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "metadata": {
+          "status": "insufficient_evidence",
+          "answer_method": "none",
+          "timings": {
+            "retrieval": 99.94747745798668,
+            "generation": 0.0,
+            "total": 99.9475449169986
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 56,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 4,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "This task requires accessing the content of the Example Domain website to find a",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 20838,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Find out how long the hub and its accessories are covered under warranty on Example Domain website.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To gather information about warranty coverage for hubs and accessories from the",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 11916,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Find out how long the hub and its accessories are covered under warranty on Example Domain website."
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 28,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Find out how long the hub and its accessories are covered under warranty on Example Domain website."
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "Find out how long the hub and its accessories are covered under warranty on Example Domain website",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The provided JSON structure does not contain enough information to determine how",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 8335,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "the length of the hub and its accessories coverage period"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "What is the duration of the warranty on the hub and its accessories?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "What is the duration of the warranty on the hub and its accessories?",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the duration of the warranty on the hub and its access",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 11423,
+              "tool": "document_search",
+              "arguments": {
+                "query": "duration of warranty on hub and accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "What is the duration of the warranty on the hub and its accessories?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 1124,
+              "tool": "document_search",
+              "arguments": {
+                "query": "duration of warranty on hub and accessories",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "What is the duration of the warranty on the hub and its accessories?"
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "duration of warranty on hub and accessories",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The evidence provided does not contain information about how long the hub and/or",
+              "round": 2,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 9995,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "accessories"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Does the document mention the duration of coverage for accessories?",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 3,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Does the document mention the duration of coverage for accessories?",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about accessory coverage duration from the given documents",
+              "round": 3,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 12063,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Does the document mention the duration of coverage for accessories?",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "Does the document mention the duration of coverage for accessories?"
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 3,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 1055,
+              "tool": "document_search",
+              "arguments": {
+                "query": "Does the document mention the duration of coverage for accessories?",
+                "limit": 3,
+                "document_filter": [
+                  "warranty.txt"
+                ],
+                "focus_query": "Does the document mention the duration of coverage for accessories?"
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "Does the document mention the duration of coverage for accessories?",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "Evidence ID 'E2' covers accessory coverage but does not provide information on a",
+              "round": 3,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 22658,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "duration"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Find the duration of the warranty for physical damage related to third-party accessories",
+                  "reason": ""
+                }
+              ]
+            }
+          ],
+          "source_types": [],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 3,
+          "stop_reason": "round_limit",
+          "agentic_status": "degraded",
+          "tool_calls": 5,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    },
+    {
+      "case": "document_power",
+      "question": "What power adapter does the hub need?",
+      "passed": true,
+      "failure_reasons": [],
+      "elapsed_seconds": 57.38,
+      "message": {
+        "role": "assistant",
+        "content": "The hub needs a 12V DC, 2A power adapter included with the box. There is no built-in battery.",
+        "sources": [
+          {
+            "id": 52,
+            "filename": "specifications.txt",
+            "content": "The hub uses a 12V DC, 2A power adapter (included in the box).\n\nThere is no built-in battery.\n\nPower consumption under normal load is approximately 8 watts.\n\nThe device does not support Power over Ethernet (PoE).",
+            "excerpt": "The hub uses a 12V DC, 2A power adapter (included in the box).\n\nThere is no built-in battery.\n\nPower consumption under normal load is approximately 8 watts.\n\nThe device does not support Power over Ethernet (PoE).",
+            "page": null,
+            "section": "Power Supply",
+            "chunk_index": 3,
+            "semantic_score": 0.6122506753485943,
+            "lexical_score": 0.7329588503851776,
+            "rank_score": 0.5999181754525926,
+            "score": 0.5999181754525926,
+            "retrieval_match": "hybrid",
+            "source_type": "document",
+            "retrieval_mode": "hybrid",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          }
+        ],
+        "metadata": {
+          "status": "answered",
+          "answer_method": "generated",
+          "timings": {
+            "retrieval": 52.78014175000135,
+            "generation": 4.448980792003567,
+            "total": 57.22945129200525
+          },
+          "answer_kind": "research",
+          "research_trace": [
+            {
+              "agent": "MCP connection",
+              "detail": "Discovered 8 source tools through MCP.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 0
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 3,
+              "tool": "list_sources",
+              "arguments": {},
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "MCP source tool",
+              "detail": "MCP tool completed.",
+              "round": 0,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 2,
+              "tool": "database_schema",
+              "arguments": {
+                "source_id": "9df700fdf7124f42809b50957ee06528"
+              },
+              "evidence_count": 0,
+              "retrieval_mode": null,
+              "retrieval_query": null,
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Research planner",
+              "detail": "Find out what power adapter the hub requires by checking the documentation and a",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 19091,
+              "tasks": [
+                {
+                  "specialist": "web",
+                  "query": "Search online for 'power adapter needed for hub' on Example Domain and check Space example.sqlite for any related information.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Web specialist",
+              "detail": "To find out what power adapter a hub needs from the given data.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 10206,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Power adapter needed for hub",
+                "limit": 1
+              }
+            },
+            {
+              "agent": "Web tool",
+              "detail": "MCP tool completed.",
+              "round": 1,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 22,
+              "tool": "web_search",
+              "arguments": {
+                "query": "Power adapter needed for hub",
+                "limit": 1
+              },
+              "evidence_count": 0,
+              "retrieval_mode": "lexical",
+              "retrieval_query": "Power adapter needed for hub",
+              "source_scope": null,
+              "scoped": false
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "No relevant information provided.",
+              "round": 1,
+              "decision_source": "model",
+              "status": "needs_research",
+              "elapsed_ms": 7159,
+              "sufficient": false,
+              "accepted": false,
+              "evidence_ids": [],
+              "missing": [
+                "hub model/model number"
+              ],
+              "followups": [
+                {
+                  "specialist": "document",
+                  "query": "Find details on the hub's specifications.",
+                  "reason": ""
+                }
+              ]
+            },
+            {
+              "agent": "Research coordinator",
+              "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+              "round": 2,
+              "decision_source": "system",
+              "status": "complete",
+              "elapsed_ms": 0,
+              "tasks": [
+                {
+                  "specialist": "document",
+                  "query": "Find details on the hub's specifications.",
+                  "reason": ""
+                }
+              ],
+              "requested_by": "Evidence evaluator"
+            },
+            {
+              "agent": "Document specialist",
+              "detail": "To find information about the hub's power adapter requirement",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 7729,
+              "tool": "document_search",
+              "arguments": {
+                "query": "hub power adapter requirements",
+                "limit": 1,
+                "document_filter": [
+                  "specifications.txt"
+                ],
+                "focus_query": "Find details on the hub's specifications."
+              }
+            },
+            {
+              "agent": "Document tool",
+              "detail": "MCP tool completed.",
+              "round": 2,
+              "decision_source": "tool",
+              "status": "complete",
+              "elapsed_ms": 959,
+              "tool": "document_search",
+              "arguments": {
+                "query": "hub power adapter requirements",
+                "limit": 1,
+                "document_filter": [
+                  "specifications.txt"
+                ],
+                "focus_query": "Find details on the hub's specifications."
+              },
+              "evidence_count": 1,
+              "retrieval_mode": "hybrid",
+              "retrieval_query": "hub power adapter requirements",
+              "source_scope": null,
+              "scoped": null
+            },
+            {
+              "agent": "Evidence evaluator",
+              "detail": "The document specifies that the hub requires a 12V DC, 2A power adapter.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "sufficient",
+              "elapsed_ms": 7586,
+              "sufficient": true,
+              "accepted": true,
+              "evidence_ids": [
+                "E1"
+              ],
+              "missing": [],
+              "followups": []
+            },
+            {
+              "agent": "Answer writer",
+              "detail": "Local AI answer passed grounding checks.",
+              "round": 2,
+              "decision_source": "model",
+              "status": "complete",
+              "elapsed_ms": 4449,
+              "evidence_count": 1
+            }
+          ],
+          "source_types": [
+            "document"
+          ],
+          "warnings": [],
+          "research_mode": "agentic",
+          "research_rounds": 2,
+          "stop_reason": "sufficient_evidence",
+          "agentic_status": "complete",
+          "tool_calls": 4,
+          "model": "qwen2.5-1.5b"
+        }
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "research_workflow.py": "d3c0cfbf845b21f2f183e16b33a8e84ba88ac2da44970dc267611dd5a39311a4",
+    "rag_core.py": "581083c49609fc47108501707bf94ebada4e66ecf95203226d0b8a6554973386",
+    "agent_roles.py": "995f29bbfd84e1361c1c0bc831f07e8e25d12f82d0a706783206357d44a0d8d6",
+    "space_mcp.py": "8d6e8351d28194ee664d955282dfd4b9775aa1ad637d63ab604ac181f7b8d8c0"
+  },
+  "passed": 1,
+  "total": 2
+}

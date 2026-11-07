@@ -1,0 +1,1706 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-23T01:43:30.249923+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agent_roles.py": "b4c5cf0969fc00122819a2ccbf9f3b960379cfb579f7f6006cde9a44e4b3c297",
+    "agent_sql_validation.py": "1f1420dacc7ff96d00c5719f3c001168f4a3561fd477a860d9074f9332018c49",
+    "research_workflow.py": "b30e9426107b9f30371bb30cf6d93e5ea269bbcb17c82eb94eb3566c11ac0763",
+    "space_mcp.py": "4b6017bde63dc00c5af891ddfcf15bc79cb418b6632dd9f7fd443a3faf93be8f",
+    "source_connections.py": "4cab342eca21a1ceb1ad6e70ee3ef98bb08e2504da859125108a585a6c2f204f",
+    "web_sources.py": "a47ddf1ccd345264fc9ce59bcb3735a783e8c5c695007eee0ae87a58624d335d",
+    "rag_core.py": "938a6492532670d67c7249a5490f39ade027326dacab65a8231ed76ebf3e7a9f"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": "https://example.com/",
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "doc_warranty",
+      "question": "What is the SmartHome Hub hardware warranty duration in the document?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document"
+      ],
+      "passed": true,
+      "latency_seconds": 36.232,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "3 years"
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "document"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": true,
+          "actual": [
+            "hybrid"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "3 years",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "semantic_score": 0.717278862336146,
+            "lexical_score": 0.8052319665832592,
+            "rank_score": 0.6616464945189058,
+            "score": 0.6616464945189058,
+            "retrieval_match": "hybrid",
+            "source_type": "document",
+            "retrieval_mode": "hybrid",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 33.81452579100005,
+          "generation": 2.416787416994339,
+          "total": 36.23139970799821
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 51,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Retrieve the warranty period of the SmartHome Hub from the document.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 11779,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Find 'SmartHome Hub' warranty details in the document.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "The query should directly target the specific information about the warranty on",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 9999,
+            "tool": "document_search",
+            "arguments": {
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "SmartHome Hub",
+              "limit": 1,
+              "query": "find 'SmartHome Hub' warranty details"
+            }
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 1083,
+            "tool": "document_search",
+            "arguments": {
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "SmartHome Hub",
+              "limit": 1,
+              "query": "find 'SmartHome Hub' warranty details"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "hybrid"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "Evidence directly answers the question.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 10859,
+            "sufficient": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 2417,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 2,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "document"
+        ]
+      }
+    },
+    {
+      "case": "sql_filtered_count",
+      "question": "In the database, how many products have stock greater than 30? Use a read-only SQL count.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "database"
+      ],
+      "passed": true,
+      "latency_seconds": 160.284,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "count of 2",
+          "passed": true,
+          "actual": "**[1] SYNTHETIC_example_products.sqlite · AI query**\n\n> count = 2"
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "actual filtered COUNT SQL",
+          "passed": true,
+          "actual": [
+            {
+              "sql": "SELECT COUNT(*) AS count FROM `products` WHERE `stock` > 30 LIMIT 50",
+              "parameters": [],
+              "source_id": "e424d001826a4d718fd01f44e4fd04ce"
+            }
+          ]
+        },
+        {
+          "check": "selected evidence matches the successful filtered COUNT request",
+          "passed": true,
+          "actual": [
+            {
+              "sql": "SELECT COUNT(*) AS count FROM `products` WHERE `stock` > 30 LIMIT 50",
+              "parameters": [],
+              "source_id": "e424d001826a4d718fd01f44e4fd04ce"
+            }
+          ]
+        },
+        {
+          "check": "SQL evidence returns 2",
+          "passed": true,
+          "actual": [
+            "count = 2"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "extractive",
+      "research_mode": "agentic",
+      "research_rounds": 2,
+      "agentic_status": "degraded",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "**[1] SYNTHETIC_example_products.sqlite · AI query**\n\n> count = 2",
+        "sources": [
+          {
+            "id": "e424d001826a4d718fd01f44e4fd04ce:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 2",
+            "excerpt": "count = 2",
+            "source_id": "e424d001826a4d718fd01f44e4fd04ce",
+            "sql": "SELECT COUNT(*) AS count FROM `products` WHERE `stock` > 30 LIMIT 50",
+            "queried_at": "2026-10-23T01:46:43.093846+00:00",
+            "truncated": false,
+            "parameters": [],
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "extractive",
+        "timings": {
+          "retrieval": 158.15508962500462,
+          "generation": 2.1280682500000694,
+          "total": 160.28330087500217
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Determine the number of products with stock greater than 30 using the provided `",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 11286,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "Retrieve all product records from the database.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 14,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "e424d001826a4d718fd01f44e4fd04ce"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: SQL LIMIT integer literals must be between 0 and 9223372036854775807. Omit LIMIT for aggregate counts; use the tool's limit argument (1 to 50) to bound returned rows.",
+            "round": 1,
+            "decision_source": "system",
+            "status": "error",
+            "elapsed_ms": 65869,
+            "attempted_decision_source": "model"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "Stock information is required to perform the count.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 14759,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "stock",
+              "database"
+            ],
+            "followups": [
+              {
+                "specialist": "database",
+                "query": "Count products with stock greater than 30.",
+                "reason": "Determine the number of products meeting the condition."
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "Count products with stock greater than 30.",
+                "reason": "Determine the number of products meeting the condition."
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Corrected the SQL query to match the requirements.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 54236,
+            "tool": "database_query",
+            "arguments": {
+              "source_id": "e424d001826a4d718fd01f44e4fd04ce",
+              "sql": "SELECT COUNT(*) AS count FROM `products` WHERE `stock` > 30 LIMIT 50"
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 15,
+            "tool": "database_query",
+            "arguments": {
+              "source_id": "e424d001826a4d718fd01f44e4fd04ce",
+              "sql": "SELECT COUNT(*) AS count FROM `products` WHERE `stock` > 30 LIMIT 50"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "Sufficient data found.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 11941,
+            "sufficient": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Showing exact source passages; no unsupported generated answer is presented.",
+            "round": 2,
+            "decision_source": "rule",
+            "status": "complete",
+            "elapsed_ms": 2128,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 2,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "degraded",
+        "answer_kind": "research",
+        "warnings": [
+          "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: SQL LIMIT integer literals must be between 0 and 9223372036854775807. Omit LIMIT for aggregate counts; use the tool's limit argument (1 to 50) to bound returned rows."
+        ],
+        "source_types": [
+          "database"
+        ]
+      }
+    },
+    {
+      "case": "web_shipping",
+      "question": "How many days does SmartHome Hub standard shipping take according to the saved web page?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "web"
+      ],
+      "passed": true,
+      "latency_seconds": 62.152,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "4-day shipping",
+          "passed": true,
+          "actual": "4 days"
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "web provenance",
+          "passed": true,
+          "actual": "https://space-demo.example/shipping"
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 2,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "4 days",
+        "sources": [
+          {
+            "id": "1923327df62141dea8d99ba7f857b826:0",
+            "source_type": "web",
+            "source_id": "1923327df62141dea8d99ba7f857b826",
+            "filename": "Shipping policy · SYNTHETIC FIXTURE",
+            "section": "Shipping policy · SYNTHETIC FIXTURE",
+            "content": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "excerpt": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "url": "https://space-demo.example/shipping",
+            "fetched_at": "2026-10-23T01:43:40.291387+00:00",
+            "truncated": 0,
+            "score": 0.7700387261075584,
+            "lexical_score": 0.7700387261075584,
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 59.754955666998285,
+          "generation": 2.396181667005294,
+          "total": 62.15121674999682
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Determine the number of days for smart home hub standard shipping.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 10359,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "Retrieve the shipping policy from the web page.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Find the shipping policy on Example Domain.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 12923,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub standard shipping days",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 9,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub standard shipping days",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "No specific information on shipping days found.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 12750,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "shipping_days",
+              "web"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "search online for 'SmartHome Hub standard shipping days'",
+                "reason": "Find the number of days shipping takes."
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "search online for 'SmartHome Hub standard shipping days'",
+                "reason": "Find the number of days shipping takes."
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Search the web for information on how long it takes to ship a SmartHome Hub.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 11777,
+            "tool": "web_search",
+            "arguments": {
+              "query": "search online for 'SmartHome Hub standard shipping days'"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 15,
+            "tool": "web_search",
+            "arguments": {
+              "query": "search online for 'SmartHome Hub standard shipping days'"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "Evidence directly answers the question.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 11880,
+            "sufficient": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 2396,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 2,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "web"
+        ]
+      }
+    },
+    {
+      "case": "combined_sources",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and standard shipping time from the saved web page. Cite each source.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document",
+        "database",
+        "web"
+      ],
+      "passed": false,
+      "latency_seconds": 153.355,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": false,
+          "actual": "agent_unavailable"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "3-year warranty",
+          "passed": false,
+          "actual": "AI research could not complete a valid decision. Open Details to inspect the research steps. Check your local model in Settings, or turn off Agentic research to use Quick search."
+        },
+        {
+          "check": "three products",
+          "passed": false,
+          "actual": "AI research could not complete a valid decision. Open Details to inspect the research steps. Check your local model in Settings, or turn off Agentic research to use Quick search."
+        },
+        {
+          "check": "4-day shipping",
+          "passed": false,
+          "actual": "AI research could not complete a valid decision. Open Details to inspect the research steps. Check your local model in Settings, or turn off Agentic research to use Quick search."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": false,
+          "actual": "agent_error"
+        },
+        {
+          "check": "requested source types",
+          "passed": false,
+          "actual": []
+        },
+        {
+          "check": "source passages retained",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web provenance",
+          "passed": false,
+          "actual": "https://space-demo.example/shipping"
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": true,
+          "actual": [
+            "hybrid"
+          ]
+        },
+        {
+          "check": "database evidence establishes total of 3",
+          "passed": false,
+          "actual": []
+        }
+      ],
+      "status": "agent_unavailable",
+      "answer_method": "none",
+      "research_mode": "agentic",
+      "research_rounds": 2,
+      "agentic_status": "unavailable",
+      "stop_reason": "agent_error",
+      "result": {
+        "answer": "AI research could not complete a valid decision. Open Details to inspect the research steps. Check your local model in Settings, or turn off Agentic research to use Quick search.",
+        "sources": [],
+        "status": "agent_unavailable",
+        "answer_method": "none",
+        "timings": {
+          "retrieval": 153.35487029200158,
+          "generation": 0.0,
+          "total": 153.3548878330039
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Ensure the correct sources are used.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 24193,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Retrieve the hardware warranty details from the document.",
+                "reason": ""
+              },
+              {
+                "specialist": "database",
+                "query": "Query the total product count from the database.",
+                "reason": ""
+              },
+              {
+                "specialist": "web",
+                "query": "Fetch the standard shipping time from the web page.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "This will directly provide the required information about the hardware warranty.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 9865,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the hardware warranty details from the document.",
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty details from the document."
+            }
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 13,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "e424d001826a4d718fd01f44e4fd04ce"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: SQL LIMIT integer literals must be between 0 and 9223372036854775807. Omit LIMIT for aggregate counts; use the tool's limit argument (1 to 50) to bound returned rows.",
+            "round": 1,
+            "decision_source": "system",
+            "status": "error",
+            "elapsed_ms": 63679,
+            "attempted_decision_source": "model"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Retrieve the standard shipping time from the specified web page using its unique",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 15486,
+            "tool": "web_search",
+            "arguments": {
+              "query": "standard shipping time from the web page",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 89,
+            "tool": "web_search",
+            "arguments": {
+              "query": "standard shipping time from the web page",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 2129,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the hardware warranty details from the document.",
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty details from the document."
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "hybrid"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "Sufficient data found. Coverage guard: missing requested database, web evidence.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 10435,
+            "sufficient": false,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [
+              "database",
+              "web"
+            ],
+            "followups": []
+          },
+          {
+            "agent": "Research planner",
+            "detail": "AI research stopped: AgentResponseError: The agent returned an invalid decision after one repair attempt: The plan omitted explicitly requested available specialists: database. Include them and write a concrete task query for each; do not replace the requested source with another kind.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "error",
+            "elapsed_ms": 0,
+            "attempted_decision_source": "model"
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 2,
+        "stop_reason": "agent_error",
+        "tool_calls": 4,
+        "agentic_status": "unavailable",
+        "answer_kind": "research",
+        "warnings": [
+          "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: SQL LIMIT integer literals must be between 0 and 9223372036854775807. Omit LIMIT for aggregate counts; use the tool's limit argument (1 to 50) to bound returned rows.",
+          "AI research stopped: AgentResponseError: The agent returned an invalid decision after one repair attempt: The plan omitted explicitly requested available specialists: database. Include them and write a concrete task query for each; do not replace the requested source with another kind."
+        ],
+        "source_types": []
+      }
+    },
+    {
+      "case": "unsupported",
+      "question": "What will the SmartHome Hub stock price be next year?",
+      "expected_status": "insufficient_evidence",
+      "expected_source_types": [],
+      "passed": true,
+      "latency_seconds": 70.164,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "insufficient_evidence"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "no unsupported supporting sources",
+          "passed": true,
+          "actual": 0
+        },
+        {
+          "check": "no fabricated numerical forecast",
+          "passed": true,
+          "actual": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: future_price. Try a more specific question or add a relevant source. See Research steps for the searches attempted."
+        }
+      ],
+      "status": "insufficient_evidence",
+      "answer_method": "none",
+      "research_mode": "agentic",
+      "research_rounds": 3,
+      "agentic_status": "degraded",
+      "stop_reason": "round_limit",
+      "result": {
+        "answer": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: future_price. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "sources": [],
+        "status": "insufficient_evidence",
+        "answer_method": "none",
+        "timings": {
+          "retrieval": 70.16354525000497,
+          "generation": 0.0,
+          "total": 70.16357658400375
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Retrieve historical stock prices of the SmartHome Hub product.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 7743,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "Query the web for 'SmartHome Hub stock price', fetch data from Example Domain.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Search for the future stock price of the SmartHome Hub.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 7756,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub stock price next year"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 14,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub stock price next year"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "No information on future updates affecting synthetic fixture data.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 12390,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "Synthetic fixture data update frequency"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "Synthetic fixture data update frequency.",
+                "reason": "Determine if there's a scheduled update for synthetic fixture data."
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "Synthetic fixture data update frequency.",
+                "reason": "Determine if there's a scheduled update for synthetic fixture data."
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Search for information on the update schedule of synthetic fixture data to check",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 9533,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Synthetic fixture data update frequency."
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 7,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Synthetic fixture data update frequency."
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "no web source provides future stock price information.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 11986,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "future_stock_price"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "synthetic fixture smarthome hub stock price next year",
+                "reason": "find future stock price information"
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 3,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "synthetic fixture smarthome hub stock price next year",
+                "reason": "find future stock price information"
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "searching for future stock price information related to the Synthetic Fixture Sm",
+            "round": 3,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 9378,
+            "tool": "web_search",
+            "arguments": {
+              "query": "synthetic fixture smarthome hub stock price next year"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 3,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 7,
+            "tool": "web_search",
+            "arguments": {
+              "query": "synthetic fixture smarthome hub stock price next year"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "no future price information found",
+            "round": 3,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 11313,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "future_price"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "synthetic fixture smarthome hub price prediction",
+                "reason": "find future price information on synthetic fixture"
+              }
+            ]
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 3,
+        "stop_reason": "round_limit",
+        "tool_calls": 4,
+        "agentic_status": "degraded",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": []
+      }
+    },
+    {
+      "case": "live_web",
+      "question": "According to the saved Example Domain web page, what is that domain intended for?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "web"
+      ],
+      "passed": false,
+      "latency_seconds": 78.098,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": false,
+          "actual": "insufficient_evidence"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "documentation examples",
+          "passed": true,
+          "actual": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: Documentation Examples; Missing requested source: web. Try a more specific question or add a relevant source. See Research steps for the searches attempted."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": false,
+          "actual": "round_limit"
+        },
+        {
+          "check": "requested source types",
+          "passed": false,
+          "actual": []
+        },
+        {
+          "check": "source passages retained",
+          "passed": false,
+          "actual": 0
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "web provenance",
+          "passed": false,
+          "actual": "https://example.com/"
+        }
+      ],
+      "status": "insufficient_evidence",
+      "answer_method": "none",
+      "research_mode": "agentic",
+      "research_rounds": 3,
+      "agentic_status": "degraded",
+      "stop_reason": "round_limit",
+      "result": {
+        "answer": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: Documentation Examples; Missing requested source: web. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "sources": [],
+        "status": "insufficient_evidence",
+        "answer_method": "none",
+        "timings": {
+          "retrieval": 78.09795154099993,
+          "generation": 0.0,
+          "total": 78.09796512499452
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 7 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Determine the purpose of Example Domain by querying its web content.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 8323,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "What does Example Domain serve?",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Querying the specific purpose of Example Domain from its saved webpage.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 10592,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Example Domain serves.",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 15,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Example Domain serves.",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The fetched data does not contain details about the purpose of the domain.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 13170,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "Sufficient information to determine the purpose of the domain was not provided.",
+              "web"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "Check the website for information about the purpose of the domain.",
+                "reason": "Determine if there is any specific guidance related to the usage of the domain."
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "Check the website for information about the purpose of the domain.",
+                "reason": "Determine if there is any specific guidance related to the usage of the domain."
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Determine the primary use case of the Example Domain from its webpage content.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 11520,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Check the website for information about the purpose of the domain.",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Check the website for information about the purpose of the domain.",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "No specific information found on the web page.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 11764,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "Purpose of the domain",
+              "web"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "Check the 'Documentation Examples' section on the Example Domain website.",
+                "reason": "Determine if there's information about the purpose of the domain."
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 3,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "Check the 'Documentation Examples' section on the Example Domain website.",
+                "reason": "Determine if there's information about the purpose of the domain."
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "Find documentation examples on the Example Domain webpage.",
+            "round": 3,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 10614,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Documentation Examples",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 3,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 11,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Documentation Examples",
+              "source_id": "855f133dcf5e4560b186369d5866af83"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The question asks directly about the purpose of the domain, which can be found e",
+            "round": 3,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 12052,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "Documentation Examples",
+              "web"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "Check the 'Documentation Examples' section.",
+                "reason": "Determine if there's information about the purpose of the domain."
+              }
+            ]
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 3,
+        "stop_reason": "round_limit",
+        "tool_calls": 4,
+        "agentic_status": "degraded",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": []
+      }
+    }
+  ],
+  "state": "complete",
+  "summary": {
+    "passed": 4,
+    "failed": 2,
+    "total": 6,
+    "actual_model_decision_steps": 32
+  }
+}

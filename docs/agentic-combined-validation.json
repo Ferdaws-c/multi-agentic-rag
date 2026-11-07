@@ -1,0 +1,943 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-23T18:28:10.576347+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agentic_evaluation.py": "5d9f9f66743bb1535e4e8977c2aba977691fec3a14fe3cdd43a54ae401ecedfc",
+    "agent_roles.py": "a86e4ba5d5688d64289236d4b27a8f89ead88e94c72e53c19d5c480b56dd2ce5",
+    "agent_sql_validation.py": "1f1420dacc7ff96d00c5719f3c001168f4a3561fd477a860d9074f9332018c49",
+    "research_workflow.py": "5a380ec09023c0544f694d3d53f4a57cd269491933b7b6b16f67e65425be8d82",
+    "space_mcp.py": "f9999ffe2e62e0f63432db5495c6bcc366db206603697d707e021fe7a402793b",
+    "source_connections.py": "8e707633f79d432c43bababcd79566056e246f57f6abe7feb209ff3b61e5cccd",
+    "web_sources.py": "a47ddf1ccd345264fc9ce59bcb3735a783e8c5c695007eee0ae87a58624d335d",
+    "rag_core.py": "708c889dbff700150c14a4763dacfb2cff110702208cad877fc6b45fd9854b0b"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": "https://example.com/",
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "combined_sources",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and standard shipping time from the saved web page. Cite each source.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document",
+        "database",
+        "web"
+      ],
+      "passed": true,
+      "latency_seconds": 102.516,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nShipping Time: 4 days"
+        },
+        {
+          "check": "three products",
+          "passed": true,
+          "actual": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nShipping Time: 4 days"
+        },
+        {
+          "check": "4-day shipping",
+          "passed": true,
+          "actual": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nShipping Time: 4 days"
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database",
+            "document",
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web provenance",
+          "passed": true,
+          "actual": "https://space-demo.example/shipping"
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": true,
+          "actual": [
+            "hybrid"
+          ]
+        },
+        {
+          "check": "database evidence establishes total of 3",
+          "passed": true,
+          "actual": [
+            "count = 3"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nShipping Time: 4 days",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "semantic_score": 0.623823172396288,
+            "lexical_score": 1.0,
+            "rank_score": 0.9172410979271832,
+            "score": 0.9172410979271832,
+            "retrieval_match": "hybrid",
+            "source_type": "document",
+            "retrieval_mode": "hybrid",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          },
+          {
+            "id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 3",
+            "excerpt": "count = 3",
+            "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3",
+            "sql": "SELECT COUNT(\"id\") AS \"count\" FROM \"products\"",
+            "queried_at": "2026-10-23T18:29:45.617730+00:00",
+            "truncated": false,
+            "parameters": [],
+            "evidence_id": "E2"
+          },
+          {
+            "id": "863aab7614284aa59336da85e2aa7008:0",
+            "source_type": "web",
+            "source_id": "863aab7614284aa59336da85e2aa7008",
+            "filename": "Shipping policy · SYNTHETIC FIXTURE",
+            "section": "Shipping policy · SYNTHETIC FIXTURE",
+            "content": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "excerpt": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "url": "https://space-demo.example/shipping",
+            "fetched_at": "2026-10-23T18:28:26.350477+00:00",
+            "truncated": 0,
+            "score": 0.38169615103916116,
+            "lexical_score": 0.38169615103916116,
+            "evidence_id": "E3"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 96.11386141700496,
+          "generation": 6.400729707995197,
+          "total": 102.51475762500195
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 55,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "I will retrieve the required sections from different sources to fulfill the user",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 15412,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Retrieve the 'hardware_warranty' section from the 'hardware_warranty.txt' document and provide the warranty details as text output.",
+                "reason": ""
+              },
+              {
+                "specialist": "database",
+                "query": "Query the 'SYNTHETIC_example_products.sqlite' database table named 'products' to get the total number of products.",
+                "reason": ""
+              },
+              {
+                "specialist": "web",
+                "query": "Fetch the content of the 'Shipping policy · SYNTHETIC FIXTURE' URL on the 'Example Domain' website and return it as plain text.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To extract the warranty details from the specified document",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 8548,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the 'hardware_warranty' section from the 'hardware_warranty.txt' document",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the 'hardware_warranty' section from the 'hardware_warranty.txt' document and provide the warranty details as text output."
+            }
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 24,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Executes a basic SQL count on the specified table to retrieve the total number.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 41497,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3",
+              "table": "products",
+              "aggregate": "count",
+              "column": "id",
+              "filters": []
+            }
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "To retrieve the specific information needed to answer the question about the web",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 12892,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Fetch the content of the 'Shipping policy · SYNTHETIC FIXTURE' URL on the 'Example Domain' website and return it as plain text.",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 30,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Fetch the content of the 'Shipping policy · SYNTHETIC FIXTURE' URL on the 'Example Domain' website and return it as plain text.",
+              "limit": 1
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": "the content of the Shipping policy · SYNTHETIC FIXTURE on the Example Domain website and return it as plain"
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 36,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3",
+              "table": "products",
+              "aggregate": "count",
+              "column": "id",
+              "filters": []
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "executed_sql": "SELECT COUNT(\"id\") AS \"count\" FROM \"products\"",
+            "query_parameters": [],
+            "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3"
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 1408,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the 'hardware_warranty' section from the 'hardware_warranty.txt' document",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the 'hardware_warranty' section from the 'hardware_warranty.txt' document and provide the warranty details as text output."
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "hybrid",
+            "retrieval_query": "the hardware warranty from the hardware warranty"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence provides the necessary details from different sources as requested.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 16228,
+            "sufficient": true,
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 6401,
+            "evidence_count": 3
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 5,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "database",
+          "document",
+          "web"
+        ]
+      }
+    },
+    {
+      "case": "combined_live_sources",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and what the saved Example Domain web page is for. Cite each source.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document",
+        "database",
+        "web"
+      ],
+      "passed": true,
+      "latency_seconds": 156.666,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 4
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nExample Domain Usage: Documentation example without needing permission (not a service)"
+        },
+        {
+          "check": "three products",
+          "passed": true,
+          "actual": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nExample Domain Usage: Documentation example without needing permission (not a service)"
+        },
+        {
+          "check": "documentation examples",
+          "passed": true,
+          "actual": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nExample Domain Usage: Documentation example without needing permission (not a service)"
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database",
+            "document",
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "web provenance",
+          "passed": true,
+          "actual": "https://example.com/"
+        },
+        {
+          "check": "actual semantic document retrieval",
+          "passed": true,
+          "actual": [
+            "hybrid"
+          ]
+        },
+        {
+          "check": "database evidence establishes total of 3",
+          "passed": true,
+          "actual": [
+            "count = 3"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 3,
+      "agentic_status": "degraded",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "Hardware Warranty: 3 years (from original purchase date)\nTotal Product Count: 3\nExample Domain Usage: Documentation example without needing permission (not a service)",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "semantic_score": 0.6559563274794472,
+            "lexical_score": 1.0,
+            "rank_score": 0.9243103920454783,
+            "score": 0.9243103920454783,
+            "retrieval_match": "hybrid",
+            "source_type": "document",
+            "retrieval_mode": "hybrid",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          },
+          {
+            "id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 3",
+            "excerpt": "count = 3",
+            "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3",
+            "sql": "SELECT COUNT(\"id\") AS \"count\" FROM \"products\"",
+            "queried_at": "2026-10-23T18:32:15.968325+00:00",
+            "truncated": false,
+            "parameters": [],
+            "evidence_id": "E2"
+          },
+          {
+            "id": "fbb736e3a8674ffa941bfefd0bad59f0:0",
+            "source_type": "web",
+            "source_id": "fbb736e3a8674ffa941bfefd0bad59f0",
+            "filename": "Example Domain",
+            "section": "Example Domain",
+            "content": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+            "excerpt": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+            "url": "https://example.com/",
+            "fetched_at": "2026-10-23T18:28:27.118458+00:00",
+            "truncated": 0,
+            "score": 0.40109419654976286,
+            "lexical_score": 0.40109419654976286,
+            "evidence_id": "E3"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 152.872980250002,
+          "generation": 3.792080833998625,
+          "total": 156.6651717499917
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 7,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This plan gathers necessary data using multiple sources to fulfill the question.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 20151,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Retrieve the hardware warranty from the document 'hardware_warranty.txt' and cite it as needed.",
+                "reason": ""
+              },
+              {
+                "specialist": "database",
+                "query": "Query the database 'SYNTHETIC_example_products.sqlite' for the total product count and cite it as needed.",
+                "reason": ""
+              },
+              {
+                "specialist": "web",
+                "query": "Fetch the content of the web page at URL 'https://space-demo.example/shipping' and cite it as needed.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To retrieve the hardware warranty information from the specified text file",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 9439,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the hardware warranty from the document 'hardware_warranty.txt'",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty from the document 'hardware_warranty.txt' and cite it as needed."
+            }
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 22,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: database_search searches text and cannot execute SQL. Use database_aggregate for counts/simple aggregates or database_query for complex SQL, with the inspected source and schema.",
+            "round": 1,
+            "decision_source": "system",
+            "status": "error",
+            "elapsed_ms": 36747,
+            "attempted_decision_source": "model"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "To retrieve the information requested from the specified URL.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 14573,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Fetch the content of the web page at URL 'https://space-demo.example/shipping' and cite it as needed.",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 14,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Fetch the content of the web page at URL 'https://space-demo.example/shipping' and cite it as needed.",
+              "limit": 1
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": "the content of the at space-demo shipping and cite it as needed"
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 1497,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the hardware warranty from the document 'hardware_warranty.txt'",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty from the document 'hardware_warranty.txt' and cite it as needed."
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "hybrid",
+            "retrieval_query": "the hardware warranty hardware warranty"
+          },
+          {
+            "agent": "Source coverage check",
+            "detail": "Required source evidence is still missing: database, web. Evaluation must request more research.",
+            "round": 1,
+            "decision_source": "rule",
+            "status": "needs_research",
+            "elapsed_ms": 0,
+            "missing_source_types": [
+              "database",
+              "web"
+            ]
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The question asks to retrieve information from multiple sources but only one of",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 11169,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "SmartHome Hub hardware warranty from the document",
+              "total product count from the database",
+              "saved Example Domain web page for"
+            ],
+            "followups": [
+              {
+                "specialist": "database",
+                "query": "Retrieve the total number of products sold by the company",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "Retrieve the total number of products sold by the company",
+                "reason": ""
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Counts the total number of products sold by the company",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 32662,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3",
+              "table": "products",
+              "aggregate": "count",
+              "column": "id",
+              "filters": []
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 15,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3",
+              "table": "products",
+              "aggregate": "count",
+              "column": "id",
+              "filters": []
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "executed_sql": "SELECT COUNT(\"id\") AS \"count\" FROM \"products\"",
+            "query_parameters": [],
+            "source_id": "26f6cc9a1c2c4e4cbebbdcb08d0a95f3"
+          },
+          {
+            "agent": "Source coverage check",
+            "detail": "Required source evidence is still missing: web. Evaluation must request more research.",
+            "round": 2,
+            "decision_source": "rule",
+            "status": "needs_research",
+            "elapsed_ms": 0,
+            "missing_source_types": [
+              "web"
+            ]
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The question requires using all three source types (document, database, web) but",
+            "round": 2,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 10030,
+            "sufficient": false,
+            "evidence_ids": [],
+            "missing": [
+              "web"
+            ],
+            "followups": [
+              {
+                "specialist": "web",
+                "query": "Retrieve the 'Hardware Warranty' section from the example domain web page",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 3,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "Retrieve the 'Hardware Warranty' section from the example domain web page",
+                "reason": ""
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "To find the specific Hardware Warranty information on the Example Domain webpage",
+            "round": 3,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 7852,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Retrieve the 'Hardware Warranty' section from the example domain web page",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 3,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 19,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Retrieve the 'Hardware Warranty' section from the example domain web page",
+              "limit": 1
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": "the Hardware Warranty from the example domain"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence covers all sources needed (document, database, web) with proper cit",
+            "round": 3,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 8609,
+            "sufficient": true,
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 3,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3792,
+            "evidence_count": 3
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 3,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 6,
+        "agentic_status": "degraded",
+        "answer_kind": "research",
+        "warnings": [
+          "Database specialist decision rejected: The agent returned an invalid decision after one repair attempt: database_search searches text and cannot execute SQL. Use database_aggregate for counts/simple aggregates or database_query for complex SQL, with the inspected source and schema."
+        ],
+        "source_types": [
+          "database",
+          "document",
+          "web"
+        ]
+      }
+    }
+  ],
+  "state": "complete",
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "actual_model_decision_steps": 15
+  }
+}
