@@ -4,9 +4,10 @@
   "model_responses_mocked": false,
   "user_data_modified": false,
   "implementation_sha256": {
-    "ingest.py": "a03a0fefa9f7883eb6894064fe1f56627f088f273285bba2743357eec9ffc8fd",
+    "ingest.py": "bda1d711776161a37d6eb41915e6ca391bc707aad43e1209ff443bc27931286c",
     "rag_core.py": "9c471c12ed249b669a46599b7364de8b467374e41f264569905cc29ec5f83eba",
     "sdk_utils.py": "eba7180595a1f4b0ad1059405f40b4d7cfb996772983b56de9c08e38bff36f92",
+    "embedding_index.py": "f6d249854aee4308af09be918bc03fb4c76154788f19b47fb14e54960b9c897c",
     "space_mcp.py": "e30a98633aadb7020287ebe19bd2cbecd8d77805a16a5695ed29e997eb81a96a",
     "source_connections.py": "d5916406d232a8db456189e95bbf9d23ac755c18c796d581fc174e170642b94c"
   },

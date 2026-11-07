@@ -597,8 +597,12 @@ def print_report(conn: sqlite3.Connection) -> None:
 
 def main() -> None:
     print("Local RAG — indexing local documents")
-    manager = init_sdk(UNIFIED_APP_NAME)
-    model = load_model(manager, EMBEDDING_MODEL, "embedding model")
+    try:
+        manager = init_sdk(UNIFIED_APP_NAME)
+        model = load_model(manager, EMBEDDING_MODEL, "embedding model")
+    except ModelSetupError as exc:
+        # The CLI, like the UI, should show recovery guidance rather than a native traceback.
+        raise SystemExit(str(exc)) from None
     try:
         result = run_ingestion(model.get_embedding_client(), lambda pct, text: print(f"{pct:.0%}  {text}"))
         if result["status"] != "ok":

@@ -11,7 +11,7 @@ See [root cause, design and recovery](../../WINDOWS_EMBEDDING_FIX.md).
 | Final core component check | Pass with explicit CPU mode; actual downloaded model, six formats, hybrid MCP, denied write, unchanged database hash | `native-final-components.json` |
 | Actual Streamlit upload object and attachment handler | Pass in auto mode; DOCX read/embedded, legacy index fully rebuilt, original and uploaded bytes preserved, new fact retrieved semantically | `windows-upload.json` |
 | Actual local multi-agent workflow | Pass, 1/1 selected SQL-count case; local planner/researcher/evaluator/writer and MCP returned count 2 | `native-agent-sql.json` |
-| Complete local scripted regression suite | 394 tests passed; then the additional partial-GPU-release case passed within 36 targeted checks | `regression.log`, `targeted.log`; final CI includes all 395 tests |
+| Complete local scripted regression suite | 394 tests passed; then additional GPU-release and CLI cases passed within 37 targeted checks | `regression.log`, `targeted.log`; final CI includes all 396 tests |
 | Governance audit, pip check, compilation | Pass | Recorded in the fix PR handoff |
 | Final Windows/macOS CI | See latest-commit jobs and final run link in the fix PR | Full suite retained; CI does not download or run LLMs |
 | Browser file-picker upload | **Not completed** | Extension file-URL permission blocked setting files; native CUA then stopped because it could not verify the Windows browser URL safely. No security settings were changed. |
@@ -24,7 +24,7 @@ No model responses were mocked in native checks. All documents/databases were di
 synthetic fixtures; the user's working app, original index and private files were not used.
 
 Provenance: each raw native record retains its tested source hashes. Auto/upload checks precede
-the final error-only guard for a partially loaded GPU that cannot unload. The later explicit-CPU
+the final error-only guards for a partially loaded GPU that cannot unload and CLI setup display. The later explicit-CPU
 component check covers the final application source, and the new error guard has a targeted test.
 The native-agent record also includes the new index module's hash. No earlier record was relabelled
 as a later run. `mcp-intermediate-failure.json` retains the discovered identity-adapter failure;

@@ -185,6 +185,13 @@ class ProviderLoadFallbackTests(unittest.TestCase):
                 sdk_utils.load_model(SimpleNamespace(), 'qwen')
         self.assertNotIn('C:/private', str(result.exception))
 
+    def test_ingestion_cli_displays_setup_message_without_native_exception_chain(self):
+        with patch.object(ingest, 'init_sdk', side_effect=sdk_utils.ModelSetupError('Restart Space and check setup.')):
+            with self.assertRaises(SystemExit) as result:
+                ingest.main()
+        self.assertEqual(str(result.exception), 'Restart Space and check setup.')
+        self.assertTrue(result.exception.__suppress_context__)
+
     def test_partially_loaded_gpu_release_failure_requests_restart_safely(self):
         gpu = FakeModel('qwen-GPU:1')
         gpu.info.runtime = SimpleNamespace(device_type='GPU', execution_provider='CUDAExecutionProvider')

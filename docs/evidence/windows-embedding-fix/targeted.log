@@ -2,6 +2,7 @@ Accelerated model load failed; trying the same model alias on CPU.
 Accelerated model load failed; trying the same model alias on CPU.
 Provider discovery failed; selecting a built-in CPU variant.
 ----------------------------------------------------------------------
-Ran 36 tests in 1.181s
+Ran 37 tests in 1.260s
 
 OK
+Local RAG � indexing local documents
