@@ -5,11 +5,14 @@ Applies throughout the repository. Ferdaws Qaem is PM and receives no programmin
 PM clarification November 7, 2026: Windows is the primary development, testing and demonstration
 platform. Use Python 3.12, preserve the full CI suite on windows-latest, install the application
 dependencies before testing and distinguish scripted CI from real downloaded-model evidence.
-Keep the SDK variants exclusive. Windows uses the standard SDK 2.2.1 and explicit CPU selection;
+Keep the SDK variants exclusive. Windows uses the standard SDK 2.2.1;
 retain Mac compatibility. Follow-up: automatic selection must check actual EP registration and
 fall back within the same model alias. Never mix embedding variants in one index; track exact
 model ID/dimensions and rebuild derived data safely from preserved originals when needed.
 See docs/WINDOWS_SETUP.md and ADR 0002. No CI bypass or main push.
+Latest PM GPU/workflow request supersedes the former CPU launcher default: use auto,
+prefer a compatible registered GPU and keep explicit cpu/gpu modes. See
+docs/SPACE_WORKFLOW_FIXES.md for real Windows GPU evidence and review status.
 
 PM clarification October 24, 2026: Sprint 1 is research and one individual DOCX report per developer
 so the whole team understands the product big picture. No coding, executable demonstration,

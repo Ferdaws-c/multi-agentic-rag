@@ -1,0 +1,54 @@
+{
+  "dll_directories": [
+    "app-owned CUDA runtime cache",
+    "current EP bundle/bin"
+  ],
+  "loads": [
+    {
+      "name": "cudart64_12.dll",
+      "status": "loaded"
+    },
+    {
+      "name": "cublas64_12.dll",
+      "status": "loaded"
+    },
+    {
+      "name": "cudnn64_9.dll",
+      "status": "loaded"
+    }
+  ],
+  "before": [
+    {
+      "name": "CUDAExecutionProvider",
+      "is_registered": false
+    },
+    {
+      "name": "WebGpuExecutionProvider",
+      "is_registered": false
+    }
+  ],
+  "registration": {
+    "success": true,
+    "status": "Completed",
+    "registered_eps": [
+      "CUDAExecutionProvider"
+    ],
+    "failed_eps": []
+  },
+  "after": [
+    {
+      "name": "CUDAExecutionProvider",
+      "is_registered": true
+    },
+    {
+      "name": "WebGpuExecutionProvider",
+      "is_registered": false
+    }
+  ],
+  "selected": "qwen3-embedding-0.6b-cuda-gpu:1",
+  "inference": {
+    "status": "Pass",
+    "model": "qwen3-embedding-0.6b-cuda-gpu:1",
+    "dimensions": 1024
+  }
+}

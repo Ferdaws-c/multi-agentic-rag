@@ -17,9 +17,10 @@ from pathlib import Path
 import re
 import sqlite3
 import threading
+from functools import lru_cache
 
 from sdk_utils import init_sdk, load_model, UNIFIED_APP_NAME, ModelSetupError
-from embedding_index import EMBEDDING_MODEL, index_state, identity_matches, read_metadata, write_metadata
+from embedding_index import EMBEDDING_MODEL, index_state, identity_matches, read_metadata, write_metadata, client_model_id
 
 BASE_DIR = Path(__file__).parent
 DOCUMENTS_DIR = BASE_DIR / "source_documents"
@@ -452,6 +453,12 @@ def _report(callback, progress: float, label: str) -> None:
             pass
 
 
+@lru_cache(maxsize=256)
+def _library_file_hash(filename, size, modified_ns, changed_ns):
+    """UI-only cache; ingestion always hashes source bytes again before publishing."""
+    return document_hash(Path(filename))
+
+
 def get_library_status() -> list[dict]:
     """Return source-file and index state for the library without loading models."""
     indexed = {}
@@ -481,7 +488,8 @@ def get_library_status() -> list[dict]:
             size = stat.st_size
             modified = datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat()
             if info:
-                state = "changed" if info.get("file_hash") and document_hash(filepath) != info["file_hash"] else "indexed"
+                digest = _library_file_hash(str(filepath), stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+                state = "changed" if info.get("file_hash") and digest != info["file_hash"] else "indexed"
         result.append({"filename": name, "size_bytes": size, "modified_at": modified,
                        "status": state, "chunks": info.get("chunks", 0), "pages": info.get("pages"),
                        "indexed_at": info.get("indexed_at")})
@@ -532,6 +540,17 @@ def run_ingestion(embedding_client, progress_callback=None, target_file=None, is
 
             metadata, indexed_names = index_state(DB_FILE)
             rebuild = bool(indexed_names and not identity_matches(metadata, embedding_client))
+            if target_file and not rebuild and metadata and client_model_id(embedding_client) and target_file in indexed_names:
+                path = Path(DOCUMENTS_DIR) / target_file
+                if path.is_file() and not path.is_symlink():
+                    with closing(sqlite3.connect(DB_FILE, timeout=30)) as connection:
+                        hashes = {row[0] for row in connection.execute(
+                            'SELECT DISTINCT file_hash FROM documents WHERE filename=?', (target_file,))}
+                        total = connection.execute('SELECT COUNT(*) FROM documents').fetchone()[0]
+                    if hashes == {document_hash(path)}:
+                        return {'status':'ok', 'total':total, 'files':[{'filename':target_file}],
+                                'warnings':[], 'unchanged':True, 'reindexed_all':False,
+                                'message':'This document is already indexed with the current embedding variant.'}
 
             def require_rebuild_sources():
                 # Do not silently discard index-only documents during a model migration.

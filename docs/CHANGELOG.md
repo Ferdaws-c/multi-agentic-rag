@@ -1,5 +1,19 @@
 # Change history
 
+## Space workflow and GPU fixes - November 7 2026 (review candidate)
+
+Fixed persistent conversation/document dialogs, rename forms and escaped HTML rendering.
+Validated uploads before runtime setup, reset successful upload selections and reused unchanged
+same-identity embeddings. Sources open in a separate local text reader with explicit downloads;
+web evidence is displayed last without changing citation IDs or saved retrieval order.
+Added explicit workspace compaction and confirmed cached-model removal controls.
+
+Windows now defaults to auto device selection. Both process PATH and AddDllDirectory expose
+existing CUDA/cuDNN dependencies; strict GPU mode never silently uses CPU. Actual RTX 3050
+embedding/chat inference and the complete seven-case native evaluation passed. Browser DOCX
+upload/indexing and rename controls were verified on synthetic data. See
+[scope, evidence and handoff](SPACE_WORKFLOW_FIXES.md). Human review/acceptance remain pending.
+
 ## Windows embedding provider fix - November 7 2026 (candidate PR #3)
 
 Corrected automatic model selection so unregistered CUDA cannot remain the active embedding

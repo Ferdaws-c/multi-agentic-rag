@@ -1,5 +1,10 @@
 # ADR 0002 - Windows-first runtime and CI
 
+Follow-up: the PM requested GPU operation. The workflow-fix candidate now defaults to auto,
+fixes process-local CUDA dependency paths and records actual successful Windows GPU inference.
+See [current behavior and evidence](../SPACE_WORKFLOW_FIXES.md). The original CPU investigation
+below is retained as historical context, not the current launcher default.
+
 Platform priority: explicitly approved by Ferdaws on 7 November 2026.
 Implementation status: candidate; Amer technical review and Ferdaws final approval pending.
 WBS: 4.5 integration, 5.2/5.5 QA and 7.1 release handoff.

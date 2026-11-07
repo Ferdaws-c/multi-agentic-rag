@@ -42,3 +42,17 @@ remain available without comparing incompatible vectors. MCP explicitly labels s
 native model exception is presented by load/embedding operations. External question/citation and
 source-permission contracts are unchanged. See [the fix](../WINDOWS_EMBEDDING_FIX.md); owner review
 and independent acceptance remain pending.
+
+## Space workflow candidate (internal UI and files)
+
+`library_files.save_upload` validates before model/file changes, preserves the old source on
+failed indexing, and reuses an unchanged file only with matching exact embedding identity.
+`rename_file` keeps the original format, updates SQLite filenames and rolls back on failure.
+Streamlit dialogs retain their requested action across reruns until saved or dismissed.
+
+`?source=<encoded basename>` is a local reader view, not an HTTP file-serving API. It validates
+the library boundary, displays extracted text and defers original bytes until explicit download.
+Source display places web records last while preserving saved evidence IDs and retrieval order.
+Cached web documents remain available; simply inspecting Sources does not refresh them.
+Storage maintenance operates only on app-managed SQLite files or an exact listed SDK model ID.
+No external API version, source permission, agent or MCP contract is changed.

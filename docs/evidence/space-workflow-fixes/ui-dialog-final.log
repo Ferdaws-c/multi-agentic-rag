@@ -1,0 +1,67 @@
+2026-11-07 20:17:32.171 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:34.307 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:35.253 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:35.734 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:36.778 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:38.000 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:38.876 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:39.520 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:40.439 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:41.149 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:42.309 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:42.779 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:43.704 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:44.352 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:45.043 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:45.416 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:45.733 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:46.100 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:46.392 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:47.037 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:47.584 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:48.170 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:48.439 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:48.910 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:49.271 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:49.719 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:50.576 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:51.010 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:51.573 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:52.240 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:52.604 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:52.884 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:53.328 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:53.853 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:54.234 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:17:54.612 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+======================================================================
+ERROR: test_library_rename_form_updates_index_and_selected_scope (tests.test_app.AppTests.test_library_rename_form_updates_index_and_selected_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 790, in __getitem__
+    base_value = self._getitem(widget_id, key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 843, in _getitem
+    raise KeyError
+KeyError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag-workflow-fix\tests\test_app.py", line 153, in test_library_rename_form_updates_index_and_selected_scope
+    self.assertEqual(app.session_state['source_scope'],'Renamed.txt')
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\.venv\Lib\site-packages\streamlit\testing\v1\app_test.py", line 187, in __getitem__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\.venv\Lib\site-packages\streamlit\runtime\state\safe_session_state.py", line 123, in __getitem__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 797, in __getitem__
+    raise KeyError(_missing_key_error_message(key))
+KeyError: 'st.session_state has no key "source_scope". Did you forget to initialize it? More info: https://docs.streamlit.io/develop/concepts/architecture/session-state#initialization'
+
+----------------------------------------------------------------------
+Ran 33 tests in 23.150s
+
+FAILED (errors=1)

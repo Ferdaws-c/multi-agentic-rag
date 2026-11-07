@@ -2,6 +2,7 @@
 from pathlib import Path
 
 import ingest
+from library_files import prepare_upload
 
 
 def index_attachments(uploads, embedding_factory, progress_callback=None) -> list[str]:
@@ -9,16 +10,12 @@ def index_attachments(uploads, embedding_factory, progress_callback=None) -> lis
         raise ValueError("Attach up to 10 files at a time.")
     prepared = []
     for upload in uploads:
-        name = Path(upload.name).name
-        if not name or "\\" in name or Path(name).suffix.lower() not in ingest.SUPPORTED_EXTENSIONS:
-            raise ValueError("Attach a PDF, Word, text, Markdown, CSV or JSON file.")
-        data = upload.getvalue()
-        if not data or len(data) > 25 * 1024 * 1024:
-            raise ValueError(f"{name}: choose a nonempty file smaller than 25 MB.")
+        name, data = prepare_upload(upload)
         prepared.append((name, data))
     if not prepared:
         return []
     client = embedding_factory()
+    ingest.DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
     names = []
     for name, data in prepared:
         path = ingest.DOCUMENTS_DIR / name

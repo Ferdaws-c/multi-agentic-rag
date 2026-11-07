@@ -73,3 +73,44 @@ class DeviceSelectionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sdk_utils.select_model(manager, "chat")
         manager.catalog.get_model.assert_not_called()
+
+    def test_explicit_gpu_never_silently_selects_cpu(self):
+        cpu,gpu=self.variant('CPU'),self.variant('GPU')
+        model=SimpleNamespace(id=gpu.id,variants=[gpu,cpu],select_variant=Mock())
+        with patch.dict(os.environ,{'RAG_MODEL_DEVICE':'gpu'}):
+            with self.assertRaisesRegex(sdk_utils.ModelSetupError,'registered GPU'):
+                sdk_utils.select_model(self.manager(model),'embedding')
+            self.assertIs(sdk_utils.select_model(self.manager(model,registered=True),'embedding'),model)
+
+    def test_sdk_can_initialize_for_storage_without_registering_providers_then_register_once(self):
+        manager=self.manager(SimpleNamespace())
+        manager.download_and_register_eps=Mock(return_value=SimpleNamespace(success=True))
+        facade=SimpleNamespace(instance=None)
+        facade.initialize=Mock(side_effect=lambda _config:setattr(facade,'instance',manager))
+        with patch.object(sdk_utils,'FoundryLocalManager',facade),patch.object(sdk_utils,'_provider_manager',None), \
+             patch.object(sdk_utils,'_prepare_windows_cuda') as prepare,patch.object(sdk_utils,'_free_disk_mb',return_value=5000), \
+             patch.dict(os.environ,{'RAG_MODEL_DEVICE':'auto'}):
+            self.assertIs(sdk_utils.init_sdk(register_providers=False),manager)
+            manager.download_and_register_eps.assert_not_called()
+            sdk_utils.init_sdk()
+            sdk_utils.init_sdk()
+            manager.download_and_register_eps.assert_called_once_with(['CUDAExecutionProvider'])
+            prepare.assert_called_once_with(manager)
+            facade.initialize.assert_called_once()
+
+    def test_windows_cuda_uses_process_path_and_retains_dll_handles_once(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            cache=Path(directory)/'ep/cuda-ep'
+            cache.mkdir(parents=True)
+            handle=object()
+            fake_os=SimpleNamespace(name='nt',pathsep=';',environ={'PATH':'original'},
+                                    add_dll_directory=Mock(return_value=handle))
+            manager=SimpleNamespace(config=SimpleNamespace(app_data_dir=directory))
+            with patch.object(sdk_utils,'os',fake_os),patch.object(sdk_utils,'_dll_directory_handles',{}):
+                sdk_utils._prepare_windows_cuda(manager)
+                sdk_utils._prepare_windows_cuda(manager)
+                fake_os.add_dll_directory.assert_called_once_with(str(cache.resolve()))
+                self.assertEqual(fake_os.environ['PATH'],str(cache.resolve())+';original')
+                self.assertIn(handle,sdk_utils._dll_directory_handles.values())

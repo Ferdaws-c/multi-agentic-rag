@@ -13,7 +13,11 @@ import streamlit as st
 st.set_page_config(page_title="Space · Your private knowledge universe", page_icon="✦", layout="wide")
 
 from app_styles import CSS
+from source_viewer import document_url, show_source
 from chat_uploads import index_attachments
+from library_files import save_upload, rename_file
+from storage_tools import workspace_storage, compact_databases, cached_models, remove_download
+from chat_history import HISTORY_DB
 from chat_jobs import ChatJob
 from cancellable_chat import CancellableChatClient
 from agent_roles import AGENT_REQUEST_LOCK
@@ -23,7 +27,7 @@ from chat_history import (
 )
 from ingest import (
     DOCUMENTS_DIR, SUPPORTED_EXTENSIONS, DB_FILE, get_library_status,
-    read_document, rename_document, run_ingestion,
+    read_document, run_ingestion,
 )
 from rag_core import answer_query, preflight_query, EMBEDDING_MODEL
 from source_connections import SourceStore
@@ -34,6 +38,9 @@ from sdk_utils import (
 )
 
 st.markdown(CSS, unsafe_allow_html=True)
+if st.query_params.get('source'):
+    show_source(DOCUMENTS_DIR, st.query_params['source'])
+    st.stop()
 init_history_db()
 DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
 MemoryMonitor.start()
@@ -53,7 +60,7 @@ def esc(value) -> str:
 
 
 def ui(markup: str):
-    st.markdown(markup, unsafe_allow_html=True)
+    st.html(markup)
 
 
 def size_label(value: int) -> str:
@@ -70,7 +77,17 @@ def clean_title(filename: str) -> str:
     return Path(filename).stem.replace("_", " ").replace("-", " ").capitalize()
 
 
+def close_dialog():
+    st.session_state.pop('active_dialog', None)
+
+
+def open_dialog(kind, payload):
+    st.session_state.active_dialog = (kind, payload)
+    st.rerun()
+
+
 def reset_chat():
+    close_dialog()
     job = st.session_state.pop("chat_job", None)
     if job:
         job.cancel()
@@ -84,6 +101,7 @@ def reset_chat():
 
 
 def go(page: str):
+    close_dialog()
     st.session_state.page = page
     st.session_state.last_error = None
 
@@ -110,6 +128,7 @@ def queue_chat_submission():
 
 def summarize_document(filename: str):
     st.session_state.source_scope = filename
+    st.session_state.selected_document_scope = filename
     st.session_state.pending_prompt = f"Summarize {filename}"
     st.session_state.page = "Ask"
     st.session_state.evidence_index = None
@@ -126,10 +145,14 @@ def save_research_mode():
     set_setting("connected_research", "on" if st.session_state.connected_research else "off")
 
 
+def save_source_scope():
+    st.session_state.selected_document_scope = st.session_state.source_scope
+
+
 defaults = {
     "page": "Ask", "active_session_id": None, "pending_prompt": None,
     "evidence_index": None, "last_error": None, "busy": False,
-    "show_upload": False, "library_notice": None,
+    "show_upload": False, "library_notice": None, "selected_document_scope": "All documents",
     "selected_model": get_setting("chat_model", os.environ.get("RAG_CHAT_MODEL", DEFAULT_CHAT_MODEL)),
     "answer_mode": get_setting("answer_mode", "grounded"),
     "idle_timeout": get_setting("space_idle_timeout", "After 2 minutes"),
@@ -235,20 +258,27 @@ def export_chat(messages: list[dict], title: str) -> str:
     return "\n".join(lines)
 
 
-@st.dialog("Conversation settings")
+@st.dialog("Conversation settings", on_dismiss=close_dialog)
 def conversation_dialog(session: dict):
-    new_name = st.text_input("Conversation name", value=session["name"], max_chars=100)
-    if st.button("Save name", type="primary", width="stretch"):
+    with st.form(f"rename_conversation_{session['id']}"):
+        new_name = st.text_input("Conversation name", value=session["name"], max_chars=100,
+                                 key=f"conversation_name_{session['id']}")
+        save = st.form_submit_button("Save name", type="primary", width="stretch", disabled=st.session_state.busy)
+    if save:
         if new_name.strip():
             rename_session(session["id"], new_name.strip())
+            close_dialog()
             st.rerun()
         st.error("Enter a name for this conversation.")
     st.divider()
     st.caption("Deleting a conversation removes its messages. Your source documents stay in the library.")
-    confirm = st.checkbox("Delete this conversation and its messages")
-    if st.button("Delete conversation", disabled=not confirm, width="stretch", icon=":material/delete:"):
+    confirm = st.checkbox("Delete this conversation and its messages", key=f"confirm_delete_chat_{session['id']}")
+    if st.button("Delete conversation", key=f"delete_chat_{session['id']}", disabled=not confirm or st.session_state.busy,
+                 width="stretch", icon=":material/delete:"):
         delete_session(session["id"])
-        reset_chat()
+        close_dialog()
+        if st.session_state.active_session_id == session['id']:
+            reset_chat()
         st.rerun()
 
 
@@ -261,7 +291,7 @@ def safe_document(filename: str) -> Path:
     return result
 
 
-@st.dialog("Document preview", width="large")
+@st.dialog("Document preview", width="large", on_dismiss=close_dialog)
 def preview_document(filename: str):
     path = safe_document(filename)
     st.markdown(f"**{filename}**")
@@ -270,37 +300,34 @@ def preview_document(filename: str):
         st.text_area("Extracted text", value=text[:30000], height=430, disabled=True)
         if len(text) > 30000:
             st.caption("Showing the first 30,000 characters. Download the file to read it in full.")
-        st.download_button("Download original", data=path.read_bytes(), file_name=path.name, icon=":material/download:")
+        st.link_button("Open document separately", document_url(filename), icon=":material/open_in_new:")
+        st.download_button("Download original", data=lambda: safe_document(filename).read_bytes(), file_name=path.name,
+                           on_click="ignore", icon=":material/download:")
     except Exception as exc:
         st.error(str(exc))
 
 
-@st.dialog("Manage document")
+@st.dialog("Manage document", on_dismiss=close_dialog)
 def manage_document(filename: str):
     path = safe_document(filename)
     st.caption(filename)
-    stem = st.text_input("Document name", value=path.stem, max_chars=100)
-    if st.button("Rename document", type="primary", width="stretch", icon=":material/edit:"):
+    with st.form(f"rename_document_{filename}"):
+        stem = st.text_input("Document name", value=path.stem, max_chars=100, key=f"document_name_{filename}")
+        rename = st.form_submit_button("Rename document", type="primary", width="stretch", icon=":material/edit:")
+    if rename:
         try:
-            new_path = safe_document(stem.strip() + path.suffix)
-            if not stem.strip():
-                raise ValueError("Enter a document name.")
-            if new_path != path:
-                if new_path.exists():
-                    raise ValueError("A document already uses that name.")
-                path.rename(new_path)
-                result = rename_document(filename, new_path.name)
-                if result["status"] != "ok":
-                    new_path.rename(path)
-                    raise RuntimeError(result.get("message", "Could not rename the index."))
+            new_path = safe_document(rename_file(filename, stem))
+            if st.session_state.selected_document_scope == filename:
+                st.session_state.selected_document_scope = new_path.name
             st.session_state.library_notice = ("success", f"Renamed to {new_path.name}.")
+            close_dialog()
             st.rerun()
         except Exception as exc:
             st.error(str(exc))
     st.divider()
     st.caption("Remove this file and its searchable passages from your library.")
-    confirm = st.checkbox("Remove this document")
-    if st.button("Remove document", disabled=not confirm, width="stretch", icon=":material/delete:"):
+    confirm = st.checkbox("Remove this document", key=f"confirm_remove_{filename}")
+    if st.button("Remove document", key=f"remove_document_{filename}", disabled=not confirm, width="stretch", icon=":material/delete:"):
         quarantine = path.with_name(f".{path.name}.removing")
         try:
             if quarantine.exists():
@@ -314,6 +341,7 @@ def manage_document(filename: str):
                 raise RuntimeError(result.get("message", "Could not remove the document index."))
             quarantine.unlink(missing_ok=True)
             st.session_state.library_notice = ("success", f"Removed {filename}.")
+            close_dialog()
             st.rerun()
         except Exception as exc:
             if quarantine.exists() and not path.exists():
@@ -350,13 +378,18 @@ with st.sidebar:
                     ui('<div class="sidebar-empty">A fresh start.<small>Your conversations will appear here.</small></div>')
             for session in filtered:
                 selected = session["id"] == st.session_state.active_session_id and st.session_state.page == "Ask"
-                if st.button(session["name"], key=f"session_{session['id']}", width="stretch",
-                             type="secondary" if selected else "tertiary", disabled=st.session_state.busy):
-                    st.session_state.active_session_id = session["id"]
-                    st.session_state.evidence_index = None
-                    st.session_state.last_error = None
-                    st.session_state.page = "Ask"
-                    st.rerun()
+                with st.container(horizontal=True, vertical_alignment='center', key=f"chatrow_{session['id']}"):
+                    if st.button(session["name"], key=f"session_{session['id']}", width="stretch",
+                                 type="secondary" if selected else "tertiary", disabled=st.session_state.busy):
+                        st.session_state.active_session_id = session["id"]
+                        st.session_state.evidence_index = None
+                        st.session_state.last_error = None
+                        st.session_state.page = "Ask"
+                        close_dialog()
+                        st.rerun()
+                    with st.popover('⋯', key=f"actions_{session['id']}", help='Rename or delete this conversation', width='content'):
+                        if st.button('Rename or delete', key=f"manage_chat_{session['id']}", disabled=st.session_state.busy):
+                            open_dialog('conversation', session['id'])
         with st.container(key="sidebar_account"):
             st.button("Settings", icon=":material/settings:", key="nav_settings", width="stretch",
                       type="secondary" if st.session_state.page == "Settings" else "tertiary", on_click=go, args=("Settings",), disabled=st.session_state.busy)
@@ -375,7 +408,8 @@ def evidence_panel(sources: list[dict], question: str = "", show_passage: bool =
             ui(f'<div class="rail-empty">{esc(guidance)}</div>')
             return
         downloadable_files = set()
-        for i, source in enumerate(sources, 1):
+        ordered = sorted(enumerate(sources, 1), key=lambda item: item[1].get('source_type') == 'web')
+        for i, source in ordered:
             with st.expander(f"{i:02d}  {source['filename']}", expanded=show_passage and i == 1):
                 bits = []
                 if source.get("page"):
@@ -405,12 +439,12 @@ def evidence_panel(sources: list[dict], question: str = "", show_passage: bool =
                 path = DOCUMENTS_DIR / source["filename"]
                 if source["filename"] not in downloadable_files and path.is_file() and not path.is_symlink() and path.resolve().parent == DOCUMENTS_DIR.resolve():
                     downloadable_files.add(source["filename"])
-                    st.download_button("Download source", data=path.read_bytes(), file_name=path.name,
-                                       key=f"source_download_{i}_{source.get('id', '')}", icon=":material/download:", width="stretch")
+                    st.link_button("Open document separately", document_url(path.name),
+                                   icon=":material/open_in_new:", width="stretch")
         st.caption("Sources are retrieved evidence. A search match is not an accuracy guarantee.")
 
 
-@st.dialog("Sources", width="large")
+@st.dialog("Sources", width="large", on_dismiss=close_dialog)
 def sources_dialog(sources: list[dict], question: str):
     evidence_panel(sources, question, show_passage=True)
 
@@ -455,7 +489,8 @@ def show_documents():
     with st.container(key="upload_panel"):
         with st.expander("Add documents to your library", expanded=st.session_state.show_upload or not library, icon=":material/upload_file:"):
             st.caption("PDF, Word, text, Markdown, CSV or JSON · Up to 25 MB per file · Text-based PDFs supported")
-            uploads = st.file_uploader("Choose documents", type=sorted(extension[1:] for extension in SUPPORTED_EXTENSIONS), accept_multiple_files=True, key="document_uploads", label_visibility="collapsed")
+            uploads = st.file_uploader("Choose documents", type=sorted(extension[1:] for extension in SUPPORTED_EXTENSIONS), accept_multiple_files=True,
+                                       key=f"document_uploads_{st.session_state.get('document_upload_revision', 0)}", label_visibility="collapsed")
             overwrite = False
             if uploads and any((DOCUMENTS_DIR / Path(file.name).name).exists() for file in uploads):
                 overwrite = st.checkbox("Replace existing documents with the same filename", key="overwrite_uploads")
@@ -465,32 +500,18 @@ def show_documents():
                 MemoryMonitor.set_busy(True)
                 st.session_state.busy = True
                 try:
-                    _, client = get_embedding()
+                    clients = []
+                    def embedding_client():
+                        if not clients:
+                            clients.append(get_embedding()[1])
+                        return clients[0]
                     for upload in uploads:
                         filename = Path(upload.name).name
-                        path = safe_document(filename)
-                        if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
-                            failures.append(f"{filename}: unsupported file type.")
-                            continue
-                        if path.exists() and not overwrite:
-                            failures.append(f"{filename}: already exists. Enable replacement to update it.")
-                            continue
-                        data = upload.getvalue()
-                        if not data or len(data) > 25 * 1024 * 1024:
-                            failures.append(f"{filename}: choose a nonempty file smaller than 25 MB.")
-                            continue
-                        previous = path.read_bytes() if path.exists() else None
                         try:
-                            path.write_bytes(data)
-                            result = run_ingestion(client, target_file=filename, progress_callback=lambda pct, label: progress.progress(min(1.0, max(0.0, float(pct))), text=label))
-                            if result["status"] != "ok":
-                                raise RuntimeError(result.get("message", "Indexing failed."))
+                            save_upload(upload, embedding_client, overwrite=overwrite,
+                                        progress_callback=lambda pct, label: progress.progress(min(1.0, max(0.0, float(pct))), text=label))
                             successes.append(filename)
                         except Exception as exc:
-                            if previous is None:
-                                path.unlink(missing_ok=True)
-                            else:
-                                path.write_bytes(previous)
                             failures.append(f"{filename}: {exc}")
                 except Exception as exc:
                     failures.append(str(exc))
@@ -506,6 +527,7 @@ def show_documents():
                 else:
                     st.session_state.library_notice = ("success", f"Ready to explore. Indexed {len(successes)} document(s).")
                     st.session_state.show_upload = False
+                    st.session_state.document_upload_revision = st.session_state.get('document_upload_revision', 0) + 1
                     st.rerun()
     left, right = st.columns([3, 1], vertical_alignment="center")
     with left:
@@ -543,10 +565,10 @@ def show_documents():
                 a, b = st.columns([1.2, 1])
                 with a:
                     if st.button("Preview", key=f"preview_{i}", width="stretch", disabled=state == "missing"):
-                        preview_document(filename)
+                        open_dialog('preview', filename)
                 with b:
                     if st.button("Manage", key=f"manage_{i}", width="stretch"):
-                        manage_document(filename)
+                        open_dialog('document', filename)
 
 
 def show_settings():
@@ -602,6 +624,33 @@ def show_settings():
             st.info("Disk space is limited. Use cached models; larger model downloads may need more space.")
         for model in status.get("loaded_models", []):
             st.caption(f"{model.get('name', model.get('id', 'Model'))} · {model.get('device', 'Local')} · {model.get('execution_provider', '')}")
+    with st.expander('Storage and downloads'):
+        st.caption('Originals are kept in your library. Models are large one-time downloads; releasing RAM does not remove their files.')
+        for label, size in workspace_storage(DOCUMENTS_DIR.parent, HISTORY_DB).items():
+            st.write(f'{label}: {size_label(size)}')
+        if st.button('Compact local databases', key='compact_storage', disabled=st.session_state.busy):
+            try:
+                reclaimed = compact_databases(DOCUMENTS_DIR.parent, HISTORY_DB)
+                st.success(f'Reclaimed {size_label(reclaimed)}. Documents and conversation records were preserved.')
+            except Exception:
+                st.error('Storage maintenance could not finish. Stop active work and try again.')
+        if st.checkbox('Manage downloaded models', key='manage_downloads'):
+            try:
+                manager = init_sdk(UNIFIED_APP_NAME, register_providers=False)
+                available = cached_models(manager)
+                if not available:
+                    st.info('No model downloads are cached.')
+                else:
+                    selected = st.selectbox('Downloaded model variant', [str(model.id) for model in available])
+                    st.caption('Removing a variant frees its cached weights. It may be shared with other local apps and will need downloading again.')
+                    confirm = st.checkbox('Remove only this selected model download', key=f'confirm_model_remove_{selected}')
+                    if st.button('Remove model download', disabled=not confirm or st.session_state.busy):
+                        remove_download(manager, selected)
+                        embedding_resource.clear()
+                        chat_resource.clear()
+                        st.rerun()
+            except Exception as exc:
+                st.error(str(exc) if isinstance(exc, ValueError) else 'Model downloads could not be inspected. Restart Space and try again.')
 
 
 def save_reply(session_id, result, model_name):
@@ -656,6 +705,7 @@ def show_chat():
     messages = get_messages(session_id) if session_id else []
     if "pending_attachment_scope" in st.session_state:
         st.session_state.source_scope = st.session_state.pop("pending_attachment_scope")
+        st.session_state.selected_document_scope = st.session_state.source_scope
     active_session = next((session for session in sessions if session["id"] == session_id), None)
     topbar("Space")
     with st.container(key="chat_options", horizontal=True, horizontal_alignment="right"):
@@ -666,9 +716,12 @@ def show_chat():
                                  key="chat_answer_style", on_change=save_chat_style)
             st.caption("AI answer explains the evidence. Exact quotes keeps the original wording; research agents still use AI when Agentic research is on.")
             source_options = ["All documents"] + [item["filename"] for item in library if item["status"] != "missing"]
+            if st.session_state.selected_document_scope not in source_options:
+                st.session_state.selected_document_scope = "All documents"
             if st.session_state.get("source_scope") not in source_options:
-                st.session_state.pop("source_scope", None)
-            scope = st.selectbox("Search scope", source_options, key="source_scope", help="Limit which documents Space searches.")
+                st.session_state.source_scope = st.session_state.selected_document_scope
+            scope = st.selectbox("Search scope", source_options, key="source_scope", on_change=save_source_scope,
+                                 help="Limit which documents Space searches.")
             st.session_state.connected_research = st.session_state.research_preference
             connected_research = st.toggle("Agentic research", key="connected_research",
                                            on_change=save_research_mode,
@@ -685,7 +738,7 @@ def show_chat():
         if active_session:
             with st.popover("Options", icon=":material/more_horiz:", key="conversation_options"):
                 if st.button("Rename or delete chat", key="conversation_manage", icon=":material/edit:", width="stretch"):
-                    conversation_dialog(active_session)
+                    open_dialog('conversation', active_session['id'])
                 st.download_button("Export chat", data=export_chat(messages, active_session["name"]), file_name="space-conversation.md",
                                    mime="text/markdown", icon=":material/download:", width="stretch")
     mode = "extractive" if style == "Exact quotes" else "grounded"
@@ -735,7 +788,7 @@ def show_chat():
                     sources = message.get("sources", [])
                     with st.container(key=f"chat_controls_{i}", horizontal=True):
                         if sources and st.button(quantity(len(sources), "source"), icon=":material/description:", key=f"evidence_{i}", type="tertiary"):
-                            sources_dialog(sources, messages[i - 1]["content"] if i else "")
+                            open_dialog('sources', {'sources':sources, 'question':messages[i - 1]["content"] if i else ""})
                         if i > 0 and st.button("Ask again", icon=":material/refresh:", key=f"retry_{i}", type="tertiary"):
                             st.session_state.pending_prompt = messages[i - 1]["content"]
                             st.rerun()
@@ -862,3 +915,19 @@ elif st.session_state.page == "Settings":
     show_settings()
 else:
     show_chat()
+
+pending_dialog = st.session_state.get('active_dialog')
+if pending_dialog:
+    kind, payload = pending_dialog
+    if kind == 'conversation':
+        target = next((item for item in get_all_sessions() if item['id'] == payload), None)
+        if target:
+            conversation_dialog(target)
+        else:
+            close_dialog()
+    elif kind == 'document':
+        manage_document(payload)
+    elif kind == 'preview':
+        preview_document(payload)
+    elif kind == 'sources':
+        sources_dialog(payload['sources'], payload['question'])

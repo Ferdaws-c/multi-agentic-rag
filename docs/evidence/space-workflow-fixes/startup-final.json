@@ -1,0 +1,7 @@
+{
+  "scope": "Actual PowerShell launcher and HTTP readiness; no model inference or browser automation.",
+  "isolated_workspace": true,
+  "status": "Pass",
+  "http_status": 200,
+  "health": "ok"
+}

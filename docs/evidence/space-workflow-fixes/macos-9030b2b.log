@@ -1,0 +1,949 @@
+﻿2026-11-07T17:36:06.2195700Z Current runner version: '2.338.2'
+2026-11-07T17:36:06.2212920Z ##[group]Runner Image Provisioner
+2026-11-07T17:36:06.2213510Z Hosted Compute Agent
+2026-11-07T17:36:06.2213890Z Version: 20261103.629
+2026-11-07T17:36:06.2214390Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+2026-11-07T17:36:06.2214990Z Build Date: 2026-11-03T17:26:59Z
+2026-11-07T17:36:06.2215600Z Worker ID: {97de084f-f607-4fa7-9635-4b5d386f21c4}
+2026-11-07T17:36:06.2216230Z Region: westus
+2026-11-07T17:36:06.2216650Z Cloud: MacCloud
+2026-11-07T17:36:06.2217090Z ##[endgroup]
+2026-11-07T17:36:06.2218590Z ##[group]Operating System
+2026-11-07T17:36:06.2219070Z macOS
+2026-11-07T17:36:06.2219430Z 15.8.2
+2026-11-07T17:36:06.2219880Z 24H232
+2026-11-07T17:36:06.2220220Z ##[endgroup]
+2026-11-07T17:36:06.2220580Z ##[group]Runner Image
+2026-11-07T17:36:06.2220960Z Image: macos-15-arm64
+2026-11-07T17:36:06.2221350Z Version: 20261104.0514.1
+2026-11-07T17:36:06.2222270Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261104.0514/images/macos/macos-15-arm64-Readme.md
+2026-11-07T17:36:06.2223530Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261104.0514
+2026-11-07T17:36:06.2224200Z ##[endgroup]
+2026-11-07T17:36:06.2225080Z ##[group]GITHUB_TOKEN Permissions
+2026-11-07T17:36:06.2226240Z Contents: read
+2026-11-07T17:36:06.2226790Z Metadata: read
+2026-11-07T17:36:06.2227250Z ##[endgroup]
+2026-11-07T17:36:06.2229030Z Secret source: Actions
+2026-11-07T17:36:06.2229700Z Cache mode: write
+2026-11-07T17:36:06.2230250Z Prepare workflow directory
+2026-11-07T17:36:06.2552270Z Prepare all required actions
+2026-11-07T17:36:06.2591660Z Getting action download info
+2026-11-07T17:36:06.4231610Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-07T17:36:06.6533390Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-07T17:36:06.7574070Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-07T17:36:06.9803680Z Complete job name: macOS checks (Python 3.12)
+2026-11-07T17:36:07.0365750Z ##[group]Run actions/checkout@v4
+2026-11-07T17:36:07.0366290Z with:
+2026-11-07T17:36:07.0366590Z   persist-credentials: false
+2026-11-07T17:36:07.0366970Z   repository: Ferdaws-c/multi-agentic-rag
+2026-11-07T17:36:07.0369590Z   token: ***
+2026-11-07T17:36:07.0369890Z   ssh-strict: true
+2026-11-07T17:36:07.0370190Z   ssh-user: git
+2026-11-07T17:36:07.0370490Z   clean: true
+2026-11-07T17:36:07.0370800Z   sparse-checkout-cone-mode: true
+2026-11-07T17:36:07.0371160Z   fetch-depth: 1
+2026-11-07T17:36:07.0371470Z   fetch-tags: false
+2026-11-07T17:36:07.0371790Z   show-progress: true
+2026-11-07T17:36:07.0372130Z   lfs: false
+2026-11-07T17:36:07.0372510Z   submodules: false
+2026-11-07T17:36:07.0372890Z   set-safe-directory: true
+2026-11-07T17:36:07.0373300Z   allow-unsafe-pr-checkout: false
+2026-11-07T17:36:07.0373760Z env:
+2026-11-07T17:36:07.0374120Z   PYTHONIOENCODING: utf-8
+2026-11-07T17:36:07.0374560Z   PYTHONUTF8: 1
+2026-11-07T17:36:07.0374870Z ##[endgroup]
+2026-11-07T17:36:07.4587340Z Syncing repository: Ferdaws-c/multi-agentic-rag
+2026-11-07T17:36:07.4588750Z ##[group]Getting Git version info
+2026-11-07T17:36:07.4589340Z Working directory is '/Users/runner/work/multi-agentic-rag/multi-agentic-rag'
+2026-11-07T17:36:07.4590190Z [command]/opt/homebrew/bin/git version
+2026-11-07T17:36:07.4836130Z git version 2.56.0
+2026-11-07T17:36:07.4847180Z ##[endgroup]
+2026-11-07T17:36:07.4853780Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/c98b4efb-9bd6-48a1-93bd-3236250fced2/.gitconfig'
+2026-11-07T17:36:07.4861380Z Temporarily overriding HOME='/Users/runner/work/_temp/c98b4efb-9bd6-48a1-93bd-3236250fced2' before making global git config changes
+2026-11-07T17:36:07.4862520Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-07T17:36:07.4864380Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/multi-agentic-rag/multi-agentic-rag
+2026-11-07T17:36:07.4964750Z Deleting the contents of '/Users/runner/work/multi-agentic-rag/multi-agentic-rag'
+2026-11-07T17:36:07.4968500Z ##[group]Initializing the repository
+2026-11-07T17:36:07.4971930Z [command]/opt/homebrew/bin/git init /Users/runner/work/multi-agentic-rag/multi-agentic-rag
+2026-11-07T17:36:07.5166890Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-07T17:36:07.5168120Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-07T17:36:07.5168860Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-07T17:36:07.5169570Z hint: call:
+2026-11-07T17:36:07.5170010Z hint:
+2026-11-07T17:36:07.5170530Z hint: 	git config --global init.defaultBranch <name>
+2026-11-07T17:36:07.5171000Z hint:
+2026-11-07T17:36:07.5171600Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-07T17:36:07.5172310Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-07T17:36:07.5172990Z hint:
+2026-11-07T17:36:07.5173320Z hint: 	git branch -m <name>
+2026-11-07T17:36:07.5173670Z hint:
+2026-11-07T17:36:07.5220810Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-07T17:36:07.5222550Z Initialized empty Git repository in /Users/runner/work/multi-agentic-rag/multi-agentic-rag/.git/
+2026-11-07T17:36:07.5224220Z [command]/opt/homebrew/bin/git remote add origin https://github.com/Ferdaws-c/multi-agentic-rag
+2026-11-07T17:36:07.5259460Z ##[endgroup]
+2026-11-07T17:36:07.5260100Z ##[group]Disabling automatic garbage collection
+2026-11-07T17:36:07.5262540Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-11-07T17:36:07.5327830Z ##[endgroup]
+2026-11-07T17:36:07.5328450Z ##[group]Setting up auth
+2026-11-07T17:36:07.5332550Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-07T17:36:07.5397860Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-07T17:36:07.6313040Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-07T17:36:07.6368410Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-07T17:36:07.7036290Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-07T17:36:07.7099000Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-07T17:36:07.7883620Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-07T17:36:07.7948620Z ##[endgroup]
+2026-11-07T17:36:07.7949310Z ##[group]Fetching the repository
+2026-11-07T17:36:07.7953570Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cf8809d4566650517eed6dbcdbc86e634a3b30c8:refs/remotes/pull/4/merge
+2026-11-07T17:36:09.0383190Z From https://github.com/Ferdaws-c/multi-agentic-rag
+2026-11-07T17:36:09.0384400Z  * [new ref]         cf8809d4566650517eed6dbcdbc86e634a3b30c8 -> pull/4/merge
+2026-11-07T17:36:09.0390580Z ##[endgroup]
+2026-11-07T17:36:09.0392600Z ##[group]Determining the checkout info
+2026-11-07T17:36:09.0394560Z ##[endgroup]
+2026-11-07T17:36:09.0396460Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-11-07T17:36:09.0672850Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-07T17:36:09.0747680Z ##[group]Checking out the ref
+2026-11-07T17:36:09.0751650Z [command]/opt/homebrew/bin/git checkout --progress --force refs/remotes/pull/4/merge
+2026-11-07T17:36:09.1395280Z HEAD is now at cf8809d Merge 9030b2b012de1824188164b957c1c36ae69c3c6d into 145470ced1728b7cdfbc9eaca7b1ca0cbfd44584
+2026-11-07T17:36:09.1404180Z ##[endgroup]
+2026-11-07T17:36:09.1520950Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-11-07T17:36:09.1597880Z cf8809d4566650517eed6dbcdbc86e634a3b30c8
+2026-11-07T17:36:09.1613310Z ##[group]Removing auth
+2026-11-07T17:36:09.1618840Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-07T17:36:09.1696470Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-07T17:36:09.2567220Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-07T17:36:09.2608860Z http.https://github.com/.extraheader
+2026-11-07T17:36:09.2613350Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-07T17:36:09.2665840Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-07T17:36:09.3276370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-07T17:36:09.3331030Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-07T17:36:09.4124890Z ##[endgroup]
+2026-11-07T17:36:09.4400910Z ##[group]Run actions/setup-python@v5
+2026-11-07T17:36:09.4401850Z with:
+2026-11-07T17:36:09.4402450Z   python-version: 3.12
+2026-11-07T17:36:09.4403120Z   cache: pip
+2026-11-07T17:36:09.4403950Z   cache-dependency-path: requirements-local.lock.txt
+2026-11-07T17:36:09.4404940Z   check-latest: false
+2026-11-07T17:36:09.4412050Z   token: ***
+2026-11-07T17:36:09.4412680Z   update-environment: true
+2026-11-07T17:36:09.4413450Z   allow-prereleases: false
+2026-11-07T17:36:09.4414180Z   freethreaded: false
+2026-11-07T17:36:09.4414930Z env:
+2026-11-07T17:36:09.4415490Z   PYTHONIOENCODING: utf-8
+2026-11-07T17:36:09.4416180Z   PYTHONUTF8: 1
+2026-11-07T17:36:09.4416800Z ##[endgroup]
+2026-11-07T17:36:09.5514160Z ##[group]Installed versions
+2026-11-07T17:36:09.5591510Z (node:3490) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-07T17:36:09.5594020Z Successfully set up CPython (3.12.10)
+2026-11-07T17:36:09.5595670Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-07T17:36:09.5599140Z ##[endgroup]
+2026-11-07T17:36:09.5689340Z [command]/Users/runner/hostedtoolcache/Python/3.12.10/arm64/bin/pip cache dir
+2026-11-07T17:36:10.1839300Z /Users/runner/Library/Caches/pip
+2026-11-07T17:36:10.2907670Z Cache hit for: setup-python-macOS-arm64-python-3.12.10-pip-287469bddd54cf16fd167190509f8830e4ed502fecf1767185714d958ba39de2
+2026-11-07T17:36:10.3021400Z (node:3490) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-07T17:36:11.3518220Z Received 130023424 of 140827305 (92.3%), 123.8 MBs/sec
+2026-11-07T17:36:11.6537150Z Received 140827305 of 140827305 (100.0%), 103.1 MBs/sec
+2026-11-07T17:36:11.6681780Z Cache Size: ~134 MB (140827305 B)
+2026-11-07T17:36:11.6768250Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/99c9ae46-48ad-4ce4-85f0-b4dc4bbb16e0/cache.tzst -P -C /Users/runner/work/multi-agentic-rag/multi-agentic-rag --delay-directory-restore --use-compress-program unzstd
+2026-11-07T17:36:12.3923440Z Cache restored successfully
+2026-11-07T17:36:12.4090880Z Cache restored from key: setup-python-macOS-arm64-python-3.12.10-pip-287469bddd54cf16fd167190509f8830e4ed502fecf1767185714d958ba39de2
+2026-11-07T17:36:12.4261070Z ##[group]Run python -m pip install --upgrade pip
+2026-11-07T17:36:12.4261820Z [36;1mpython -m pip install --upgrade pip[0m
+2026-11-07T17:36:12.4262180Z [36;1mpython -m pip install -r "requirements-local.lock.txt"[0m
+2026-11-07T17:36:12.4262510Z [36;1mpython -m pip check[0m
+2026-11-07T17:36:12.4353130Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-07T17:36:12.4353470Z env:
+2026-11-07T17:36:12.4353680Z   PYTHONIOENCODING: utf-8
+2026-11-07T17:36:12.4353870Z   PYTHONUTF8: 1
+2026-11-07T17:36:12.4354200Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:12.4354660Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-07T17:36:12.4355100Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:12.4355500Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:12.4355980Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:12.4356320Z ##[endgroup]
+2026-11-07T17:36:13.3770530Z Requirement already satisfied: pip in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (26.3)
+2026-11-07T17:36:14.0922440Z Collecting altair==6.3.0 (from -r requirements-local.lock.txt (line 1))
+2026-11-07T17:36:14.0937530Z   Using cached altair-6.3.0-py3-none-any.whl.metadata (11 kB)
+2026-11-07T17:36:14.1246110Z Collecting annotated-types==0.8.0 (from -r requirements-local.lock.txt (line 2))
+2026-11-07T17:36:14.1349420Z   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-11-07T17:36:14.1661760Z Collecting anyio==4.15.1 (from -r requirements-local.lock.txt (line 3))
+2026-11-07T17:36:14.1676740Z   Using cached anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+2026-11-07T17:36:14.1951870Z Collecting attrs==26.1.0 (from -r requirements-local.lock.txt (line 4))
+2026-11-07T17:36:14.1968530Z   Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-11-07T17:36:14.2221000Z Collecting certifi==2026.10.19 (from -r requirements-local.lock.txt (line 5))
+2026-11-07T17:36:14.2234640Z   Using cached certifi-2026.10.19-py3-none-any.whl.metadata (2.5 kB)
+2026-11-07T17:36:14.3154010Z Collecting cffi==2.1.1 (from -r requirements-local.lock.txt (line 6))
+2026-11-07T17:36:14.3172790Z   Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.5 kB)
+2026-11-07T17:36:14.4034180Z Collecting charset-normalizer==3.5.2 (from -r requirements-local.lock.txt (line 7))
+2026-11-07T17:36:14.4046680Z   Using cached charset_normalizer-3.5.2-cp312-cp312-macosx_10_13_universal2.whl.metadata (46 kB)
+2026-11-07T17:36:14.4347850Z Collecting click==8.5.0 (from -r requirements-local.lock.txt (line 8))
+2026-11-07T17:36:14.4367680Z   Using cached click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+2026-11-07T17:36:14.5509460Z Collecting cryptography==50.0.2 (from -r requirements-local.lock.txt (line 9))
+2026-11-07T17:36:14.5526040Z   Using cached cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl.metadata (4.4 kB)
+2026-11-07T17:36:14.5764550Z Collecting flatbuffers==25.12.19 (from -r requirements-local.lock.txt (line 10))
+2026-11-07T17:36:14.5780180Z   Using cached flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+2026-11-07T17:36:14.6032640Z Collecting foundry-local-sdk==2.2.1 (from -r requirements-local.lock.txt (line 11))
+2026-11-07T17:36:14.6051180Z   Using cached foundry_local_sdk-2.2.1-cp311-abi3-macosx_11_0_arm64.whl.metadata (24 kB)
+2026-11-07T17:36:14.6345880Z Collecting h11==0.16.0 (from -r requirements-local.lock.txt (line 12))
+2026-11-07T17:36:14.6364790Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-11-07T17:36:14.6615560Z Collecting httpcore2==2.16.0 (from -r requirements-local.lock.txt (line 13))
+2026-11-07T17:36:14.6631870Z   Using cached httpcore2-2.16.0-py3-none-any.whl.metadata (27 kB)
+2026-11-07T17:36:14.6889070Z Collecting httpx2==2.16.0 (from -r requirements-local.lock.txt (line 14))
+2026-11-07T17:36:14.6907830Z   Using cached httpx2-2.16.0-py3-none-any.whl.metadata (10 kB)
+2026-11-07T17:36:14.7165900Z Collecting idna==3.20 (from -r requirements-local.lock.txt (line 15))
+2026-11-07T17:36:14.7187400Z   Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-07T17:36:15.1520650Z Collecting itsdangerous==2.2.0 (from -r requirements-local.lock.txt (line 16))
+2026-11-07T17:36:15.1620540Z   Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-11-07T17:36:15.1837710Z Collecting Jinja2==3.1.6 (from -r requirements-local.lock.txt (line 17))
+2026-11-07T17:36:15.1859910Z   Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-07T17:36:15.2532390Z Collecting jiter==0.17.0 (from -r requirements-local.lock.txt (line 18))
+2026-11-07T17:36:15.2549540Z   Using cached jiter-0.17.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (5.2 kB)
+2026-11-07T17:36:15.2810360Z Collecting jsonschema==4.26.0 (from -r requirements-local.lock.txt (line 19))
+2026-11-07T17:36:15.2822750Z   Using cached jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+2026-11-07T17:36:15.3062860Z Collecting jsonschema-specifications==2025.9.1 (from -r requirements-local.lock.txt (line 20))
+2026-11-07T17:36:15.3076550Z   Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-11-07T17:36:15.4919490Z Collecting lxml==6.1.3 (from -r requirements-local.lock.txt (line 21))
+2026-11-07T17:36:15.4938010Z   Using cached lxml-6.1.3-cp312-cp312-macosx_10_13_universal2.whl.metadata (3.3 kB)
+2026-11-07T17:36:15.5425030Z Collecting MarkupSafe==3.0.4 (from -r requirements-local.lock.txt (line 22))
+2026-11-07T17:36:15.5438060Z   Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+2026-11-07T17:36:15.5767190Z Collecting mcp==2.3.0 (from -r requirements-local.lock.txt (line 23))
+2026-11-07T17:36:15.5780760Z   Using cached mcp-2.3.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-07T17:36:15.6030590Z Collecting mcp-types==2.3.0 (from -r requirements-local.lock.txt (line 24))
+2026-11-07T17:36:15.6044160Z   Using cached mcp_types-2.3.0-py3-none-any.whl.metadata (1.9 kB)
+2026-11-07T17:36:15.6400730Z Collecting narwhals==2.27.1 (from -r requirements-local.lock.txt (line 25))
+2026-11-07T17:36:15.6425900Z   Using cached narwhals-2.27.1-py3-none-any.whl.metadata (15 kB)
+2026-11-07T17:36:15.7744770Z Collecting numpy==2.5.4 (from -r requirements-local.lock.txt (line 26))
+2026-11-07T17:36:15.7763860Z   Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl.metadata (6.6 kB)
+2026-11-07T17:36:15.8339390Z Collecting onnxruntime==1.31.0 (from -r requirements-local.lock.txt (line 27))
+2026-11-07T17:36:15.8356380Z   Using cached onnxruntime-1.31.0-cp312-cp312-macosx_14_0_arm64.whl.metadata (5.7 kB)
+2026-11-07T17:36:15.8743720Z Collecting onnxruntime-genai-core==0.18.0 (from -r requirements-local.lock.txt (line 28))
+2026-11-07T17:36:15.8757590Z   Using cached onnxruntime_genai_core-0.18.0-py3-none-macosx_11_0_arm64.whl.metadata (67 bytes)
+2026-11-07T17:36:15.9176390Z Collecting openai==3.36.0 (from -r requirements-local.lock.txt (line 29))
+2026-11-07T17:36:15.9214610Z   Using cached openai-3.36.0-py3-none-any.whl.metadata (44 kB)
+2026-11-07T17:36:15.9462930Z Collecting opentelemetry-api==1.45.1 (from -r requirements-local.lock.txt (line 30))
+2026-11-07T17:36:15.9474750Z   Using cached opentelemetry_api-1.45.1-py3-none-any.whl.metadata (1.4 kB)
+2026-11-07T17:36:15.9696580Z Collecting packaging==26.3 (from -r requirements-local.lock.txt (line 31))
+2026-11-07T17:36:15.9706800Z   Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-11-07T17:36:16.0453580Z Collecting pandas==3.0.6 (from -r requirements-local.lock.txt (line 32))
+2026-11-07T17:36:16.0464680Z   Using cached pandas-3.0.6-cp312-cp312-macosx_11_0_arm64.whl.metadata (79 kB)
+2026-11-07T17:36:16.2666650Z Collecting pillow==13.0.0 (from -r requirements-local.lock.txt (line 33))
+2026-11-07T17:36:16.2682420Z   Using cached pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (9.1 kB)
+2026-11-07T17:36:16.3593430Z Collecting protobuf==7.36.2 (from -r requirements-local.lock.txt (line 34))
+2026-11-07T17:36:16.3606550Z   Using cached protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl.metadata (595 bytes)
+2026-11-07T17:36:16.4202000Z Collecting psutil==7.2.2 (from -r requirements-local.lock.txt (line 35))
+2026-11-07T17:36:16.4214790Z   Using cached psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl.metadata (22 kB)
+2026-11-07T17:36:16.4901500Z Collecting pyarrow==26.0.0 (from -r requirements-local.lock.txt (line 36))
+2026-11-07T17:36:16.4920110Z   Using cached pyarrow-26.0.0-cp312-cp312-macosx_12_0_arm64.whl.metadata (3.0 kB)
+2026-11-07T17:36:16.5142100Z Collecting pycparser==3.11 (from -r requirements-local.lock.txt (line 37))
+2026-11-07T17:36:16.5152920Z   Using cached pycparser-3.11-py3-none-any.whl.metadata (8.2 kB)
+2026-11-07T17:36:16.5820470Z Collecting pydantic==2.14.1 (from -r requirements-local.lock.txt (line 38))
+2026-11-07T17:36:16.5833920Z   Using cached pydantic-2.14.1-py3-none-any.whl.metadata (133 kB)
+2026-11-07T17:36:17.0679070Z Collecting pydantic_core==2.50.1 (from -r requirements-local.lock.txt (line 39))
+2026-11-07T17:36:17.0696470Z   Using cached pydantic_core-2.50.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (6.5 kB)
+2026-11-07T17:36:17.0938640Z Collecting pydeck==0.9.3 (from -r requirements-local.lock.txt (line 40))
+2026-11-07T17:36:17.0958710Z   Using cached pydeck-0.9.3-py2.py3-none-any.whl.metadata (4.2 kB)
+2026-11-07T17:36:17.1222660Z Collecting PyJWT==2.15.1 (from -r requirements-local.lock.txt (line 41))
+2026-11-07T17:36:17.1236770Z   Using cached pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+2026-11-07T17:36:17.1518050Z Collecting pypdf==6.21.2 (from -r requirements-local.lock.txt (line 42))
+2026-11-07T17:36:17.1531710Z   Using cached pypdf-6.21.2-py3-none-any.whl.metadata (7.6 kB)
+2026-11-07T17:36:17.1774750Z Collecting python-dateutil==2.9.0.post0 (from -r requirements-local.lock.txt (line 43))
+2026-11-07T17:36:17.1787370Z   Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+2026-11-07T17:36:17.2030760Z Collecting python-docx==1.2.0 (from -r requirements-local.lock.txt (line 44))
+2026-11-07T17:36:17.2043560Z   Using cached python_docx-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+2026-11-07T17:36:17.2295750Z Collecting python-multipart==0.0.32 (from -r requirements-local.lock.txt (line 45))
+2026-11-07T17:36:17.2297100Z   Using cached python_multipart-0.0.32-py3-none-any.whl.metadata (2.1 kB)
+2026-11-07T17:36:17.2550670Z Collecting referencing==0.37.0 (from -r requirements-local.lock.txt (line 46))
+2026-11-07T17:36:17.2564480Z   Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-11-07T17:36:17.2829100Z Collecting requests==2.34.2 (from -r requirements-local.lock.txt (line 47))
+2026-11-07T17:36:17.2842170Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-07T17:36:17.4753800Z Collecting rpds-py==2026.9.1 (from -r requirements-local.lock.txt (line 48))
+2026-11-07T17:36:17.4825070Z   Using cached rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (4.1 kB)
+2026-11-07T17:36:17.5066870Z Collecting six==1.17.0 (from -r requirements-local.lock.txt (line 49))
+2026-11-07T17:36:17.5095340Z   Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-11-07T17:36:17.5322660Z Collecting sniffio==1.3.1 (from -r requirements-local.lock.txt (line 50))
+2026-11-07T17:36:17.5334870Z   Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-11-07T17:36:17.5665190Z Collecting sse-starlette==3.5.0 (from -r requirements-local.lock.txt (line 51))
+2026-11-07T17:36:17.5677870Z   Using cached sse_starlette-3.5.0-py3-none-any.whl.metadata (15 kB)
+2026-11-07T17:36:17.5962720Z Collecting starlette==1.9.0 (from -r requirements-local.lock.txt (line 52))
+2026-11-07T17:36:17.5975790Z   Using cached starlette-1.9.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-07T17:36:17.6337550Z Collecting streamlit==1.66.1 (from -r requirements-local.lock.txt (line 53))
+2026-11-07T17:36:17.6369560Z   Using cached streamlit-1.66.1-py3-none-any.whl.metadata (10 kB)
+2026-11-07T17:36:17.6628030Z Collecting truststore==0.10.5 (from -r requirements-local.lock.txt (line 54))
+2026-11-07T17:36:17.6638820Z   Using cached truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+2026-11-07T17:36:17.6861020Z Collecting typing-inspection==0.4.4 (from -r requirements-local.lock.txt (line 55))
+2026-11-07T17:36:17.6875980Z   Using cached typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+2026-11-07T17:36:17.7121530Z Collecting typing_extensions==4.16.0 (from -r requirements-local.lock.txt (line 56))
+2026-11-07T17:36:17.7133700Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-07T17:36:17.7397540Z Collecting urllib3==2.8.0 (from -r requirements-local.lock.txt (line 57))
+2026-11-07T17:36:17.7410110Z   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-07T17:36:17.7693650Z Collecting uvicorn==0.54.0 (from -r requirements-local.lock.txt (line 58))
+2026-11-07T17:36:17.7705350Z   Using cached uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-07T17:36:17.8554360Z Collecting websockets==17.3 (from -r requirements-local.lock.txt (line 59))
+2026-11-07T17:36:17.8567400Z   Using cached websockets-17.3-cp312-cp312-macosx_11_0_arm64.whl.metadata (6.3 kB)
+2026-11-07T17:36:17.9044380Z Using cached altair-6.3.0-py3-none-any.whl (797 kB)
+2026-11-07T17:36:17.9057070Z Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-11-07T17:36:17.9071260Z Using cached anyio-4.15.1-py3-none-any.whl (132 kB)
+2026-11-07T17:36:17.9091130Z Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-11-07T17:36:17.9101650Z Using cached certifi-2026.10.19-py3-none-any.whl (136 kB)
+2026-11-07T17:36:17.9102700Z Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl (184 kB)
+2026-11-07T17:36:17.9131730Z Using cached charset_normalizer-3.5.2-cp312-cp312-macosx_10_13_universal2.whl (367 kB)
+2026-11-07T17:36:17.9145120Z Using cached click-8.5.0-py3-none-any.whl (125 kB)
+2026-11-07T17:36:17.9159490Z Using cached cryptography-50.0.2-cp311-abi3-macosx_11_0_arm64.whl (3.9 MB)
+2026-11-07T17:36:17.9186930Z Using cached flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+2026-11-07T17:36:17.9199820Z Using cached foundry_local_sdk-2.2.1-cp311-abi3-macosx_11_0_arm64.whl (6.4 MB)
+2026-11-07T17:36:17.9237030Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+2026-11-07T17:36:17.9246520Z Using cached httpcore2-2.16.0-py3-none-any.whl (85 kB)
+2026-11-07T17:36:17.9259810Z Using cached httpx2-2.16.0-py3-none-any.whl (97 kB)
+2026-11-07T17:36:17.9273110Z Using cached idna-3.20-py3-none-any.whl (69 kB)
+2026-11-07T17:36:17.9285360Z Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-11-07T17:36:17.9290750Z Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-07T17:36:17.9301210Z Using cached jiter-0.17.0-cp312-cp312-macosx_11_0_arm64.whl (321 kB)
+2026-11-07T17:36:17.9312830Z Using cached jsonschema-4.26.0-py3-none-any.whl (90 kB)
+2026-11-07T17:36:17.9322710Z Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-11-07T17:36:17.9336980Z Using cached lxml-6.1.3-cp312-cp312-macosx_10_13_universal2.whl (8.6 MB)
+2026-11-07T17:36:17.9384470Z Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl (12 kB)
+2026-11-07T17:36:17.9392360Z Using cached mcp-2.3.0-py3-none-any.whl (368 kB)
+2026-11-07T17:36:17.9407000Z Using cached mcp_types-2.3.0-py3-none-any.whl (69 kB)
+2026-11-07T17:36:17.9415510Z Using cached narwhals-2.27.1-py3-none-any.whl (483 kB)
+2026-11-07T17:36:17.9436460Z Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl (5.5 MB)
+2026-11-07T17:36:17.9473180Z Using cached onnxruntime-1.31.0-cp312-cp312-macosx_14_0_arm64.whl (20.9 MB)
+2026-11-07T17:36:17.9553230Z Using cached onnxruntime_genai_core-0.18.0-py3-none-macosx_11_0_arm64.whl (3.6 MB)
+2026-11-07T17:36:17.9599050Z Using cached openai-3.36.0-py3-none-any.whl (2.3 MB)
+2026-11-07T17:36:17.9624270Z Using cached pydantic-2.14.1-py3-none-any.whl (488 kB)
+2026-11-07T17:36:17.9643060Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-07T17:36:17.9657370Z Using cached opentelemetry_api-1.45.1-py3-none-any.whl (60 kB)
+2026-11-07T17:36:17.9668080Z Using cached packaging-26.3-py3-none-any.whl (129 kB)
+2026-11-07T17:36:17.9679280Z Using cached pandas-3.0.6-cp312-cp312-macosx_11_0_arm64.whl (10.1 MB)
+2026-11-07T17:36:17.9732820Z Using cached pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl (4.9 MB)
+2026-11-07T17:36:17.9780900Z Using cached protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl (456 kB)
+2026-11-07T17:36:17.9793120Z Using cached psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (129 kB)
+2026-11-07T17:36:17.9803720Z Using cached pyarrow-26.0.0-cp312-cp312-macosx_12_0_arm64.whl (36.3 MB)
+2026-11-07T17:36:18.0040420Z Using cached pycparser-3.11-py3-none-any.whl (51 kB)
+2026-11-07T17:36:18.0057740Z Using cached pydantic_core-2.50.1-cp312-cp312-macosx_11_0_arm64.whl (2.0 MB)
+2026-11-07T17:36:18.0094200Z Using cached pydeck-0.9.3-py2.py3-none-any.whl (11.4 MB)
+2026-11-07T17:36:18.0179720Z Using cached pyjwt-2.15.1-py3-none-any.whl (33 kB)
+2026-11-07T17:36:18.0189920Z Using cached pypdf-6.21.2-py3-none-any.whl (407 kB)
+2026-11-07T17:36:18.0203130Z Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-11-07T17:36:18.0214790Z Using cached python_docx-1.2.0-py3-none-any.whl (252 kB)
+2026-11-07T17:36:18.0228200Z Using cached python_multipart-0.0.32-py3-none-any.whl (30 kB)
+2026-11-07T17:36:18.0238600Z Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-11-07T17:36:18.0248010Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-07T17:36:18.0260800Z Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-07T17:36:18.0270260Z Using cached rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl (341 kB)
+2026-11-07T17:36:18.0281620Z Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-11-07T17:36:18.0292110Z Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-11-07T17:36:18.0302230Z Using cached sse_starlette-3.5.0-py3-none-any.whl (17 kB)
+2026-11-07T17:36:18.0312700Z Using cached starlette-1.9.0-py3-none-any.whl (80 kB)
+2026-11-07T17:36:18.0323760Z Using cached streamlit-1.66.1-py3-none-any.whl (10.4 MB)
+2026-11-07T17:36:18.0402390Z Using cached uvicorn-0.54.0-py3-none-any.whl (87 kB)
+2026-11-07T17:36:18.0420940Z Using cached websockets-17.3-cp312-cp312-macosx_11_0_arm64.whl (216 kB)
+2026-11-07T17:36:18.0438240Z Using cached truststore-0.10.5-py3-none-any.whl (19 kB)
+2026-11-07T17:36:18.0453300Z Using cached typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+2026-11-07T17:36:18.3373510Z Installing collected packages: onnxruntime-genai-core, flatbuffers, websockets, urllib3, typing_extensions, truststore, sniffio, six, rpds-py, python-multipart, pypdf, PyJWT, pycparser, pyarrow, psutil, protobuf, pillow, packaging, numpy, narwhals, MarkupSafe, lxml, jiter, itsdangerous, idna, h11, click, charset-normalizer, certifi, attrs, annotated-types, uvicorn, typing-inspection, requests, referencing, python-docx, python-dateutil, pydantic_core, opentelemetry-api, onnxruntime, Jinja2, httpcore2, cffi, anyio, starlette, pydeck, pydantic, pandas, jsonschema-specifications, httpx2, cryptography, sse-starlette, openai, mcp-types, jsonschema, mcp, foundry-local-sdk, altair, streamlit
+2026-11-07T17:36:22.5248580Z   Attempting uninstall: certifi
+2026-11-07T17:36:22.5288020Z     Found existing installation: certifi 2026.10.23
+2026-11-07T17:36:22.5332340Z     Uninstalling certifi-2026.10.23:
+2026-11-07T17:36:22.5333250Z       Successfully uninstalled certifi-2026.10.23
+2026-11-07T17:36:32.3157820Z 
+2026-11-07T17:36:32.3200910Z Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 PyJWT-2.15.1 altair-6.3.0 annotated-types-0.8.0 anyio-4.15.1 attrs-26.1.0 certifi-2026.10.19 cffi-2.1.1 charset-normalizer-3.5.2 click-8.5.0 cryptography-50.0.2 flatbuffers-25.12.19 foundry-local-sdk-2.2.1 h11-0.16.0 httpcore2-2.16.0 httpx2-2.16.0 idna-3.20 itsdangerous-2.2.0 jiter-0.17.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 lxml-6.1.3 mcp-2.3.0 mcp-types-2.3.0 narwhals-2.27.1 numpy-2.5.4 onnxruntime-1.31.0 onnxruntime-genai-core-0.18.0 openai-3.36.0 opentelemetry-api-1.45.1 packaging-26.3 pandas-3.0.6 pillow-13.0.0 protobuf-7.36.2 psutil-7.2.2 pyarrow-26.0.0 pycparser-3.11 pydantic-2.14.1 pydantic_core-2.50.1 pydeck-0.9.3 pypdf-6.21.2 python-dateutil-2.9.0.post0 python-docx-1.2.0 python-multipart-0.0.32 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 six-1.17.0 sniffio-1.3.1 sse-starlette-3.5.0 starlette-1.9.0 streamlit-1.66.1 truststore-0.10.5 typing-inspection-0.4.4 typing_extensions-4.16.0 urllib3-2.8.0 uvicorn-0.54.0 websockets-17.3
+2026-11-07T17:36:32.9711810Z No broken requirements found.
+2026-11-07T17:36:33.0182830Z ##[group]Run python scripts/check_environment.py
+2026-11-07T17:36:33.0183730Z [36;1mpython scripts/check_environment.py[0m
+2026-11-07T17:36:33.0245330Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-07T17:36:33.0245610Z env:
+2026-11-07T17:36:33.0245820Z   PYTHONIOENCODING: utf-8
+2026-11-07T17:36:33.0246000Z   PYTHONUTF8: 1
+2026-11-07T17:36:33.0246260Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:33.0246790Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-07T17:36:33.0247250Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:33.0247640Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:33.0248020Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:33.0248340Z ##[endgroup]
+2026-11-07T17:36:34.1929350Z {
+2026-11-07T17:36:34.1930330Z   "python": "3.12.10",
+2026-11-07T17:36:34.1931510Z   "os": "Darwin",
+2026-11-07T17:36:34.1932320Z   "architecture": "arm64",
+2026-11-07T17:36:34.1933290Z   "packages": {
+2026-11-07T17:36:34.1934030Z     "foundry-local-sdk": "2.2.1",
+2026-11-07T17:36:34.1936100Z     "streamlit": "1.66.1",
+2026-11-07T17:36:34.1936390Z     "mcp": "2.3.0",
+2026-11-07T17:36:34.1936630Z     "pypdf": "6.21.2",
+2026-11-07T17:36:34.1936940Z     "python-docx": "1.2.0",
+2026-11-07T17:36:34.1937340Z     "psutil": "7.2.2",
+2026-11-07T17:36:34.1937520Z     "truststore": "0.10.5"
+2026-11-07T17:36:34.1937750Z   },
+2026-11-07T17:36:34.1937900Z   "sqlite": "3.49.1",
+2026-11-07T17:36:34.1938230Z   "scope": "Real package imports and SQLite; no model load or download."
+2026-11-07T17:36:34.1938670Z }
+2026-11-07T17:36:34.3190250Z ##[group]Run python -m unittest discover -s tests -v 2>&1 | tee regression.log
+2026-11-07T17:36:34.3190810Z [36;1mpython -m unittest discover -s tests -v 2>&1 | tee regression.log[0m
+2026-11-07T17:36:34.3225740Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-07T17:36:34.3226050Z env:
+2026-11-07T17:36:34.3226260Z   PYTHONIOENCODING: utf-8
+2026-11-07T17:36:34.3226480Z   PYTHONUTF8: 1
+2026-11-07T17:36:34.3226760Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:34.3227230Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-07T17:36:34.3227660Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:34.3228160Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:34.3228580Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:34.3228920Z ##[endgroup]
+2026-11-07T17:36:35.2542520Z test_actual_model_responses_determine_different_plans_not_keyword_routing (test_agent_roles.AgentRolesTests.test_actual_model_responses_determine_different_plans_not_keyword_routing) ... ok
+2026-11-07T17:36:35.2546070Z test_all_available_explicit_requests_are_required_and_unavailable_request_is_not_invented (test_agent_roles.AgentRolesTests.test_all_available_explicit_requests_are_required_and_unavailable_request_is_not_invented) ... ok
+2026-11-07T17:36:35.2549720Z test_all_required_pool_kinds_keep_semantic_insufficiency_a_model_choice (test_agent_roles.AgentRolesTests.test_all_required_pool_kinds_keep_semantic_insufficiency_a_model_choice) ... ok
+2026-11-07T17:36:35.2550840Z test_ambiguous_duplicate_json_keys_cannot_overwrite_evaluator_decision (test_agent_roles.AgentRolesTests.test_ambiguous_duplicate_json_keys_cannot_overwrite_evaluator_decision) ... ok
+2026-11-07T17:36:35.2551880Z test_authorized_web_schema_exposes_search_and_refresh (test_agent_roles.AgentRolesTests.test_authorized_web_schema_exposes_search_and_refresh) ... ok
+2026-11-07T17:36:35.2555000Z test_database_discovery_can_still_search_natural_language_mentioning_sql (test_agent_roles.AgentRolesTests.test_database_discovery_can_still_search_natural_language_mentioning_sql) ... ok
+2026-11-07T17:36:35.2571590Z test_database_role_rejects_writes_multistatements_and_non_scalar_parameters (test_agent_roles.AgentRolesTests.test_database_role_rejects_writes_multistatements_and_non_scalar_parameters) ... ok
+2026-11-07T17:36:35.2583820Z test_database_schema_compile_failure_repairs_filename_table_before_tool_execution (test_agent_roles.AgentRolesTests.test_database_schema_compile_failure_repairs_filename_table_before_tool_execution) ... ok
+2026-11-07T17:36:35.2585510Z test_database_specialist_can_choose_typed_count_with_model_selected_filter (test_agent_roles.AgentRolesTests.test_database_specialist_can_choose_typed_count_with_model_selected_filter) ... ok
+2026-11-07T17:36:35.2596890Z test_database_specialist_rebuilds_planner_sql_from_actual_table_schema (test_agent_roles.AgentRolesTests.test_database_specialist_rebuilds_planner_sql_from_actual_table_schema) ... ok
+2026-11-07T17:36:35.2602080Z test_database_text_search_cannot_misrepresent_sql_as_an_executed_query (test_agent_roles.AgentRolesTests.test_database_text_search_cannot_misrepresent_sql_as_an_executed_query) ... ok
+2026-11-07T17:36:35.2605920Z test_database_unknown_column_cannot_pass_as_a_valid_model_decision (test_agent_roles.AgentRolesTests.test_database_unknown_column_cannot_pass_as_a_valid_model_decision) ... ok
+2026-11-07T17:36:35.2608530Z test_dictionary_completion_response_supported (test_agent_roles.AgentRolesTests.test_dictionary_completion_response_supported) ... ok
+2026-11-07T17:36:35.2611190Z test_distinct_role_contexts_do_not_leak_model_conversation (test_agent_roles.AgentRolesTests.test_distinct_role_contexts_do_not_leak_model_conversation) ... ok
+2026-11-07T17:36:35.2615340Z test_duplicate_evidence_ids_and_invalid_round_rejected_before_model_call (test_agent_roles.AgentRolesTests.test_duplicate_evidence_ids_and_invalid_round_rejected_before_model_call) ... ok
+2026-11-07T17:36:35.2618840Z test_each_role_uses_json_token_budget_and_restores_prior_client_settings (test_agent_roles.AgentRolesTests.test_each_role_uses_json_token_budget_and_restores_prior_client_settings) ... ok
+2026-11-07T17:36:35.2621430Z test_empty_catalog_can_return_empty_plan (test_agent_roles.AgentRolesTests.test_empty_catalog_can_return_empty_plan) ... ok
+2026-11-07T17:36:35.2624230Z test_evaluation_rejects_string_booleans_unknown_ids_and_unsupported_sufficiency (test_agent_roles.AgentRolesTests.test_evaluation_rejects_string_booleans_unknown_ids_and_unsupported_sufficiency) ... ok
+2026-11-07T17:36:35.2627980Z test_evaluator_can_distinguish_bound_sql_conditions_for_identical_query_text (test_agent_roles.AgentRolesTests.test_evaluator_can_distinguish_bound_sql_conditions_for_identical_query_text) ... ok
+2026-11-07T17:36:35.2630940Z test_evaluator_cannot_claim_evidence_when_input_is_empty (test_agent_roles.AgentRolesTests.test_evaluator_cannot_claim_evidence_when_input_is_empty) ... ok
+2026-11-07T17:36:35.2634120Z test_evaluator_cannot_repeat_optimistic_source_omission_after_repair (test_agent_roles.AgentRolesTests.test_evaluator_cannot_repeat_optimistic_source_omission_after_repair) ... ok
+2026-11-07T17:36:35.2637270Z test_evaluator_checks_selected_subset_not_just_kinds_present_elsewhere_in_pool (test_agent_roles.AgentRolesTests.test_evaluator_checks_selected_subset_not_just_kinds_present_elsewhere_in_pool) ... ok
+2026-11-07T17:36:35.2640680Z test_evaluator_is_instructed_to_cover_every_subquestion_in_selected_ids (test_agent_roles.AgentRolesTests.test_evaluator_is_instructed_to_cover_every_subquestion_in_selected_ids) ... ok
+2026-11-07T17:36:35.2644190Z test_evaluator_missing_pool_kinds_limit_followup_choice_without_inventing_query (test_agent_roles.AgentRolesTests.test_evaluator_missing_pool_kinds_limit_followup_choice_without_inventing_query) ... ok
+2026-11-07T17:36:35.2648670Z test_evaluator_proposes_specific_new_source_and_query_for_missing_evidence (test_agent_roles.AgentRolesTests.test_evaluator_proposes_specific_new_source_and_query_for_missing_evidence) ... ok
+2026-11-07T17:36:35.2651880Z test_evaluator_repairs_sufficiency_when_selected_ids_omit_requested_kind (test_agent_roles.AgentRolesTests.test_evaluator_repairs_sufficiency_when_selected_ids_omit_requested_kind) ... ok
+2026-11-07T17:36:35.2654810Z test_feedback_and_followup_history_are_input_to_the_planner (test_agent_roles.AgentRolesTests.test_feedback_and_followup_history_are_input_to_the_planner) ... ok
+2026-11-07T17:36:35.2657660Z test_fenced_and_brief_preamble_json_can_be_validated_without_coercion (test_agent_roles.AgentRolesTests.test_fenced_and_brief_preamble_json_can_be_validated_without_coercion) ... ok
+2026-11-07T17:36:35.6029030Z test_foundry_ordered_grammar_transport_never_changes_the_settings_serializer (test_agent_roles.AgentRolesTests.test_foundry_ordered_grammar_transport_never_changes_the_settings_serializer) ... ok
+2026-11-07T17:36:35.6032470Z test_foundry_settings_restored_and_serializer_untouched_after_inference_failure (test_agent_roles.AgentRolesTests.test_foundry_settings_restored_and_serializer_untouched_after_inference_failure) ... ok
+2026-11-07T17:36:35.6035690Z test_inference_errors_propagate_and_settings_are_restored_without_retry (test_agent_roles.AgentRolesTests.test_inference_errors_propagate_and_settings_are_restored_without_retry) ... ok
+2026-11-07T17:36:35.6038670Z test_injected_instructions_are_data_and_do_not_expand_the_tool_boundary (test_agent_roles.AgentRolesTests.test_injected_instructions_are_data_and_do_not_expand_the_tool_boundary) ... ok
+2026-11-07T17:36:35.6041260Z test_legacy_explicit_web_search_scope_stays_validated (test_agent_roles.AgentRolesTests.test_legacy_explicit_web_search_scope_stays_validated) ... ok
+2026-11-07T17:36:35.6043940Z test_malformed_outer_json_does_not_turn_nested_fragment_into_valid_decision (test_agent_roles.AgentRolesTests.test_malformed_outer_json_does_not_turn_nested_fragment_into_valid_decision) ... ok
+2026-11-07T17:36:35.6048180Z test_native_evaluator_uses_compact_sufficiency_first_decision_format (test_agent_roles.AgentRolesTests.test_native_evaluator_uses_compact_sufficiency_first_decision_format) ... ok
+2026-11-07T17:36:35.6051460Z test_native_web_search_uses_all_enabled_snapshots_without_opaque_source_scope (test_agent_roles.AgentRolesTests.test_native_web_search_uses_all_enabled_snapshots_without_opaque_source_scope) ... ok
+2026-11-07T17:36:35.6054100Z test_one_validation_repair_then_clear_failure (test_agent_roles.AgentRolesTests.test_one_validation_repair_then_clear_failure) ... ok
+2026-11-07T17:36:35.6056430Z test_overflowing_sql_limit_repairs_but_limit_100_remains_valid (test_agent_roles.AgentRolesTests.test_overflowing_sql_limit_repairs_but_limit_100_remains_valid) ... ok
+2026-11-07T17:36:35.6058280Z test_planner_grammar_binds_required_kinds_but_keeps_tasks_model_authored (test_agent_roles.AgentRolesTests.test_planner_grammar_binds_required_kinds_but_keeps_tasks_model_authored) ... ok
+2026-11-07T17:36:35.6059470Z test_planner_grammar_only_requires_available_kinds_and_keeps_unspecified_choice_free (test_agent_roles.AgentRolesTests.test_planner_grammar_only_requires_available_kinds_and_keeps_unspecified_choice_free) ... ok
+2026-11-07T17:36:35.6060640Z test_planner_rejects_unavailable_specialists_unknown_keys_and_invalid_tasks (test_agent_roles.AgentRolesTests.test_planner_rejects_unavailable_specialists_unknown_keys_and_invalid_tasks) ... ok
+2026-11-07T17:36:35.6061830Z test_planner_repairs_omitted_explicitly_requested_source_without_synthesized_tasks (test_agent_roles.AgentRolesTests.test_planner_repairs_omitted_explicitly_requested_source_without_synthesized_tasks) ... ok
+2026-11-07T17:36:35.6062960Z test_planner_sql_remains_a_secondary_proposal_for_the_independent_specialist (test_agent_roles.AgentRolesTests.test_planner_sql_remains_a_secondary_proposal_for_the_independent_specialist) ... ok
+2026-11-07T17:36:35.6065700Z test_public_evaluator_reason_contract_still_accepts_legacy_long_decisions (test_agent_roles.AgentRolesTests.test_public_evaluator_reason_contract_still_accepts_legacy_long_decisions) ... ok
+2026-11-07T17:36:35.6071930Z test_retrieval_specialists_get_short_independent_fact_search_instructions (test_agent_roles.AgentRolesTests.test_retrieval_specialists_get_short_independent_fact_search_instructions) ... ok
+2026-11-07T17:36:35.6092120Z test_schema_placeholder_queries_are_repaired_without_rejecting_paraphrases (test_agent_roles.AgentRolesTests.test_schema_placeholder_queries_are_repaired_without_rejecting_paraphrases) ... ok
+2026-11-07T17:36:35.7861960Z test_shared_model_requests_are_serialized (test_agent_roles.AgentRolesTests.test_shared_model_requests_are_serialized) ... ok
+2026-11-07T17:36:35.7868650Z test_specialist_action_tools_and_arguments_are_bounded_by_assigned_role (test_agent_roles.AgentRolesTests.test_specialist_action_tools_and_arguments_are_bounded_by_assigned_role) ... ok
+2026-11-07T17:36:35.7873600Z test_specialist_can_generate_read_only_filtered_aggregate_sql (test_agent_roles.AgentRolesTests.test_specialist_can_generate_read_only_filtered_aggregate_sql) ... ok
+2026-11-07T17:36:35.7878400Z test_specialist_context_has_only_relevant_sources_and_original_question_last (test_agent_roles.AgentRolesTests.test_specialist_context_has_only_relevant_sources_and_original_question_last) ... ok
+2026-11-07T17:36:35.7881460Z test_streaming_only_client_supported_and_generator_closed (test_agent_roles.AgentRolesTests.test_streaming_only_client_supported_and_generator_closed) ... ok
+2026-11-07T17:36:35.7884390Z test_sufficient_prefixes_allow_model_choice_between_passages_of_the_same_kind (test_agent_roles.AgentRolesTests.test_sufficient_prefixes_allow_model_choice_between_passages_of_the_same_kind) ... ok
+2026-11-07T17:36:35.7887430Z test_typed_aggregate_defaults_count_and_supports_other_column_aggregates (test_agent_roles.AgentRolesTests.test_typed_aggregate_defaults_count_and_supports_other_column_aggregates) ... ok
+2026-11-07T17:36:35.7891910Z test_typed_aggregate_is_unavailable_until_an_enabled_source_schema_is_inspected (test_agent_roles.AgentRolesTests.test_typed_aggregate_is_unavailable_until_an_enabled_source_schema_is_inspected) ... ok
+2026-11-07T17:36:35.7905980Z test_typed_aggregate_rejects_unknown_identifiers_operators_and_extra_fields (test_agent_roles.AgentRolesTests.test_typed_aggregate_rejects_unknown_identifiers_operators_and_extra_fields) ... ok
+2026-11-07T17:36:35.7909020Z test_typed_aggregate_tables_and_columns_cannot_cross_selected_databases (test_agent_roles.AgentRolesTests.test_typed_aggregate_tables_and_columns_cannot_cross_selected_databases) ... ok
+2026-11-07T17:36:35.7916260Z test_typed_filter_values_are_bounded_sqlite_scalars (test_agent_roles.AgentRolesTests.test_typed_filter_values_are_bounded_sqlite_scalars) ... ok
+2026-11-07T17:36:35.7921190Z test_web_agent_cannot_choose_disabled_unknown_or_arbitrary_url_sources (test_agent_roles.AgentRolesTests.test_web_agent_cannot_choose_disabled_unknown_or_arbitrary_url_sources) ... ok
+2026-11-07T17:36:35.7925390Z test_web_refresh_is_not_an_available_model_tool_without_explicit_authorization (test_agent_roles.AgentRolesTests.test_web_refresh_is_not_an_available_model_tool_without_explicit_authorization) ... ok
+2026-11-07T17:36:35.7928020Z test_web_refresh_uses_only_registered_enabled_id (test_agent_roles.AgentRolesTests.test_web_refresh_uses_only_registered_enabled_id) ... ok
+2026-11-07T17:36:35.7930160Z test_cte_aliases_and_joins_compile (test_agent_sql_validation.QuerySchemaValidationTests.test_cte_aliases_and_joins_compile) ... ok
+2026-11-07T17:36:35.7932300Z test_database_filename_is_not_a_table (test_agent_sql_validation.QuerySchemaValidationTests.test_database_filename_is_not_a_table) ... ok
+2026-11-07T17:36:35.7934540Z test_incorrect_parameter_count_is_rejected (test_agent_sql_validation.QuerySchemaValidationTests.test_incorrect_parameter_count_is_rejected) ... ok
+2026-11-07T17:36:35.7939740Z test_limit_100_subqueries_ctes_bindings_and_quoted_text_remain_valid (test_agent_sql_validation.QuerySchemaValidationTests.test_limit_100_subqueries_ctes_bindings_and_quoted_text_remain_valid) ... ok
+2026-11-07T17:36:35.7945170Z test_only_memory_database_is_opened_and_connection_is_closed (test_agent_sql_validation.QuerySchemaValidationTests.test_only_memory_database_is_opened_and_connection_is_closed) ... ok
+2026-11-07T17:36:35.7948370Z test_overflowing_or_negative_literal_limits_are_rejected_before_execution (test_agent_sql_validation.QuerySchemaValidationTests.test_overflowing_or_negative_literal_limits_are_rejected_before_execution) ... ok
+2026-11-07T17:36:35.7951590Z test_quoted_identifiers_and_malicious_type_text_are_only_names (test_agent_sql_validation.QuerySchemaValidationTests.test_quoted_identifiers_and_malicious_type_text_are_only_names) ... ok
+2026-11-07T17:36:35.7954510Z test_schema_bounds_and_non_select_input_are_rejected (test_agent_sql_validation.QuerySchemaValidationTests.test_schema_bounds_and_non_select_input_are_rejected) ... ok
+2026-11-07T17:36:35.7956320Z test_unknown_column_is_rejected (test_agent_sql_validation.QuerySchemaValidationTests.test_unknown_column_is_rejected) ... ok
+2026-11-07T17:36:35.7957200Z test_valid_filtered_count_and_bound_parameter (test_agent_sql_validation.QuerySchemaValidationTests.test_valid_filtered_count_and_bound_parameter) ... ok
+2026-11-07T17:36:35.7958230Z test_very_expensive_recursive_query_is_compiled_without_execution (test_agent_sql_validation.QuerySchemaValidationTests.test_very_expensive_recursive_query_is_compiled_without_execution) ... ok
+2026-11-07T17:36:35.7972350Z test_count_counterexamples_catch_coincidentally_correct_conditions (test_agentic_evaluation.EvaluationCheckTests.test_count_counterexamples_catch_coincidentally_correct_conditions) ... ok
+2026-11-07T17:36:35.7991700Z test_count_requires_selected_evidence_from_the_successful_sql_request (test_agentic_evaluation.EvaluationCheckTests.test_count_requires_selected_evidence_from_the_successful_sql_request) ... ok
+2026-11-07T17:36:35.8008600Z test_failed_query_or_error_only_role_cannot_prove_success (test_agentic_evaluation.EvaluationCheckTests.test_failed_query_or_error_only_role_cannot_prove_success) ... ok
+2026-11-07T17:36:35.8023360Z test_sql_parameters_and_source_identity_must_match_the_receipt (test_agentic_evaluation.EvaluationCheckTests.test_sql_parameters_and_source_identity_must_match_the_receipt) ... ok
+2026-11-07T17:36:35.8024830Z test_typed_aggregate_receipt_must_match_selected_evidence (test_agentic_evaluation.EvaluationCheckTests.test_typed_aggregate_receipt_must_match_selected_evidence) ... ok
+2026-11-07T17:36:35.8033260Z test_typed_aggregate_requires_its_executed_sql_receipt (test_agentic_evaluation.EvaluationCheckTests.test_typed_aggregate_requires_its_executed_sql_receipt) ... ok
+2026-11-07T17:36:35.8034520Z test_unfiltered_count_is_not_a_filtered_query (test_agentic_evaluation.EvaluationCheckTests.test_unfiltered_count_is_not_a_filtered_query) ... ok
+2026-11-07T17:36:35.8044260Z test_cached_model_loading_has_no_download_path (test_agentic_evaluation.EvaluationIsolationTests.test_cached_model_loading_has_no_download_path) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:35.8045070Z Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:35.8047490Z ok
+2026-11-07T17:36:35.8059430Z test_case_listing_does_not_initialize_models (test_agentic_evaluation.EvaluationIsolationTests.test_case_listing_does_not_initialize_models) ... ok
+2026-11-07T17:36:35.8061430Z test_document_modes_accept_complete_scoped_reads_without_calling_them_semantic (test_agentic_evaluation.EvaluationIsolationTests.test_document_modes_accept_complete_scoped_reads_without_calling_them_semantic) ... ok
+2026-11-07T17:36:35.8224710Z test_fixture_preparation_never_reads_or_changes_the_original_index (test_agentic_evaluation.EvaluationIsolationTests.test_fixture_preparation_never_reads_or_changes_the_original_index) ... ok
+2026-11-07T17:36:35.8233920Z test_missing_cache_refuses_before_any_load_or_download (test_agentic_evaluation.EvaluationIsolationTests.test_missing_cache_refuses_before_any_load_or_download) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:35.8235270Z Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:35.8238880Z Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:35.8239580Z Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:35.8240210Z ok
+2026-11-07T17:36:35.8284250Z test_setup_failure_report_does_not_claim_completed_native_decisions (test_agentic_evaluation.EvaluationIsolationTests.test_setup_failure_report_does_not_claim_completed_native_decisions) ... ok
+2026-11-07T17:36:35.9545400Z test_duration_evaluator_cannot_approve_exclusions_without_a_duration (test_agentic_workflow.AgenticWorkflowTests.test_duration_evaluator_cannot_approve_exclusions_without_a_duration) ... ok
+2026-11-07T17:36:35.9895550Z test_invalid_model_output_fails_explicitly_without_classic_fallback (test_agentic_workflow.AgenticWorkflowTests.test_invalid_model_output_fails_explicitly_without_classic_fallback) ... ok
+2026-11-07T17:36:36.0358390Z test_missing_evidence_follows_evaluator_source_change_in_second_round (test_agentic_workflow.AgenticWorkflowTests.test_missing_evidence_follows_evaluator_source_change_in_second_round) ... ok
+2026-11-07T17:36:36.0708330Z test_model_factory_failure_is_visible_and_scope_is_enforced (test_agentic_workflow.AgenticWorkflowTests.test_model_factory_failure_is_visible_and_scope_is_enforced) ... ok
+2026-11-07T17:36:36.1067610Z test_model_selected_readonly_sql_and_independent_roles_use_real_mcp (test_agentic_workflow.AgenticWorkflowTests.test_model_selected_readonly_sql_and_independent_roles_use_real_mcp) ... ok
+2026-11-07T17:36:36.1549430Z test_model_selected_typed_aggregate_keeps_actual_mcp_sql_receipt (test_agentic_workflow.AgenticWorkflowTests.test_model_selected_typed_aggregate_keeps_actual_mcp_sql_receipt) ... ok
+2026-11-07T17:36:36.1656320Z test_no_sources_and_preflight_do_not_load_ai (test_agentic_workflow.AgenticWorkflowTests.test_no_sources_and_preflight_do_not_load_ai) ... ok
+2026-11-07T17:36:36.2104100Z test_only_named_database_hides_documents_and_web_and_generates_sql_explanation (test_agentic_workflow.AgenticWorkflowTests.test_only_named_database_hides_documents_and_web_and_generates_sql_explanation) ... ok
+2026-11-07T17:36:36.2401520Z test_only_named_document_hides_other_source_kinds_and_generates_answer (test_agentic_workflow.AgenticWorkflowTests.test_only_named_document_hides_other_source_kinds_and_generates_answer) ... ok
+2026-11-07T17:36:36.3294000Z test_optimistic_reviewer_cannot_omit_explicitly_requested_source_type (test_agentic_workflow.AgenticWorkflowTests.test_optimistic_reviewer_cannot_omit_explicitly_requested_source_type) ... ok
+2026-11-07T17:36:36.3670290Z test_rejected_specialist_decision_recovers_with_evaluator_selected_source (test_agentic_workflow.AgenticWorkflowTests.test_rejected_specialist_decision_recovers_with_evaluator_selected_source) ... ok
+2026-11-07T17:36:36.4020370Z test_repeated_search_stops_without_repeating_tool_or_inventing_answer (test_agentic_workflow.AgenticWorkflowTests.test_repeated_search_stops_without_repeating_tool_or_inventing_answer) ... ok
+2026-11-07T17:36:36.4609490Z test_three_source_evidence_preserves_sql_url_and_document_provenance (test_agentic_workflow.AgenticWorkflowTests.test_three_source_evidence_preserves_sql_url_and_document_provenance) ... ok
+2026-11-07T17:36:36.5119660Z test_tool_budget_and_elapsed_budget_stop_before_more_searches (test_agentic_workflow.AgenticWorkflowTests.test_tool_budget_and_elapsed_budget_stop_before_more_searches) ... ok
+2026-11-07T17:36:36.9461210Z test_budget_stop_waits_for_already_started_document_reader (test_agentic_workflow_edges.WorkflowEdgeTests.test_budget_stop_waits_for_already_started_document_reader) ... ok
+2026-11-07T17:36:36.9690920Z test_disabled_web_source_is_rechecked_after_model_decision (test_agentic_workflow_edges.WorkflowEdgeTests.test_disabled_web_source_is_rechecked_after_model_decision) ... ok
+2026-11-07T17:36:36.9979200Z test_document_research_does_not_spend_budget_on_unselected_database_schemas (test_agentic_workflow_edges.WorkflowEdgeTests.test_document_research_does_not_spend_budget_on_unselected_database_schemas) ... ok
+2026-11-07T17:36:37.0127810Z test_explicit_no_refresh_request_overrides_freshness_keyword (test_agentic_workflow_edges.WorkflowEdgeTests.test_explicit_no_refresh_request_overrides_freshness_keyword) ... ok
+2026-11-07T17:36:37.0312440Z test_explicit_refresh_updates_snapshot_then_searches_it_through_mcp (test_agentic_workflow_edges.WorkflowEdgeTests.test_explicit_refresh_updates_snapshot_then_searches_it_through_mcp) ... ok
+2026-11-07T17:36:37.0336010Z test_model_unavailable_never_silently_runs_classic_workflow (test_agentic_workflow_edges.WorkflowEdgeTests.test_model_unavailable_never_silently_runs_classic_workflow) ... ok
+2026-11-07T17:36:37.0513770Z test_parallel_specialists_never_exceed_shared_mcp_budget (test_agentic_workflow_edges.WorkflowEdgeTests.test_parallel_specialists_never_exceed_shared_mcp_budget) ... ok
+2026-11-07T17:36:37.0775980Z test_plural_database_request_cannot_pass_with_only_document_evidence (test_agentic_workflow_edges.WorkflowEdgeTests.test_plural_database_request_cannot_pass_with_only_document_evidence) ... ok
+2026-11-07T17:36:37.1066340Z test_refresh_requires_freshness_request_before_any_network_call (test_agentic_workflow_edges.WorkflowEdgeTests.test_refresh_requires_freshness_request_before_any_network_call) ... ok
+2026-11-07T17:36:37.1114530Z test_source_requirements_distinguish_document_topics_from_connectors (test_agentic_workflow_edges.WorkflowEdgeTests.test_source_requirements_distinguish_document_topics_from_connectors) ... ok
+2026-11-07T17:36:37.1356070Z test_string_scope_uses_exact_name_in_both_model_catalog_and_tool_results (test_agentic_workflow_edges.WorkflowEdgeTests.test_string_scope_uses_exact_name_in_both_model_catalog_and_tool_results) ... ok
+2026-11-07T17:36:37.1432240Z test_agentic_switch_shows_explicit_on_and_off_states (test_app.AppTests.test_agentic_switch_shows_explicit_on_and_off_states) ... 2026-11-07 17:36:37.142 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:38.3670360Z ok
+2026-11-07T17:36:38.3717280Z test_background_completion_is_saved_once_on_ui_poll (test_app.AppTests.test_background_completion_is_saved_once_on_ui_poll) ... 2026-11-07 17:36:38.371 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:38.7276030Z ok
+2026-11-07T17:36:38.7330840Z test_chat_preferences_are_grouped_in_chat_settings (test_app.AppTests.test_chat_preferences_are_grouped_in_chat_settings) ... 2026-11-07 17:36:38.732 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:38.8640830Z ok
+2026-11-07T17:36:38.8725580Z test_conversation_rename_and_confirmed_delete_preserve_other_data (test_app.AppTests.test_conversation_rename_and_confirmed_delete_preserve_other_data) ... 2026-11-07 17:36:38.872 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:39.3124890Z ok
+2026-11-07T17:36:39.3158880Z test_database_sql_query_and_source_exclusion_are_actionable (test_app.AppTests.test_database_sql_query_and_source_exclusion_are_actionable) ... 2026-11-07 17:36:39.315 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:39.8655810Z ok
+2026-11-07T17:36:39.8845390Z test_document_only_agentic_quotes_pass_ai_factories_and_persist_trace (test_app.AppTests.test_document_only_agentic_quotes_pass_ai_factories_and_persist_trace) ... 2026-11-07 17:36:39.882 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:40.2223420Z ok
+2026-11-07T17:36:40.2282670Z test_empty_home_and_library_navigation_need_no_models (test_app.AppTests.test_empty_home_and_library_navigation_need_no_models) ... 2026-11-07 17:36:40.227 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:40.4066750Z ok
+2026-11-07T17:36:40.4106930Z test_empty_workspace_accepts_messages_and_explains_how_to_add_sources (test_app.AppTests.test_empty_workspace_accepts_messages_and_explains_how_to_add_sources) ... 2026-11-07 17:36:40.410 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:40.7535590Z ok
+2026-11-07T17:36:40.7655060Z test_exact_passage_answer_persists_evidence_and_metadata (test_app.AppTests.test_exact_passage_answer_persists_evidence_and_metadata) ... 2026-11-07 17:36:40.765 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:41.0296110Z ok
+2026-11-07T17:36:41.0359670Z test_example_database_enables_research_without_documents_or_models (test_app.AppTests.test_example_database_enables_research_without_documents_or_models) ... 2026-11-07 17:36:41.035 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:41.4484040Z ok
+2026-11-07T17:36:41.4526050Z test_explicit_environment_model_is_used_for_a_fresh_workspace_without_loading_it (test_app.AppTests.test_explicit_environment_model_is_used_for_a_fresh_workspace_without_loading_it) ... 2026-11-07 17:36:41.452 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:41.6425770Z ok
+2026-11-07T17:36:41.6499120Z test_failed_answer_can_be_retried_without_duplicate_user_messages (test_app.AppTests.test_failed_answer_can_be_retried_without_duplicate_user_messages) ... 2026-11-07 17:36:41.649 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:41.9561370Z ok
+2026-11-07T17:36:41.9626120Z test_first_message_uses_bottom_composer_before_research_starts (test_app.AppTests.test_first_message_uses_bottom_composer_before_research_starts) ... 2026-11-07 17:36:41.961 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:42.1460780Z ok
+2026-11-07T17:36:42.1525820Z test_library_preview_displays_original_text_without_model_load (test_app.AppTests.test_library_preview_displays_original_text_without_model_load) ... 2026-11-07 17:36:42.152 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:42.4010570Z ok
+2026-11-07T17:36:42.4082350Z test_library_rename_form_updates_index_and_selected_scope (test_app.AppTests.test_library_rename_form_updates_index_and_selected_scope) ... 2026-11-07 17:36:42.407 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:42.9318030Z ok
+2026-11-07T17:36:42.9419620Z test_library_ui_is_native_html_rather_than_literal_markup_code (test_app.AppTests.test_library_ui_is_native_html_rather_than_literal_markup_code) ... 2026-11-07 17:36:42.941 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:43.1494200Z ok
+2026-11-07T17:36:43.1587420Z test_multiple_generic_documents_have_unique_starter_controls (test_app.AppTests.test_multiple_generic_documents_have_unique_starter_controls) ... 2026-11-07 17:36:43.158 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:43.3541080Z ok
+2026-11-07T17:36:43.3625800Z test_named_saved_website_answers_in_ai_mode_with_research_off_and_no_documents (test_app.AppTests.test_named_saved_website_answers_in_ai_mode_with_research_off_and_no_documents) ... 2026-11-07 17:36:43.362 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:44.0027750Z ok
+2026-11-07T17:36:44.2807970Z test_new_chat_returns_to_home_without_removing_saved_conversation (test_app.AppTests.test_new_chat_returns_to_home_without_removing_saved_conversation) ... 2026-11-07 17:36:44.272 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:44.8716080Z ok
+2026-11-07T17:36:44.9640150Z test_research_is_new_workspace_default_and_saved_model_choice_is_preserved (test_app.AppTests.test_research_is_new_workspace_default_and_saved_model_choice_is_preserved) ... 2026-11-07 17:36:44.963 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:45.7526070Z 2026-11-07 17:36:45.749 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:46.0864460Z ok
+2026-11-07T17:36:46.2598320Z test_research_preference_survives_navigation_and_new_app_session (test_app.AppTests.test_research_preference_survives_navigation_and_new_app_session) ... 2026-11-07 17:36:46.258 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:46.6840070Z 2026-11-07 17:36:46.683 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:46.8214430Z ok
+2026-11-07T17:36:46.8298760Z test_selected_document_overview_covers_sections_without_loading_models (test_app.AppTests.test_selected_document_overview_covers_sections_without_loading_models) ... 2026-11-07 17:36:46.829 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:47.0685440Z ok
+2026-11-07T17:36:47.0723130Z test_settings_answer_style_is_used_when_returning_to_chat (test_app.AppTests.test_settings_answer_style_is_used_when_returning_to_chat) ... 2026-11-07 17:36:47.071 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:47.6234530Z ok
+2026-11-07T17:36:47.6271840Z test_settings_can_be_opened_and_memory_released_without_models (test_app.AppTests.test_settings_can_be_opened_and_memory_released_without_models) ... 2026-11-07 17:36:47.626 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:47.8407580Z ok
+2026-11-07T17:36:47.8498180Z test_sidebar_search_filters_and_reopens_saved_chats_without_models (test_app.AppTests.test_sidebar_search_filters_and_reopens_saved_chats_without_models) ... 2026-11-07 17:36:47.849 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:48.1909000Z ok
+2026-11-07T17:36:48.1968310Z test_slow_reply_finishes_page_render_and_stop_discards_late_result (test_app.AppTests.test_slow_reply_finishes_page_render_and_stop_discards_late_result) ... 2026-11-07 17:36:48.196 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:48.6870140Z ok
+2026-11-07T17:36:48.6929700Z test_social_question_gets_assistant_guidance_without_loading_ai_models (test_app.AppTests.test_social_question_gets_assistant_guidance_without_loading_ai_models) ... 2026-11-07 17:36:48.692 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:48.8863980Z ok
+2026-11-07T17:36:48.8935010Z test_source_reader_route_needs_no_model_or_automatic_file_download (test_app.AppTests.test_source_reader_route_needs_no_model_or_automatic_file_download) ... 2026-11-07 17:36:48.892 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:49.0143890Z ok
+2026-11-07T17:36:49.0208420Z test_sources_open_separately_and_web_evidence_is_last_without_changing_saved_order (test_app.AppTests.test_sources_open_separately_and_web_evidence_is_last_without_changing_saved_order) ... 2026-11-07 17:36:49.020 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:49.2772320Z ok
+2026-11-07T17:36:49.2847490Z test_typo_overview_asks_which_document_and_choice_remains_actionable (test_app.AppTests.test_typo_overview_asks_which_document_and_choice_remains_actionable) ... 2026-11-07 17:36:49.284 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:49.5233000Z ok
+2026-11-07T17:36:49.5302060Z test_unavailable_ai_research_is_saved_as_unavailable_not_classic_success (test_app.AppTests.test_unavailable_ai_research_is_saved_as_unavailable_not_classic_success) ... 2026-11-07 17:36:49.529 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:49.7223290Z ok
+2026-11-07T17:36:49.7292010Z test_unavailable_factual_question_keeps_missing_evidence_response (test_app.AppTests.test_unavailable_factual_question_keeps_missing_evidence_response) ... 2026-11-07 17:36:49.728 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:49.9186980Z ok
+2026-11-07T17:36:49.9234520Z test_web_setup_and_saved_web_answer_preserve_original_link (test_app.AppTests.test_web_setup_and_saved_web_answer_preserve_original_link) ... 2026-11-07 17:36:49.923 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07T17:36:50.3329000Z ok
+2026-11-07T17:36:50.3334990Z test_already_stopped_job_does_not_start_an_sdk_request (test_cancellable_chat.CancellableChatTests.test_already_stopped_job_does_not_start_an_sdk_request) ... ok
+2026-11-07T17:36:50.3337980Z test_complete_preserves_grammar_settings_and_system_user_roles (test_cancellable_chat.CancellableChatTests.test_complete_preserves_grammar_settings_and_system_user_roles) ... ok
+2026-11-07T17:36:50.3345080Z test_stop_reaches_active_request_and_no_response_escapes (test_cancellable_chat.CancellableChatTests.test_stop_reaches_active_request_and_no_response_escapes) ... ok
+2026-11-07T17:36:50.3365260Z test_streaming_yields_writer_chunks_and_cleans_registration (test_cancellable_chat.CancellableChatTests.test_streaming_yields_writer_chunks_and_cleans_registration) ... ok
+2026-11-07T17:36:50.3436930Z test_deleting_one_chat_cascades_only_its_messages_and_preserves_settings (test_chat_history.ChatHistoryTests.test_deleting_one_chat_cascades_only_its_messages_and_preserves_settings) ... ok
+2026-11-07T17:36:50.3482420Z test_evidence_metadata_and_unicode_round_trip_in_message_order (test_chat_history.ChatHistoryTests.test_evidence_metadata_and_unicode_round_trip_in_message_order) ... ok
+2026-11-07T17:36:50.3530620Z test_legacy_migration_preserves_chats_messages_settings_and_timestamps (test_chat_history.ChatHistoryTests.test_legacy_migration_preserves_chats_messages_settings_and_timestamps) ... ok
+2026-11-07T17:36:50.3587750Z test_malformed_saved_json_does_not_break_conversation_loading (test_chat_history.ChatHistoryTests.test_malformed_saved_json_does_not_break_conversation_loading) ... ok
+2026-11-07T17:36:50.3661030Z test_wrong_json_types_and_invalid_source_entries_are_safely_filtered (test_chat_history.ChatHistoryTests.test_wrong_json_types_and_invalid_source_entries_are_safely_filtered) ... ok
+2026-11-07T17:36:50.3666560Z test_cancellation_does_not_affect_another_job (test_chat_jobs.ChatJobTests.test_cancellation_does_not_affect_another_job) ... ok
+2026-11-07T17:36:50.3667810Z test_failure_is_reported_and_releases_memory_guard (test_chat_jobs.ChatJobTests.test_failure_is_reported_and_releases_memory_guard) ... ok
+2026-11-07T17:36:50.3670190Z test_no_more_work_can_start_after_stop (test_chat_jobs.ChatJobTests.test_no_more_work_can_start_after_stop) ... ok
+2026-11-07T17:36:50.3671930Z test_stop_after_completion_before_publication_discards_result (test_chat_jobs.ChatJobTests.test_stop_after_completion_before_publication_discards_result) ... ok
+2026-11-07T17:36:50.3673950Z test_stop_cancels_registered_native_request_before_it_finishes (test_chat_jobs.ChatJobTests.test_stop_cancels_registered_native_request_before_it_finishes) ... ok
+2026-11-07T17:36:50.3675940Z test_stop_is_immediate_and_late_answer_never_becomes_visible (test_chat_jobs.ChatJobTests.test_stop_is_immediate_and_late_answer_never_becomes_visible) ... ok
+2026-11-07T17:36:50.3677370Z test_work_runs_off_caller_and_publishes_only_when_complete (test_chat_jobs.ChatJobTests.test_work_runs_off_caller_and_publishes_only_when_complete) ... ok
+2026-11-07T17:36:50.3690310Z test_collision_keeps_original_and_indexes_new_filename (test_chat_uploads.ChatUploadTests.test_collision_keeps_original_and_indexes_new_filename) ... ok
+2026-11-07T17:36:50.3697400Z test_failed_indexing_removes_new_file (test_chat_uploads.ChatUploadTests.test_failed_indexing_removes_new_file) ... ok
+2026-11-07T17:36:50.3707720Z test_identical_attachment_reuses_original_and_failure_preserves_it (test_chat_uploads.ChatUploadTests.test_identical_attachment_reuses_original_and_failure_preserves_it) ... ok
+2026-11-07T17:36:50.3712270Z test_invalid_attachments_do_not_load_models_or_create_files (test_chat_uploads.ChatUploadTests.test_invalid_attachments_do_not_load_models_or_create_files) ... ok
+2026-11-07T17:36:50.3723290Z test_symlink_destination_is_rejected_without_following_it (test_chat_uploads.ChatUploadTests.test_symlink_destination_is_rejected_without_following_it) ... ok
+2026-11-07T17:36:50.3764260Z test_disabled_sources_cannot_be_queried_and_removal_removes_only_copy (test_connections.ConnectionTests.test_disabled_sources_cannot_be_queried_and_removal_removes_only_copy) ... ok
+2026-11-07T17:36:50.3809510Z test_failed_refresh_preserves_snapshot_and_duplicate_url_updates_in_place (test_connections.ConnectionTests.test_failed_refresh_preserves_snapshot_and_duplicate_url_updates_in_place) ... ok
+2026-11-07T17:36:50.3835040Z test_identifier_quoting_and_parameterization (test_connections.ConnectionTests.test_identifier_quoting_and_parameterization) ... ok
+2026-11-07T17:36:50.3859660Z test_invalid_database_addition_does_not_leave_files_or_catalog_entries (test_connections.ConnectionTests.test_invalid_database_addition_does_not_leave_files_or_catalog_entries) ... ok
+2026-11-07T17:36:50.3898700Z test_read_only_guards_preserve_database_even_with_sql_tricks (test_connections.ConnectionTests.test_read_only_guards_preserve_database_even_with_sql_tricks) ... ok
+2026-11-07T17:36:52.3934340Z test_result_limit_and_query_budget (test_connections.ConnectionTests.test_result_limit_and_query_budget) ... ok
+2026-11-07T17:36:52.4007740Z test_rows_schema_counts_and_parameters_keep_provenance (test_connections.ConnectionTests.test_rows_schema_counts_and_parameters_keep_provenance) ... ok
+2026-11-07T17:36:52.4095910Z test_saved_web_search_has_link_and_date_and_never_fetches_while_answering (test_connections.ConnectionTests.test_saved_web_search_has_link_and_date_and_never_fetches_while_answering) ... ok
+2026-11-07T17:36:52.4194730Z test_html_extraction_and_fetch_size_limits (test_connections.WebSafetyTests.test_html_extraction_and_fetch_size_limits) ... ok
+2026-11-07T17:36:52.4256690Z test_private_dns_and_redirects_are_rejected (test_connections.WebSafetyTests.test_private_dns_and_redirects_are_rejected) ... ok
+2026-11-07T17:36:52.4271610Z test_private_or_credential_urls_are_rejected (test_connections.WebSafetyTests.test_private_or_credential_urls_are_rejected) ... ok
+2026-11-07T17:36:52.4283070Z test_reader_prefers_main_article_over_surrounding_page_furniture (test_connections.WebSafetyTests.test_reader_prefers_main_article_over_surrounding_page_furniture) ... ok
+2026-11-07T17:36:52.4714670Z test_count_sum_average_min_max_and_column_count (test_database_aggregate.AggregateMCPTests.test_count_sum_average_min_max_and_column_count) ... ok
+2026-11-07T17:36:52.4848930Z test_direct_store_api_validates_conditions_without_relying_on_mcp (test_database_aggregate.AggregateMCPTests.test_direct_store_api_validates_conditions_without_relying_on_mcp) ... ok
+2026-11-07T17:36:52.5208130Z test_filters_are_bound_and_combined_with_and (test_database_aggregate.AggregateMCPTests.test_filters_are_bound_and_combined_with_and) ... ok
+2026-11-07T17:36:52.5420960Z test_injection_in_filter_value_is_only_a_parameter (test_database_aggregate.AggregateMCPTests.test_injection_in_filter_value_is_only_a_parameter) ... ok
+2026-11-07T17:36:52.6262890Z test_mcp_discovery_and_filtered_count_return_actual_sql_receipt (test_database_aggregate.AggregateMCPTests.test_mcp_discovery_and_filtered_count_return_actual_sql_receipt) ... ok
+2026-11-07T17:36:52.6401580Z test_nonfinite_python_values_are_rejected_before_sql_execution (test_database_aggregate.AggregateMCPTests.test_nonfinite_python_values_are_rejected_before_sql_execution) ... ok
+2026-11-07T17:36:52.6618760Z test_schema_known_quote_characters_are_safely_escaped_as_identifiers (test_database_aggregate.AggregateMCPTests.test_schema_known_quote_characters_are_safely_escaped_as_identifiers) ... ok
+2026-11-07T17:36:52.6820940Z test_typed_filter_shape_values_and_count_limits_are_enforced (test_database_aggregate.AggregateMCPTests.test_typed_filter_shape_values_and_count_limits_are_enforced) ... ok
+2026-11-07T17:36:52.7106510Z test_unknown_identifiers_unsupported_aggregates_and_disabled_sources_fail (test_database_aggregate.AggregateMCPTests.test_unknown_identifiers_unsupported_aggregates_and_disabled_sources_fail) ... ok
+2026-11-07T17:36:52.7250630Z test_views_are_not_accepted_as_ordinary_aggregate_tables (test_database_aggregate.AggregateMCPTests.test_views_are_not_accepted_as_ordinary_aggregate_tables) ... ok
+2026-11-07T17:36:52.7289000Z test_filter_values_never_substitute_for_the_returned_count (test_database_evidence.DatabaseEvidenceTests.test_filter_values_never_substitute_for_the_returned_count) ... ok
+2026-11-07T17:36:52.7297270Z test_literal_filters_work_and_complex_sql_is_not_inferred (test_database_evidence.DatabaseEvidenceTests.test_literal_filters_work_and_complex_sql_is_not_inferred) ... ok
+2026-11-07T17:36:52.7300100Z test_parameter_bindings_ignore_literals_and_keep_predicates_separate (test_database_evidence.DatabaseEvidenceTests.test_parameter_bindings_ignore_literals_and_keep_predicates_separate) ... ok
+2026-11-07T17:36:52.7342680Z test_query_limits_do_not_become_result_values (test_database_evidence.DatabaseEvidenceTests.test_query_limits_do_not_become_result_values) ... ok
+2026-11-07T17:36:52.7352430Z test_writer_can_explain_count_using_the_executed_query_receipt (test_database_evidence.DatabaseEvidenceTests.test_writer_can_explain_count_using_the_executed_query_receipt) ... ok
+2026-11-07T17:36:52.7681340Z test_catalog_and_all_tools_reject_other_databases_before_execution (test_database_source_scope.DatabaseScopeTests.test_catalog_and_all_tools_reject_other_databases_before_execution) ... ok
+2026-11-07T17:36:52.7895700Z test_empty_scope_never_means_search_all_databases (test_database_source_scope.DatabaseScopeTests.test_empty_scope_never_means_search_all_databases) ... ok
+2026-11-07T17:36:52.8148580Z test_unscoped_search_is_still_limited_to_selected_database (test_database_source_scope.DatabaseScopeTests.test_unscoped_search_is_still_limited_to_selected_database) ... ok
+2026-11-07T17:36:52.8223180Z test_atomic_write_failure_rolls_back_rows_and_identity (test_embedding_index.IndexIdentityTests.test_atomic_write_failure_rolls_back_rows_and_identity) ... ok
+2026-11-07T17:36:52.8313920Z test_competing_index_writer_cannot_create_mixed_model_rows (test_embedding_index.IndexIdentityTests.test_competing_index_writer_cannot_create_mixed_model_rows) ... ok
+2026-11-07T17:36:52.8392720Z test_dimension_change_rebuilds_other_sources_instead_of_mixing_vectors (test_embedding_index.IndexIdentityTests.test_dimension_change_rebuilds_other_sources_instead_of_mixing_vectors) ... ok
+2026-11-07T17:36:52.8460490Z test_failed_migration_keeps_every_old_row_and_model_identity (test_embedding_index.IndexIdentityTests.test_failed_migration_keeps_every_old_row_and_model_identity) ... ok
+2026-11-07T17:36:52.8530600Z test_legacy_index_is_rebuilt_instead_of_relabelled (test_embedding_index.IndexIdentityTests.test_legacy_index_is_rebuilt_instead_of_relabelled) ... ok
+2026-11-07T17:36:52.8566960Z test_missing_original_blocks_migration_without_deleting_index (test_embedding_index.IndexIdentityTests.test_missing_original_blocks_migration_without_deleting_index) ... ok
+2026-11-07T17:36:52.8575370Z test_native_embedding_exception_is_not_exposed_to_upload_user (test_embedding_index.IndexIdentityTests.test_native_embedding_exception_is_not_exposed_to_upload_user) ... ok
+2026-11-07T17:36:52.8624720Z test_query_rejects_another_variant_even_with_equal_dimensions (test_embedding_index.IndexIdentityTests.test_query_rejects_another_variant_even_with_equal_dimensions) ... ok
+2026-11-07T17:36:52.8671190Z test_query_rejects_changed_dimensions_in_matching_model (test_embedding_index.IndexIdentityTests.test_query_rejects_changed_dimensions_in_matching_model) ... ok
+2026-11-07T17:36:52.8754240Z test_same_variant_keeps_incremental_update (test_embedding_index.IndexIdentityTests.test_same_variant_keeps_incremental_update) ... ok
+2026-11-07T17:36:52.8854540Z test_variant_change_rebuilds_all_sources_even_during_incremental_upload (test_embedding_index.IndexIdentityTests.test_variant_change_rebuilds_all_sources_even_during_incremental_upload) ... ok
+2026-11-07T17:36:52.8859440Z test_cpu_load_failure_returns_safe_setup_message (test_embedding_index.ProviderLoadFallbackTests.test_cpu_load_failure_returns_safe_setup_message) ... ok
+2026-11-07T17:36:52.8862560Z test_ingestion_cli_displays_setup_message_without_native_exception_chain (test_embedding_index.ProviderLoadFallbackTests.test_ingestion_cli_displays_setup_message_without_native_exception_chain) ... ok
+2026-11-07T17:36:52.8867580Z test_partially_loaded_gpu_release_failure_requests_restart_safely (test_embedding_index.ProviderLoadFallbackTests.test_partially_loaded_gpu_release_failure_requests_restart_safely) ... Accelerated model load failed; trying the same model alias on CPU.
+2026-11-07T17:36:52.8870280Z ok
+2026-11-07T17:36:52.8872110Z test_registered_but_broken_gpu_load_retries_same_alias_on_cpu (test_embedding_index.ProviderLoadFallbackTests.test_registered_but_broken_gpu_load_retries_same_alias_on_cpu) ... Accelerated model load failed; trying the same model alias on CPU.
+2026-11-07T17:36:52.8875230Z ok
+2026-11-07T17:36:52.8876280Z test_answer_without_evidence_fails (test_evaluation.EvaluationTests.test_answer_without_evidence_fails) ... ok
+2026-11-07T17:36:52.8892360Z test_cli_returns_failure_when_fact_check_fails (test_evaluation.EvaluationTests.test_cli_returns_failure_when_fact_check_fails) ... ok
+2026-11-07T17:36:52.8916840Z test_custom_documents_named_like_samples_are_not_evaluated (test_evaluation.EvaluationTests.test_custom_documents_named_like_samples_are_not_evaluated) ... ok
+2026-11-07T17:36:52.8924370Z test_default_cli_runs_without_models_and_writes_actual_answers (test_evaluation.EvaluationTests.test_default_cli_runs_without_models_and_writes_actual_answers) ... ok
+2026-11-07T17:36:52.8929180Z test_grounded_cli_refuses_missing_models_without_downloading (test_evaluation.EvaluationTests.test_grounded_cli_refuses_missing_models_without_downloading) ... ok
+2026-11-07T17:36:52.8931740Z test_missing_index_guard_does_not_create_a_database (test_evaluation.EvaluationTests.test_missing_index_guard_does_not_create_a_database) ... ok
+2026-11-07T17:36:52.8934370Z test_positive_poe_claim_cannot_pass_on_other_negative_word (test_evaluation.EvaluationTests.test_positive_poe_claim_cannot_pass_on_other_negative_word) ... ok
+2026-11-07T17:36:52.8936900Z test_refusal_cannot_present_sources_as_supporting_evidence (test_evaluation.EvaluationTests.test_refusal_cannot_present_sources_as_supporting_evidence) ... ok
+2026-11-07T17:36:52.8939490Z test_social_guidance_is_distinct_from_missing_document_evidence (test_evaluation.EvaluationTests.test_social_guidance_is_distinct_from_missing_document_evidence) ... ok
+2026-11-07T17:36:52.8940540Z test_wrong_warranty_quantity_does_not_pass (test_evaluation.EvaluationTests.test_wrong_warranty_quantity_does_not_pass) ... ok
+2026-11-07T17:36:52.8941570Z test_different_sql_or_parameters_with_equal_result_text_are_retained (test_evidence_provenance.EvidenceIdentityTests.test_different_sql_or_parameters_with_equal_result_text_are_retained) ... ok
+2026-11-07T17:36:52.8942750Z test_equal_document_passages_keep_page_section_and_chunk_provenance (test_evidence_provenance.EvidenceIdentityTests.test_equal_document_passages_keep_page_section_and_chunk_provenance) ... ok
+2026-11-07T17:36:52.8944120Z test_exact_duplicate_sources_are_deduplicated (test_evidence_provenance.EvidenceIdentityTests.test_exact_duplicate_sources_are_deduplicated) ... ok
+2026-11-07T17:36:52.8945260Z test_refreshed_snapshot_and_different_url_with_same_text_are_retained (test_evidence_provenance.EvidenceIdentityTests.test_refreshed_snapshot_and_different_url_with_same_text_are_retained) ... ok
+2026-11-07T17:36:52.9284030Z test_corrected_sql_with_same_count_reaches_evaluator_as_new_evidence (test_evidence_provenance.ProvenanceRetryTests.test_corrected_sql_with_same_count_reaches_evaluator_as_new_evidence) ... ok
+2026-11-07T17:36:52.9588320Z test_refreshed_same_text_reaches_evaluator_as_new_snapshot_evidence (test_evidence_provenance.ProvenanceRetryTests.test_refreshed_same_text_reaches_evaluator_as_new_snapshot_evidence) ... ok
+2026-11-07T17:36:52.9604570Z test_chunking_preserves_sections_and_bounds_long_paragraphs (test_ingest.IngestionTests.test_chunking_preserves_sections_and_bounds_long_paragraphs) ... ok
+2026-11-07T17:36:53.0854150Z test_docx_preserves_paragraphs_and_table_values (test_ingest.IngestionTests.test_docx_preserves_paragraphs_and_table_values) ... ok
+2026-11-07T17:36:53.0857360Z test_embedding_indices_are_respected (test_ingest.IngestionTests.test_embedding_indices_are_respected) ... ok
+2026-11-07T17:36:53.0927810Z test_failed_full_rebuild_preserves_existing_index (test_ingest.IngestionTests.test_failed_full_rebuild_preserves_existing_index) ... ok
+2026-11-07T17:36:53.1046610Z test_file_change_during_embedding_preserves_old_index (test_ingest.IngestionTests.test_file_change_during_embedding_preserves_old_index) ... ok
+2026-11-07T17:36:53.1059200Z test_headings_directly_above_paragraphs_become_section_metadata (test_ingest.IngestionTests.test_headings_directly_above_paragraphs_become_section_metadata) ... ok
+2026-11-07T17:36:53.1113830Z test_invalid_embeddings_do_not_replace_existing_index (test_ingest.IngestionTests.test_invalid_embeddings_do_not_replace_existing_index) ... ok
+2026-11-07T17:36:53.1133010Z test_invalid_structured_documents_report_actionable_errors (test_ingest.IngestionTests.test_invalid_structured_documents_report_actionable_errors) ... ok
+2026-11-07T17:36:53.1140020Z test_invalid_target_cannot_read_outside_source_directory (test_ingest.IngestionTests.test_invalid_target_cannot_read_outside_source_directory) ... ok
+2026-11-07T17:36:53.1226050Z test_legacy_schema_migration_keeps_existing_rows (test_ingest.IngestionTests.test_legacy_schema_migration_keeps_existing_rows) ... ok
+2026-11-07T17:36:53.1342370Z test_library_detects_changed_and_missing_sources (test_ingest.IngestionTests.test_library_detects_changed_and_missing_sources) ... ok
+2026-11-07T17:36:53.1391070Z test_library_does_not_hash_symlink_targets (test_ingest.IngestionTests.test_library_does_not_hash_symlink_targets) ... ok
+2026-11-07T17:36:53.1417070Z test_markdown_csv_and_json_keep_first_and_last_record_in_chunks (test_ingest.IngestionTests.test_markdown_csv_and_json_keep_first_and_last_record_in_chunks) ... ok
+2026-11-07T17:36:53.1483140Z test_nested_runtime_activity_is_balanced_after_success_and_failure (test_ingest.IngestionTests.test_nested_runtime_activity_is_balanced_after_success_and_failure) ... ok
+2026-11-07T17:36:53.2183790Z test_pdf_retains_original_page_numbers_and_reports_empty_pages (test_ingest.IngestionTests.test_pdf_retains_original_page_numbers_and_reports_empty_pages) ... ok
+2026-11-07T17:36:53.2205370Z test_scanned_pdf_reports_ocr_requirement (test_ingest.IngestionTests.test_scanned_pdf_reports_ocr_requirement) ... ok
+2026-11-07T17:36:53.2290060Z test_sql_write_failure_rolls_back_the_replacement (test_ingest.IngestionTests.test_sql_write_failure_rolls_back_the_replacement) ... ok
+2026-11-07T17:36:53.2384320Z test_successful_incremental_update_preserves_other_documents (test_ingest.IngestionTests.test_successful_incremental_update_preserves_other_documents) ... ok
+2026-11-07T17:36:53.2392840Z test_symlink_source_is_rejected_without_reading_the_target (test_ingest.IngestionTests.test_symlink_source_is_rejected_without_reading_the_target) ... ok
+2026-11-07T17:36:53.2475420Z test_unreadable_document_prevents_partial_rebuild (test_ingest.IngestionTests.test_unreadable_document_prevents_partial_rebuild) ... ok
+2026-11-07T17:36:53.2719330Z test_default_server_stays_model_free_and_reports_lexical (test_mcp_semantic.SemanticMCPTests.test_default_server_stays_model_free_and_reports_lexical) ... ok
+2026-11-07T17:36:53.3131100Z test_disabled_source_cannot_be_inspected_or_refreshed_through_mcp (test_mcp_semantic.SemanticMCPTests.test_disabled_source_cannot_be_inspected_or_refreshed_through_mcp) ... ok
+2026-11-07T17:36:53.3484600Z test_factory_failure_returns_keyword_evidence_with_clear_warning (test_mcp_semantic.SemanticMCPTests.test_factory_failure_returns_keyword_evidence_with_clear_warning) ... ok
+2026-11-07T17:36:53.4000630Z test_generated_section_query_with_approximate_filename_still_searches_selected_document (test_mcp_semantic.SemanticMCPTests.test_generated_section_query_with_approximate_filename_still_searches_selected_document) ... ok
+2026-11-07T17:36:53.4924670Z test_invalid_or_incompatible_model_vectors_never_claim_semantic_search (test_mcp_semantic.SemanticMCPTests.test_invalid_or_incompatible_model_vectors_never_claim_semantic_search) ... ok
+2026-11-07T17:36:53.5190420Z test_lazy_factory_semantically_ranks_actual_mcp_document_results (test_mcp_semantic.SemanticMCPTests.test_lazy_factory_semantically_ranks_actual_mcp_document_results) ... ok
+2026-11-07T17:36:53.5375270Z test_lexical_fallback_does_not_reinterpret_tool_query_as_missing_file_request (test_mcp_semantic.SemanticMCPTests.test_lexical_fallback_does_not_reinterpret_tool_query_as_missing_file_request) ... ok
+2026-11-07T17:36:53.5584840Z test_mcp_adapter_preserves_known_model_identity_for_hybrid_search (test_mcp_semantic.SemanticMCPTests.test_mcp_adapter_preserves_known_model_identity_for_hybrid_search) ... ok
+2026-11-07T17:36:53.5792160Z test_mcp_discloses_identity_mismatch_without_comparing_wrong_vectors (test_mcp_semantic.SemanticMCPTests.test_mcp_discloses_identity_mismatch_without_comparing_wrong_vectors) ... ok
+2026-11-07T17:36:53.5986010Z test_mcp_schema_rejects_unbounded_queries_and_limits (test_mcp_semantic.SemanticMCPTests.test_mcp_schema_rejects_unbounded_queries_and_limits) ... ok
+2026-11-07T17:36:53.6283510Z test_mcp_semantic_search_retrieves_paraphrase_without_keyword_overlap (test_mcp_semantic.SemanticMCPTests.test_mcp_semantic_search_retrieves_paraphrase_without_keyword_overlap) ... ok
+2026-11-07T17:36:53.6816870Z test_missing_document_scope_does_not_load_model (test_mcp_semantic.SemanticMCPTests.test_missing_document_scope_does_not_load_model) ... ok
+2026-11-07T17:36:53.7454340Z test_scope_is_applied_before_semantic_search (test_mcp_semantic.SemanticMCPTests.test_scope_is_applied_before_semantic_search) ... ok
+2026-11-07T17:36:53.7545700Z test_user_overview_routing_stays_available_outside_mcp_search (test_mcp_semantic.SemanticMCPTests.test_user_overview_routing_stays_available_outside_mcp_search) ... ok
+2026-11-07T17:36:53.8183160Z test_weak_semantic_similarity_is_not_treated_as_evidence (test_mcp_semantic.SemanticMCPTests.test_weak_semantic_similarity_is_not_treated_as_evidence) ... ok
+2026-11-07T17:36:53.8243570Z test_backup_atomic_rewrite_idempotency_and_explicit_restore (test_model_compat.ModelCompatTests.test_backup_atomic_rewrite_idempotency_and_explicit_restore) ... ok
+2026-11-07T17:36:53.8248750Z test_directive_uses_only_trusted_smollm3_identity (test_model_compat.ModelCompatTests.test_directive_uses_only_trusted_smollm3_identity) ... ok
+2026-11-07T17:36:53.8260440Z test_exact_rewrite_preserves_hierarchy_reasoning_and_whitespace_operations (test_model_compat.ModelCompatTests.test_exact_rewrite_preserves_hierarchy_reasoning_and_whitespace_operations) ... ok
+2026-11-07T17:36:53.8271310Z test_existing_mismatched_backup_is_preserved_and_rejected (test_model_compat.ModelCompatTests.test_existing_mismatched_backup_is_preserved_and_rejected) ... ok
+2026-11-07T17:36:53.8289850Z test_failed_atomic_replacement_leaves_source_and_complete_backup (test_model_compat.ModelCompatTests.test_failed_atomic_replacement_leaves_source_and_complete_backup) ... ok
+2026-11-07T17:36:53.8294200Z test_other_models_never_read_or_change_any_path (test_model_compat.ModelCompatTests.test_other_models_never_read_or_change_any_path) ... ok
+2026-11-07T17:36:53.8383350Z test_restore_refuses_unrecognized_new_changes (test_model_compat.ModelCompatTests.test_restore_refuses_unrecognized_new_changes) ... ok
+2026-11-07T17:36:53.8588100Z test_template_backup_and_directory_symlinks_are_rejected (test_model_compat.ModelCompatTests.test_template_backup_and_directory_symlinks_are_rejected) ... ok
+2026-11-07T17:36:53.8606640Z test_unknown_or_partial_signatures_fail_without_backup_or_mutation (test_model_compat.ModelCompatTests.test_unknown_or_partial_signatures_fail_without_backup_or_mutation) ... ok
+2026-11-07T17:36:53.8612840Z test_auto_falls_back_to_cpu_when_cached_gpu_provider_is_unregistered (test_model_device.DeviceSelectionTests.test_auto_falls_back_to_cpu_when_cached_gpu_provider_is_unregistered) ... ok
+2026-11-07T17:36:53.8616620Z test_auto_preserves_existing_platform_selection (test_model_device.DeviceSelectionTests.test_auto_preserves_existing_platform_selection) ... ok
+2026-11-07T17:36:53.8620940Z test_cpu_selection_uses_sdk_variant_even_when_gpu_is_cached (test_model_device.DeviceSelectionTests.test_cpu_selection_uses_sdk_variant_even_when_gpu_is_cached) ... ok
+2026-11-07T17:36:53.8626070Z test_explicit_gpu_never_silently_selects_cpu (test_model_device.DeviceSelectionTests.test_explicit_gpu_never_silently_selects_cpu) ... ok
+2026-11-07T17:36:53.8629860Z test_invalid_device_is_rejected_before_model_discovery (test_model_device.DeviceSelectionTests.test_invalid_device_is_rejected_before_model_discovery) ... ok
+2026-11-07T17:36:53.8634020Z test_missing_cpu_variant_is_disclosed_instead_of_silently_using_gpu (test_model_device.DeviceSelectionTests.test_missing_cpu_variant_is_disclosed_instead_of_silently_using_gpu) ... ok
+2026-11-07T17:36:53.8639180Z test_no_registered_provider_or_cpu_gives_actionable_setup_error (test_model_device.DeviceSelectionTests.test_no_registered_provider_or_cpu_gives_actionable_setup_error) ... ok
+2026-11-07T17:36:53.8642410Z test_registration_failure_cannot_leave_gpu_selected (test_model_device.DeviceSelectionTests.test_registration_failure_cannot_leave_gpu_selected) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:53.8644710Z ok
+2026-11-07T17:36:53.8653210Z test_sdk_can_initialize_for_storage_without_registering_providers_then_register_once (test_model_device.DeviceSelectionTests.test_sdk_can_initialize_for_storage_without_registering_providers_then_register_once) ... ok
+2026-11-07T17:36:53.8682710Z test_windows_cuda_uses_process_path_and_retains_dll_handles_once (test_model_device.DeviceSelectionTests.test_windows_cuda_uses_process_path_and_retains_dll_handles_once) ... ok
+2026-11-07T17:36:53.8877600Z test_arabic_request_survives_english_agent_queries_without_distractor (test_named_web_scope.NamedPageScopeTests.test_arabic_request_survives_english_agent_queries_without_distractor) ... ok
+2026-11-07T17:36:53.8949030Z test_arabic_short_name_before_tagline_and_exact_hostname (test_named_web_scope.NamedPageScopeTests.test_arabic_short_name_before_tagline_and_exact_hostname) ... ok
+2026-11-07T17:36:53.9020950Z test_bare_brand_names_are_supported_and_hosts_require_exact_boundaries (test_named_web_scope.NamedPageScopeTests.test_bare_brand_names_are_supported_and_hosts_require_exact_boundaries) ... ok
+2026-11-07T17:36:53.9059080Z test_complete_title_normalizes_case_and_punctuation (test_named_web_scope.NamedPageScopeTests.test_complete_title_normalizes_case_and_punctuation) ... ok
+2026-11-07T17:36:53.9093160Z test_disabled_named_page_remains_a_hard_constraint (test_named_web_scope.NamedPageScopeTests.test_disabled_named_page_remains_a_hard_constraint) ... ok
+2026-11-07T17:36:53.9128220Z test_document_request_and_factual_negation_do_not_drop_explicit_web_scope (test_named_web_scope.NamedPageScopeTests.test_document_request_and_factual_negation_do_not_drop_explicit_web_scope) ... ok
+2026-11-07T17:36:53.9169080Z test_generic_partial_and_document_topic_mentions_are_unscoped (test_named_web_scope.NamedPageScopeTests.test_generic_partial_and_document_topic_mentions_are_unscoped) ... ok
+2026-11-07T17:36:53.9199390Z test_multiple_explicit_pages_are_retained (test_named_web_scope.NamedPageScopeTests.test_multiple_explicit_pages_are_retained) ... ok
+2026-11-07T17:36:53.9250720Z test_positive_source_in_next_clause_survives_negated_mention (test_named_web_scope.NamedPageScopeTests.test_positive_source_in_next_clause_survives_negated_mention) ... ok
+2026-11-07T17:36:53.9514520Z test_workflow_hides_distractor_from_planner_and_enforces_tool_scope (test_named_web_scope.NamedPageScopeTests.test_workflow_hides_distractor_from_planner_and_enforces_tool_scope) ... ok
+2026-11-07T17:36:53.9746990Z test_device_and_accessory_durations_require_separate_evidence (test_natural_source_routing.NaturalSourceRoutingTests.test_device_and_accessory_durations_require_separate_evidence) ... ok
+2026-11-07T17:36:53.9984150Z test_inventory_ranking_cannot_be_answered_only_from_a_web_page (test_natural_source_routing.NaturalSourceRoutingTests.test_inventory_ranking_cannot_be_answered_only_from_a_web_page) ... ok
+2026-11-07T17:36:54.0208920Z test_pronoun_followup_keeps_the_previously_named_brand_scope (test_natural_source_routing.NaturalSourceRoutingTests.test_pronoun_followup_keeps_the_previously_named_brand_scope) ... ok
+2026-11-07T17:36:54.0410720Z test_ranking_repairs_an_invented_generic_category_filter (test_natural_source_routing.NaturalSourceRoutingTests.test_ranking_repairs_an_invented_generic_category_filter) ... ok
+2026-11-07T17:36:54.0458840Z test_return_window_does_not_become_a_required_warranty_duration (test_natural_source_routing.NaturalSourceRoutingTests.test_return_window_does_not_become_a_required_warranty_duration) ... ok
+2026-11-07T17:36:54.0662340Z test_stock_comparator_is_repaired_before_real_sql_execution (test_natural_source_routing.NaturalSourceRoutingTests.test_stock_comparator_is_repaired_before_real_sql_execution) ... ok
+2026-11-07T17:36:54.0850490Z test_valid_executed_sql_can_recover_from_an_inconclusive_reviewer (test_natural_source_routing.NaturalSourceRoutingTests.test_valid_executed_sql_can_recover_from_an_inconclusive_reviewer) ... ok
+2026-11-07T17:36:54.0857560Z test_generated_absence_is_verified_without_inventing_product_limitations (test_natural_source_routing.WriterClaimReviewTests.test_generated_absence_is_verified_without_inventing_product_limitations) ... ok
+2026-11-07T17:36:54.0858770Z test_semantic_review_never_overrides_wrong_quantities (test_natural_source_routing.WriterClaimReviewTests.test_semantic_review_never_overrides_wrong_quantities) ... ok
+2026-11-07T17:36:54.0870350Z test_shared_vocabulary_does_not_publish_an_unverified_added_feature (test_natural_source_routing.WriterClaimReviewTests.test_shared_vocabulary_does_not_publish_an_unverified_added_feature) ... ok
+2026-11-07T17:36:54.0871460Z test_unsupported_capability_is_blocked_across_languages (test_natural_source_routing.WriterClaimReviewTests.test_unsupported_capability_is_blocked_across_languages) ... ok
+2026-11-07T17:36:54.0888190Z test_accessories_and_hardware_facts_are_not_mixed (test_rag_core.GroundingTests.test_accessories_and_hardware_facts_are_not_mixed) ... ok
+2026-11-07T17:36:54.0920200Z test_adapter_quantity_completeness_uses_source_values_generically (test_rag_core.GroundingTests.test_adapter_quantity_completeness_uses_source_values_generically) ... ok
+2026-11-07T17:36:54.0929530Z test_ai_mode_with_no_writer_does_not_publish_source_as_answer (test_rag_core.GroundingTests.test_ai_mode_with_no_writer_does_not_publish_source_as_answer) ... ok
+2026-11-07T17:36:54.0963110Z test_ai_overview_uses_writer_instead_of_returning_source_text (test_rag_core.GroundingTests.test_ai_overview_uses_writer_instead_of_returning_source_text) ... ok
+2026-11-07T17:36:54.0987040Z test_arabic_grounding_rejects_invented_features_polarity_and_script_drift (test_rag_core.GroundingTests.test_arabic_grounding_rejects_invented_features_polarity_and_script_drift) ... ok
+2026-11-07T17:36:54.1002700Z test_arabic_paraphrase_with_articles_and_diacritics_remains_generated (test_rag_core.GroundingTests.test_arabic_paraphrase_with_articles_and_diacritics_remains_generated) ... ok
+2026-11-07T17:36:54.1032450Z test_bare_yes_no_uses_exact_evidence_instead_of_unsupported_polarity (test_rag_core.GroundingTests.test_bare_yes_no_uses_exact_evidence_instead_of_unsupported_polarity) ... ok
+2026-11-07T17:36:54.1058410Z test_complete_wifi_frequency_answer_can_remain_generated (test_rag_core.GroundingTests.test_complete_wifi_frequency_answer_can_remain_generated) ... ok
+2026-11-07T17:36:54.1068770Z test_cosine_rejects_mismatched_embedding_dimensions (test_rag_core.GroundingTests.test_cosine_rejects_mismatched_embedding_dimensions) ... ok
+2026-11-07T17:36:54.1105730Z test_document_filter_prevents_cross_document_answers (test_rag_core.GroundingTests.test_document_filter_prevents_cross_document_answers) ... ok
+2026-11-07T17:36:54.1125470Z test_document_overview_uses_only_one_unambiguous_recent_cited_file (test_rag_core.GroundingTests.test_document_overview_uses_only_one_unambiguous_recent_cited_file) ... ok
+2026-11-07T17:36:54.1148610Z test_document_stem_can_resolve_a_natural_overview (test_rag_core.GroundingTests.test_document_stem_can_resolve_a_natural_overview) ... ok
+2026-11-07T17:36:54.1167270Z test_duration_answer_must_cover_each_requested_subject (test_rag_core.GroundingTests.test_duration_answer_must_cover_each_requested_subject) ... ok
+2026-11-07T17:36:54.1178400Z test_empty_questions_remain_insufficient_without_model_calls (test_rag_core.GroundingTests.test_empty_questions_remain_insufficient_without_model_calls) ... ok
+2026-11-07T17:36:54.1194190Z test_exact_passages_do_not_call_chat_and_preserve_page (test_rag_core.GroundingTests.test_exact_passages_do_not_call_chat_and_preserve_page) ... ok
+2026-11-07T17:36:54.1215360Z test_factual_followup_after_overview_does_not_repeat_the_overview (test_rag_core.GroundingTests.test_factual_followup_after_overview_does_not_repeat_the_overview) ... ok
+2026-11-07T17:36:54.1229370Z test_failed_draft_is_regenerated_without_relaxing_numeric_checks (test_rag_core.GroundingTests.test_failed_draft_is_regenerated_without_relaxing_numeric_checks) ... ok
+2026-11-07T17:36:54.1243880Z test_followup_new_subject_overrides_previous_question_subject (test_rag_core.GroundingTests.test_followup_new_subject_overrides_previous_question_subject) ... ok
+2026-11-07T17:36:54.1263860Z test_generated_negation_cannot_reverse_a_document_fact (test_rag_core.GroundingTests.test_generated_negation_cannot_reverse_a_document_fact) ... ok
+2026-11-07T17:36:54.1285750Z test_generated_negative_cannot_reverse_a_positive_fact (test_rag_core.GroundingTests.test_generated_negative_cannot_reverse_a_positive_fact) ... ok
+2026-11-07T17:36:54.1297130Z test_generation_error_quote_all_fallback_keeps_all_approved_evidence (test_rag_core.GroundingTests.test_generation_error_quote_all_fallback_keeps_all_approved_evidence) ... ok
+2026-11-07T17:36:54.1310920Z test_generation_failure_returns_evidence_with_honest_method (test_rag_core.GroundingTests.test_generation_failure_returns_evidence_with_honest_method) ... ok
+2026-11-07T17:36:54.1324750Z test_independent_query_ignores_previous_hallucinated_answers (test_rag_core.GroundingTests.test_independent_query_ignores_previous_hallucinated_answers) ... ok
+2026-11-07T17:36:54.1338830Z test_index_connection_closes_before_returning_rows (test_rag_core.GroundingTests.test_index_connection_closes_before_returning_rows) ... ok
+2026-11-07T17:36:54.1361330Z test_index_connection_closes_on_invalid_schema (test_rag_core.GroundingTests.test_index_connection_closes_on_invalid_schema) ... ok
+2026-11-07T17:36:54.1396260Z test_intent_normalization_preserves_an_explicit_doc_filename (test_rag_core.GroundingTests.test_intent_normalization_preserves_an_explicit_doc_filename) ... ok
+2026-11-07T17:36:54.1430530Z test_latest_database_is_used_after_a_rebuild (test_rag_core.GroundingTests.test_latest_database_is_used_after_a_rebuild) ... ok
+2026-11-07T17:36:54.1461080Z test_legacy_schema_without_metadata_remains_usable (test_rag_core.GroundingTests.test_legacy_schema_without_metadata_remains_usable) ... ok
+2026-11-07T17:36:54.1480410Z test_library_overview_balances_files_without_retrieval_or_generation (test_rag_core.GroundingTests.test_library_overview_balances_files_without_retrieval_or_generation) ... ok
+2026-11-07T17:36:54.1492520Z test_missing_database_is_not_created_by_retrieval (test_rag_core.GroundingTests.test_missing_database_is_not_created_by_retrieval) ... ok
+2026-11-07T17:36:54.1507460Z test_missing_or_excluded_named_overview_file_is_not_replaced_by_another_file (test_rag_core.GroundingTests.test_missing_or_excluded_named_overview_file_is_not_replaced_by_another_file) ... ok
+2026-11-07T17:36:54.1545310Z test_named_file_overview_stays_within_that_file (test_rag_core.GroundingTests.test_named_file_overview_stays_within_that_file) ... ok
+2026-11-07T17:36:54.1596480Z test_non_quantity_battery_question_does_not_require_adapter_numbers (test_rag_core.GroundingTests.test_non_quantity_battery_question_does_not_require_adapter_numbers) ... ok
+2026-11-07T17:36:54.1873530Z test_public_document_questions_use_complete_section_evidence (test_rag_core.GroundingTests.test_public_document_questions_use_complete_section_evidence) ... ok
+2026-11-07T17:36:54.1907210Z test_quote_all_preserves_every_approved_passage_and_late_source_kind (test_rag_core.GroundingTests.test_quote_all_preserves_every_approved_passage_and_late_source_kind) ... ok
+2026-11-07T17:36:54.1933060Z test_screenshot_typo_and_natural_singular_overview_ask_for_document_choice (test_rag_core.GroundingTests.test_screenshot_typo_and_natural_singular_overview_ask_for_document_choice) ... ok
+2026-11-07T17:36:54.1955070Z test_selected_document_scope_overview_never_borrows_another_file (test_rag_core.GroundingTests.test_selected_document_scope_overview_never_borrows_another_file) ... ok
+2026-11-07T17:36:54.1973630Z test_semantically_similar_unrelated_question_is_refused (test_rag_core.GroundingTests.test_semantically_similar_unrelated_question_is_refused) ... ok
+2026-11-07T17:36:54.1987360Z test_short_paragraph_keeps_decimals_and_explicit_lists (test_rag_core.GroundingTests.test_short_paragraph_keeps_decimals_and_explicit_lists) ... ok
+2026-11-07T17:36:54.2006890Z test_short_writer_stops_after_complete_sentences_and_closes_stream (test_rag_core.GroundingTests.test_short_writer_stops_after_complete_sentences_and_closes_stream) ... ok
+2026-11-07T17:36:54.2044710Z test_single_file_overview_has_representative_sections_without_model_calls (test_rag_core.GroundingTests.test_single_file_overview_has_representative_sections_without_model_calls) ... ok
+2026-11-07T17:36:54.2063070Z test_social_chat_gets_document_help_without_retrieval_or_generation (test_rag_core.GroundingTests.test_social_chat_gets_document_help_without_retrieval_or_generation) ... ok
+2026-11-07T17:36:54.2081550Z test_summary_cites_retrieved_url_without_copying_page_boilerplate (test_rag_core.GroundingTests.test_summary_cites_retrieved_url_without_copying_page_boilerplate) ... ok
+2026-11-07T17:36:54.2118950Z test_summary_syntax_does_not_bypass_missing_fact_relevance (test_rag_core.GroundingTests.test_summary_syntax_does_not_bypass_missing_fact_relevance) ... ok
+2026-11-07T17:36:54.2141760Z test_valid_generation_and_sdk_token_settings (test_rag_core.GroundingTests.test_valid_generation_and_sdk_token_settings) ... ok
+2026-11-07T17:36:54.2184100Z test_wifi_band_question_requires_frequencies_not_just_standard (test_rag_core.GroundingTests.test_wifi_band_question_requires_frequencies_not_just_standard) ... ok
+2026-11-07T17:36:54.2208420Z test_wrong_unit_is_not_accepted_just_because_number_occurs (test_rag_core.GroundingTests.test_wrong_unit_is_not_accepted_just_because_number_occurs) ... ok
+2026-11-07T17:36:54.2231710Z test_wrong_warranty_quantity_falls_back_to_exact_evidence (test_rag_core.GroundingTests.test_wrong_warranty_quantity_falls_back_to_exact_evidence) ... ok
+2026-11-07T17:36:54.2486580Z test_discovery_typed_calls_and_error_responses_over_protocol (test_research.MCPTests.test_discovery_typed_calls_and_error_responses_over_protocol) ... ok
+2026-11-07T17:36:54.9707730Z test_external_stdio_client_uses_same_tools_and_workspace (test_research.MCPTests.test_external_stdio_client_uses_same_tools_and_workspace) ... ok
+2026-11-07T17:36:54.9987400Z test_corrupt_database_cannot_abort_planning_or_other_specialists (test_research.WorkflowTests.test_corrupt_database_cannot_abort_planning_or_other_specialists) ... ok
+2026-11-07T17:36:55.0227930Z test_no_evidence_never_loads_model_or_invents_answer (test_research.WorkflowTests.test_no_evidence_never_loads_model_or_invents_answer) ... ok
+2026-11-07T17:36:55.0415860Z test_one_failed_connector_keeps_other_results_and_discloses_failure (test_research.WorkflowTests.test_one_failed_connector_keeps_other_results_and_discloses_failure) ... ok
+2026-11-07T17:36:55.0609310Z test_planner_routes_table_count_to_database_without_unrelated_document_numbers (test_research.WorkflowTests.test_planner_routes_table_count_to_database_without_unrelated_document_numbers) ... ok
+2026-11-07T17:36:55.0653520Z test_reviewer_deduplicates_and_balances_evidence (test_research.WorkflowTests.test_reviewer_deduplicates_and_balances_evidence) ... ok
+2026-11-07T17:36:55.0705100Z test_social_and_overview_routes_still_work_without_mcp_or_models (test_research.WorkflowTests.test_social_and_overview_routes_still_work_without_mcp_or_models) ... ok
+2026-11-07T17:36:55.0899820Z test_three_specialists_handoff_sources_and_preserve_links_queries_and_trace (test_research.WorkflowTests.test_three_specialists_handoff_sources_and_preserve_links_queries_and_trace) ... ok
+2026-11-07T17:36:55.1089870Z test_wrong_ai_quantity_falls_back_to_cited_original_records (test_research.WorkflowTests.test_wrong_ai_quantity_falls_back_to_cited_original_records) ... ok
+2026-11-07T17:36:55.1095950Z test_empty_and_unbounded_questions_rejected (test_retrieval_poc.RetrievalTests.test_empty_and_unbounded_questions_rejected) ... ok
+2026-11-07T17:36:55.1102990Z test_evidence_is_exact_passage_with_locator (test_retrieval_poc.RetrievalTests.test_evidence_is_exact_passage_with_locator) ... ok
+2026-11-07T17:36:55.1114120Z test_ids_are_stable_and_content_versioned (test_retrieval_poc.RetrievalTests.test_ids_are_stable_and_content_versioned) ... ok
+2026-11-07T17:36:55.1117230Z test_long_paragraph_locator_preserves_offsets (test_retrieval_poc.RetrievalTests.test_long_paragraph_locator_preserves_offsets) ... ok
+2026-11-07T17:36:55.1121720Z test_no_evidence_does_not_invent_answer (test_retrieval_poc.RetrievalTests.test_no_evidence_does_not_invent_answer) ... ok
+2026-11-07T17:36:55.1128790Z test_non_txt_sources_not_read (test_retrieval_poc.RetrievalTests.test_non_txt_sources_not_read) ... ok
+2026-11-07T17:36:55.1147330Z test_oversized_and_invalid_encoding_rejected (test_retrieval_poc.RetrievalTests.test_oversized_and_invalid_encoding_rejected) ... ok
+2026-11-07T17:36:55.1158900Z test_result_limit_enforced (test_retrieval_poc.RetrievalTests.test_result_limit_enforced) ... ok
+2026-11-07T17:36:55.1173180Z test_symlink_outside_root_denied (test_retrieval_poc.RetrievalTests.test_symlink_outside_root_denied) ... ok
+2026-11-07T17:36:55.1216440Z test_body_phrase_tiebreak_is_opt_in_and_lexical_admission_stays_unchanged (test_retrieval_query_normalization.RetrievalQueryTests.test_body_phrase_tiebreak_is_opt_in_and_lexical_admission_stays_unchanged) ... ok
+2026-11-07T17:36:55.1404000Z test_cleanup_does_not_turn_unknown_facts_into_evidence (test_retrieval_query_normalization.RetrievalQueryTests.test_cleanup_does_not_turn_unknown_facts_into_evidence) ... ok
+2026-11-07T17:36:55.1612360Z test_command_and_filename_boilerplate_retrieves_real_document_without_embeddings (test_retrieval_query_normalization.RetrievalQueryTests.test_command_and_filename_boilerplate_retrieves_real_document_without_embeddings) ... ok
+2026-11-07T17:36:55.1780030Z test_command_and_url_boilerplate_retrieves_real_saved_web_passage (test_retrieval_query_normalization.RetrievalQueryTests.test_command_and_url_boilerplate_retrieves_real_saved_web_passage) ... ok
+2026-11-07T17:36:55.1956140Z test_database_search_receives_unchanged_count_intent (test_retrieval_query_normalization.RetrievalQueryTests.test_database_search_receives_unchanged_count_intent) ... ok
+2026-11-07T17:36:55.1992990Z test_empty_cleaned_query_retains_original_text (test_retrieval_query_normalization.RetrievalQueryTests.test_empty_cleaned_query_retains_original_text) ... ok
+2026-11-07T17:36:55.2141550Z test_explicit_navigation_wrapper_retrieves_saved_fact_without_embeddings (test_retrieval_query_normalization.RetrievalQueryTests.test_explicit_navigation_wrapper_retrieves_saved_fact_without_embeddings) ... ok
+2026-11-07T17:36:55.2178370Z test_facts_dates_entities_comparisons_and_return_policy_are_preserved (test_retrieval_query_normalization.RetrievalQueryTests.test_facts_dates_entities_comparisons_and_return_policy_are_preserved) ... ok
+2026-11-07T17:36:55.2444570Z test_missing_explicit_document_scope_remains_empty_after_cleanup (test_retrieval_query_normalization.RetrievalQueryTests.test_missing_explicit_document_scope_remains_empty_after_cleanup) ... ok
+2026-11-07T17:36:55.2528890Z test_natural_fact_queries_preserve_entity_and_technical_names (test_retrieval_query_normalization.RetrievalQueryTests.test_natural_fact_queries_preserve_entity_and_technical_names) ... ok
+2026-11-07T17:36:55.2588100Z test_only_leading_imperative_is_removed_from_factual_subject (test_retrieval_query_normalization.RetrievalQueryTests.test_only_leading_imperative_is_removed_from_factual_subject) ... ok
+2026-11-07T17:36:55.2636960Z test_url_host_path_words_and_filename_stem_survive_without_suffix_noise (test_retrieval_query_normalization.RetrievalQueryTests.test_url_host_path_words_and_filename_stem_survive_without_suffix_noise) ... ok
+2026-11-07T17:36:55.2855700Z test_web_body_phrase_breaks_equal_score_tie_against_real_example_domain_text (test_retrieval_query_normalization.RetrievalQueryTests.test_web_body_phrase_breaks_equal_score_tie_against_real_example_domain_text) ... ok
+2026-11-07T17:36:55.2866450Z test_cached_model_loads_once_and_actual_release_is_counted_once (test_sdk_utils.RuntimeTests.test_cached_model_loads_once_and_actual_release_is_counted_once) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.2868730Z Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.4118860Z ok
+2026-11-07T17:36:55.4123040Z test_cached_model_still_loads_when_disk_is_low (test_sdk_utils.RuntimeTests.test_cached_model_still_loads_when_disk_is_low) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.4124800Z ok
+2026-11-07T17:36:55.4126400Z test_download_callback_can_report_runtime_status (test_sdk_utils.RuntimeTests.test_download_callback_can_report_runtime_status) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.4128160Z ok
+2026-11-07T17:36:55.4129870Z test_failed_release_is_reported_and_can_be_retried (test_sdk_utils.RuntimeTests.test_failed_release_is_reported_and_can_be_retried) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5180270Z ok
+2026-11-07T17:36:55.5181940Z test_keep_loaded_disables_idle_release (test_sdk_utils.RuntimeTests.test_keep_loaded_disables_idle_release) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5183620Z ok
+2026-11-07T17:36:55.5188730Z test_large_download_is_blocked_before_any_network_or_load (test_sdk_utils.RuntimeTests.test_large_download_is_blocked_before_any_network_or_load) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5189570Z ok
+2026-11-07T17:36:55.5192840Z test_nested_activity_prevents_manual_and_idle_release (test_sdk_utils.RuntimeTests.test_nested_activity_prevents_manual_and_idle_release) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5707650Z ok
+2026-11-07T17:36:55.5709750Z test_new_activity_invalidates_an_old_scheduled_release (test_sdk_utils.RuntimeTests.test_new_activity_invalidates_an_old_scheduled_release) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5712270Z ok
+2026-11-07T17:36:55.5714080Z test_regular_model_needs_no_template_path_or_compatibility_assets (test_sdk_utils.RuntimeTests.test_regular_model_needs_no_template_path_or_compatibility_assets) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5716070Z ok
+2026-11-07T17:36:55.5718040Z test_smollm3_template_compatibility_precedes_first_load_after_download (test_sdk_utils.RuntimeTests.test_smollm3_template_compatibility_precedes_first_load_after_download) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5720410Z Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5721110Z ok
+2026-11-07T17:36:55.5722830Z test_status_uses_tracked_models_and_does_not_initialize_sdk (test_sdk_utils.RuntimeTests.test_status_uses_tracked_models_and_does_not_initialize_sdk) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5724740Z ok
+2026-11-07T17:36:55.5726520Z test_unknown_smollm3_template_fails_before_load_and_tracking (test_sdk_utils.RuntimeTests.test_unknown_smollm3_template_fails_before_load_and_tracking) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5728570Z ok
+2026-11-07T17:36:55.5730820Z test_evaluation_load_runs_compatibility_hook_only_before_loading_cached_model (test_smollm3_integration.SmolLM3IntegrationTests.test_evaluation_load_runs_compatibility_hook_only_before_loading_cached_model) ... Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5733380Z Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07T17:36:55.5734110Z ok
+2026-11-07T17:36:55.5748570Z test_evaluation_report_hashes_compatibility_and_records_actual_model_id (test_smollm3_integration.SmolLM3IntegrationTests.test_evaluation_report_hashes_compatibility_and_records_actual_model_id) ... ok
+2026-11-07T17:36:55.5753850Z test_other_writers_use_trusted_writer_instructions_without_smollm3_directive (test_smollm3_integration.SmolLM3IntegrationTests.test_other_writers_use_trusted_writer_instructions_without_smollm3_directive) ... ok
+2026-11-07T17:36:55.5757190Z test_smollm3_writer_keeps_trusted_no_think_separate_from_user_data (test_smollm3_integration.SmolLM3IntegrationTests.test_smollm3_writer_keeps_trusted_no_think_separate_from_user_data) ... ok
+2026-11-07T17:36:55.6085510Z test_empty_and_unknown_mcp_scopes_never_mean_all_web_sources (test_web_source_scope.WebScopeTests.test_empty_and_unknown_mcp_scopes_never_mean_all_web_sources) ... ok
+2026-11-07T17:36:55.6156420Z test_invalid_scope_types_fail_instead_of_using_substring_membership (test_web_source_scope.WebScopeTests.test_invalid_scope_types_fail_instead_of_using_substring_membership) ... ok
+2026-11-07T17:36:55.6410860Z test_mcp_catalog_filters_only_web_and_search_cannot_escape_scope (test_web_source_scope.WebScopeTests.test_mcp_catalog_filters_only_web_and_search_cannot_escape_scope) ... ok
+2026-11-07T17:36:55.6637910Z test_named_small_document_reads_all_sections_without_other_files_or_embeddings (test_web_source_scope.WebScopeTests.test_named_small_document_reads_all_sections_without_other_files_or_embeddings) ... ok
+2026-11-07T17:36:55.6705190Z test_named_snapshot_can_be_read_across_languages_without_fabricated_score (test_web_source_scope.WebScopeTests.test_named_snapshot_can_be_read_across_languages_without_fabricated_score) ... ok
+2026-11-07T17:36:55.6955860Z test_none_scope_preserves_default_unscoped_behavior (test_web_source_scope.WebScopeTests.test_none_scope_preserves_default_unscoped_behavior) ... ok
+2026-11-07T17:36:55.7194000Z test_refresh_inside_scope_and_dynamic_disable_still_respect_authorization (test_web_source_scope.WebScopeTests.test_refresh_inside_scope_and_dynamic_disable_still_respect_authorization) ... ok
+2026-11-07T17:36:55.7385730Z test_refresh_outside_scope_is_blocked_before_network (test_web_source_scope.WebScopeTests.test_refresh_outside_scope_is_blocked_before_network) ... ok
+2026-11-07T17:36:55.7454900Z test_store_intersects_enabled_explicit_and_set_scope_without_broadening (test_web_source_scope.WebScopeTests.test_store_intersects_enabled_explicit_and_set_scope_without_broadening) ... ok
+2026-11-07T17:36:55.7502070Z test_case_only_rename_preserves_bytes_and_actual_filename_case (test_workflow_files.LibraryWorkflowTests.test_case_only_rename_preserves_bytes_and_actual_filename_case) ... ok
+2026-11-07T17:36:55.7540590Z test_failed_case_only_rename_restores_exact_original_case (test_workflow_files.LibraryWorkflowTests.test_failed_case_only_rename_restores_exact_original_case) ... ok
+2026-11-07T17:36:55.7581870Z test_failed_replacement_restores_source_and_index (test_workflow_files.LibraryWorkflowTests.test_failed_replacement_restores_source_and_index) ... ok
+2026-11-07T17:36:55.7612440Z test_index_rename_failure_rolls_source_back (test_workflow_files.LibraryWorkflowTests.test_index_rename_failure_rolls_source_back) ... ok
+2026-11-07T17:36:55.7640200Z test_invalid_upload_never_starts_model (test_workflow_files.LibraryWorkflowTests.test_invalid_upload_never_starts_model) ... ok
+2026-11-07T17:36:55.7672690Z test_library_status_caches_hash_but_detects_source_change (test_workflow_files.LibraryWorkflowTests.test_library_status_caches_hash_but_detects_source_change) ... ok
+2026-11-07T17:36:55.7711330Z test_rename_updates_actual_file_and_index_without_duplicate_extension (test_workflow_files.LibraryWorkflowTests.test_rename_updates_actual_file_and_index_without_duplicate_extension) ... ok
+2026-11-07T17:36:55.7752440Z test_repeated_identical_upload_does_not_rewrite_or_reembed (test_workflow_files.LibraryWorkflowTests.test_repeated_identical_upload_does_not_rewrite_or_reembed) ... ok
+2026-11-07T17:36:55.7787640Z test_reserved_names_and_collisions_preserve_originals (test_workflow_files.LibraryWorkflowTests.test_reserved_names_and_collisions_preserve_originals) ... ok
+2026-11-07T17:36:55.7826620Z test_separate_source_route_encodes_name_and_denies_escape (test_workflow_files.LibraryWorkflowTests.test_separate_source_route_encodes_name_and_denies_escape) ... FAIL
+2026-11-07T17:36:55.7868800Z test_compaction_reclaims_pages_without_removing_rows_or_originals (test_workflow_files.StorageTests.test_compaction_reclaims_pages_without_removing_rows_or_originals) ... ok
+2026-11-07T17:36:55.7871630Z test_model_removal_rejects_busy_loaded_or_unknown_models (test_workflow_files.StorageTests.test_model_removal_rejects_busy_loaded_or_unknown_models) ... ok
+2026-11-07T17:36:55.7873010Z 
+2026-11-07T17:36:55.7873280Z ======================================================================
+2026-11-07T17:36:55.7875780Z FAIL: test_separate_source_route_encodes_name_and_denies_escape (test_workflow_files.LibraryWorkflowTests.test_separate_source_route_encodes_name_and_denies_escape)
+2026-11-07T17:36:55.7876680Z ----------------------------------------------------------------------
+2026-11-07T17:36:55.7877800Z Traceback (most recent call last):
+2026-11-07T17:36:55.7901780Z   File "/Users/runner/work/multi-agentic-rag/multi-agentic-rag/tests/test_workflow_files.py", line 109, in test_separate_source_route_encodes_name_and_denies_escape
+2026-11-07T17:36:55.7904160Z     self.assertEqual(source_viewer.original_path(self.docs,'warranty.txt'),self.docs/'warranty.txt')
+2026-11-07T17:36:55.7906120Z AssertionError: PosixPath('/private/var/folders/2s/vty41l455yv698g4xk[53 chars]txt') != PosixPath('/var/folders/2s/vty41l455yv698g4xkgfv7z000[45 chars]txt')
+2026-11-07T17:36:55.7907420Z 
+2026-11-07T17:36:55.7907920Z ----------------------------------------------------------------------
+2026-11-07T17:36:55.7908710Z Ran 416 tests in 20.533s
+2026-11-07T17:36:55.7909040Z 
+2026-11-07T17:36:55.7909230Z FAILED (failures=1)
+2026-11-07T17:36:55.7912140Z Local RAG — indexing local documents
+2026-11-07T17:36:55.7912740Z   manual.txt: 8 chunks
+2026-11-07T17:36:55.7913210Z   manual.txt: 2 chunks
+2026-11-07T17:36:55.7913670Z   guide.md: 1 chunks
+2026-11-07T17:36:55.7915240Z   inventory.csv: 1 chunks
+2026-11-07T17:36:55.7915760Z   records.json: 1 chunks
+2026-11-07T17:36:56.0808980Z ##[error]Process completed with exit code 1.
+2026-11-07T17:36:56.1122700Z ##[group]Run python -m pip freeze > installed-packages.txt
+2026-11-07T17:36:56.1123140Z [36;1mpython -m pip freeze > installed-packages.txt[0m
+2026-11-07T17:36:56.1167350Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-07T17:36:56.1167600Z env:
+2026-11-07T17:36:56.1167760Z   PYTHONIOENCODING: utf-8
+2026-11-07T17:36:56.1167930Z   PYTHONUTF8: 1
+2026-11-07T17:36:56.1168160Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.1168570Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-07T17:36:56.1168970Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.1169330Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.1169720Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.1170060Z ##[endgroup]
+2026-11-07T17:36:56.4250040Z ##[group]Run actions/upload-artifact@v4
+2026-11-07T17:36:56.4250300Z with:
+2026-11-07T17:36:56.4250470Z   name: ci-macOS-python312
+2026-11-07T17:36:56.4250770Z   path: regression.log
+installed-packages.txt
+streamlit-startup.json
+
+2026-11-07T17:36:56.4251100Z   retention-days: 14
+2026-11-07T17:36:56.4251290Z   if-no-files-found: warn
+2026-11-07T17:36:56.4251470Z   compression-level: 6
+2026-11-07T17:36:56.4251660Z   overwrite: false
+2026-11-07T17:36:56.4251830Z   include-hidden-files: false
+2026-11-07T17:36:56.4252040Z env:
+2026-11-07T17:36:56.4252200Z   PYTHONIOENCODING: utf-8
+2026-11-07T17:36:56.4252380Z   PYTHONUTF8: 1
+2026-11-07T17:36:56.4252650Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.4253080Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-07T17:36:56.4253600Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.4254170Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.4254550Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-07T17:36:56.4254850Z ##[endgroup]
+2026-11-07T17:36:56.7640110Z (node:4163) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-07T17:36:56.7641700Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-07T17:36:56.7702150Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-07T17:36:56.7725470Z The least common ancestor is /Users/runner/work/multi-agentic-rag/multi-agentic-rag. This will be the root directory of the artifact
+2026-11-07T17:36:56.7726840Z With the provided path, there will be 2 files uploaded
+2026-11-07T17:36:56.7728110Z Artifact name is valid!
+2026-11-07T17:36:56.7728680Z Root directory input is valid!
+2026-11-07T17:36:57.0066800Z Beginning upload of artifact content to blob storage
+2026-11-07T17:36:57.0374340Z (node:4163) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-07T17:36:57.0913140Z Uploaded bytes 13739
+2026-11-07T17:36:57.1105880Z Finished uploading artifact content to blob storage!
+2026-11-07T17:36:57.1110780Z SHA256 digest of uploaded artifact zip is 891777cde3db46c14d5a0254082d26db7439fb0cd8021ba09fd9b0ac6dbf66bc
+2026-11-07T17:36:57.1111390Z Finalizing artifact upload
+2026-11-07T17:36:57.4724750Z Artifact ci-macOS-python312.zip successfully finalized. Artifact ID 13584146360
+2026-11-07T17:36:57.4728510Z Artifact ci-macOS-python312 has been successfully uploaded! Final size is 13739 bytes. Artifact ID is 13584146360
+2026-11-07T17:36:57.4753480Z Artifact download URL: https://github.com/Ferdaws-c/multi-agentic-rag/actions/runs/42397117003/artifacts/13584146360
+2026-11-07T17:36:57.5044700Z Post job cleanup.
+2026-11-07T17:36:57.6004620Z [command]/opt/homebrew/bin/git version
+2026-11-07T17:36:57.6268240Z git version 2.56.0
+2026-11-07T17:36:57.6293010Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/32d2081c-97cf-4f98-a540-797c0b9cc140/.gitconfig'
+2026-11-07T17:36:57.6308390Z Temporarily overriding HOME='/Users/runner/work/_temp/32d2081c-97cf-4f98-a540-797c0b9cc140' before making global git config changes
+2026-11-07T17:36:57.6309230Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-07T17:36:57.6317050Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/multi-agentic-rag/multi-agentic-rag
+2026-11-07T17:36:57.6438000Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-07T17:36:57.6513180Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-07T17:36:57.7527940Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-07T17:36:57.7595010Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-07T17:36:57.8412550Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-07T17:36:57.8485480Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-07T17:36:57.9537740Z Cleaning up orphan processes
+2026-11-07T17:36:58.1835450Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

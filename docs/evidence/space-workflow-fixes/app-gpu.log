@@ -1,0 +1,38 @@
+{"sdk_variant": "standard 2.2.1", "requested": "gpu", "scripted_models": false, "user_data_modified": false, "providers": [{"name": "CUDAExecutionProvider", "is_registered": true}, {"name": "WebGpuExecutionProvider", "is_registered": false}], "cached": ["Phi-3.5-mini-instruct-cuda-gpu:2", "qwen2.5-1.5b-instruct-generic-cpu:4", "qwen3-embedding-0.6b-cuda-gpu:1", "qwen3-embedding-0.6b-generic-cpu:1"]}
+D:\Codex project folder\Multi-Agenetic RAG\workflow-fix-verification\probe_app_gpu.py:14: DeprecationWarning: The OpenAI direct client is deprecated and will be removed at the end of 2026; use EmbeddingsSession. OpenAI types remain supported for the web-server path.
+  result=embedding.get_embedding_client().generate_embeddings(['Synthetic GPU source fact.'])
+D:\Codex project folder\Multi-Agenetic RAG\workflow-fix-verification\probe_app_gpu.py:18: DeprecationWarning: The OpenAI direct client is deprecated and will be removed at the end of 2026; use ChatSession. OpenAI types remain supported for the web-server path.
+  client=chat.get_chat_client()
+{
+  "sdk_variant": "standard 2.2.1",
+  "requested": "gpu",
+  "scripted_models": false,
+  "user_data_modified": false,
+  "providers": [
+    {
+      "name": "CUDAExecutionProvider",
+      "is_registered": true
+    },
+    {
+      "name": "WebGpuExecutionProvider",
+      "is_registered": false
+    }
+  ],
+  "cached": [
+    "Phi-3.5-mini-instruct-cuda-gpu:2",
+    "qwen2.5-1.5b-instruct-generic-cpu:4",
+    "qwen3-embedding-0.6b-cuda-gpu:1",
+    "qwen3-embedding-0.6b-generic-cpu:1"
+  ],
+  "embedding": {
+    "id": "qwen3-embedding-0.6b-cuda-gpu:1",
+    "device": "GPU",
+    "dimensions": 1024
+  },
+  "chat": {
+    "id": "qwen2.5-1.5b-instruct-cuda-gpu:4",
+    "device": "GPU",
+    "answer": "Ready."
+  },
+  "status": "Pass"
+}

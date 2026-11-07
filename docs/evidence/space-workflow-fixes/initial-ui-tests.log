@@ -1,0 +1,98 @@
+2026-11-07 19:55:03.950 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:05.961 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:06.774 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:07.168 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:08.347 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:09.136 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:09.534 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:10.352 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:11.127 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:12.232 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:12.682 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:13.519 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:14.101 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:14.762 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:15.196 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:16.166 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:16.839 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:17.667 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:18.079 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:18.802 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:19.216 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:19.873 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:21.170 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:21.846 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:22.890 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:23.915 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:24.513 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:25.097 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:25.711 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 19:55:26.306 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+======================================================================
+FAIL: test_agentic_switch_shows_explicit_on_and_off_states (tests.test_app.AppTests.test_agentic_switch_shows_explicit_on_and_off_states)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 282, in test_agentic_switch_shows_explicit_on_and_off_states
+    self.assertTrue(any('mode-indicator enabled">On</span>' in item.value for item in app.markdown))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_document_only_agentic_quotes_pass_ai_factories_and_persist_trace (tests.test_app.AppTests.test_document_only_agentic_quotes_pass_ai_factories_and_persist_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 749, in test_document_only_agentic_quotes_pass_ai_factories_and_persist_trace
+    self.assertTrue(any("Agentic research" in item.value for item in app.markdown))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_empty_home_and_library_navigation_need_no_models (tests.test_app.AppTests.test_empty_home_and_library_navigation_need_no_models)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 130, in test_empty_home_and_library_navigation_need_no_models
+    self.assertTrue(any("What would you like to explore?" in element.value for element in app.markdown))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_exact_passage_answer_persists_evidence_and_metadata (tests.test_app.AppTests.test_exact_passage_answer_persists_evidence_and_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 453, in test_exact_passage_answer_persists_evidence_and_metadata
+    self.assertTrue(any("3-year" in element.value for element in sources.markdown))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_new_chat_returns_to_home_without_removing_saved_conversation (tests.test_app.AppTests.test_new_chat_returns_to_home_without_removing_saved_conversation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 376, in test_new_chat_returns_to_home_without_removing_saved_conversation
+    self.assertTrue(any("What would you like to explore?" in element.value for element in app.markdown))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_social_question_gets_assistant_guidance_without_loading_ai_models (tests.test_app.AppTests.test_social_question_gets_assistant_guidance_without_loading_ai_models)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 471, in test_social_question_gets_assistant_guidance_without_loading_ai_models
+    self.assertTrue(any("Space assistant" in item.value for item in app.markdown))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_typo_overview_asks_which_document_and_choice_remains_actionable (tests.test_app.AppTests.test_typo_overview_asks_which_document_and_choice_remains_actionable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 500, in test_typo_overview_asks_which_document_and_choice_remains_actionable
+    self.assertTrue(any("Choose a document" in item.value for item in app.markdown))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_unavailable_ai_research_is_saved_as_unavailable_not_classic_success (tests.test_app.AppTests.test_unavailable_ai_research_is_saved_as_unavailable_not_classic_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag\tests\test_app.py", line 771, in test_unavailable_ai_research_is_saved_as_unavailable_not_classic_success
+    self.assertTrue(any("Research unavailable" in item.value for item in app.markdown))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 28 tests in 23.499s
+
+FAILED (failures=8)
