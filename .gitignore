@@ -1,43 +1,20 @@
-# ── Large binary / generated files ────────────────────────────────
-*.db
-*.sqlite
-
-# ── Python cache ───────────────────────────────────────────────────
+.venv/
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-.Python
-
-# ── Virtual environments ───────────────────────────────────────────
-.venv/
-venv/
-env/
-ENV/
-
-# ── OS & editor files ─────────────────────────────────────────────
-.DS_Store
-Thumbs.db
-*.swp
-.idea/
-.vscode/
-
-# ── Streamlit ─────────────────────────────────────────────────────
-.streamlit/secrets.toml
-
-# ── Test artefacts ─────────────────────────────────────────────────
-test_results.txt
-scratch/
-connected_sources/
-output/
-tmp/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
 .env
 .env.*
 !.env.example
-*.db-wal
-*.db-shm
-*.sqlite-wal
-*.sqlite-shm
-
-# ── Source Documents ─────────────────────────────────────────
-# Tracked in repository
+data/
+models/
+*.db
+*.sqlite*
+logs/
+artifacts/
+.DS_Store
+Thumbs.db
+!examples/fixtures/*.sqlite.sql
+private-academic/

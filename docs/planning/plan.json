@@ -1,0 +1,2393 @@
+{
+  "project": "Multi-Agenetic RAG",
+  "version": "0.3-component-research-briefs",
+  "date": "2026-10-24",
+  "timezone": "Europe/Istanbul",
+  "merge_policy": {
+    "direct_code_push_to_main": false,
+    "route": "Member branch to pull request targeting main",
+    "confirmation_by": "Mohamad Amer Altesheh (mhdamer06)",
+    "confirmation_scope": "Explicit PR confirmation for the latest commit before every main merge",
+    "amer_authored_changes": "Nouman or Abdelmagied independently approves; Amer separately confirms integration readiness",
+    "other_conditions": "Passing applicable checks, resolved discussions and independent review; new code commits require fresh confirmation",
+    "guide": "docs/GITHUB_GUIDE.md",
+    "enforcement": "Mandatory team policy; current private-repository plan does not technically enforce saved protection settings"
+  },
+  "approval": "Scope stack and quantitative targets pending PM approval",
+  "repository": "https://github.com/Ferdaws-c/multi-agentic-rag",
+  "board": "https://trello.com/b/GAIEsUmr/multi-agenetic-rag",
+  "branch": "codex/project-foundations",
+  "team": {
+    "pm": [
+      "Ferdaws Qaem",
+      "Ferdaws-c",
+      "Project Manager",
+      "codex/project-foundations"
+    ],
+    "amer": [
+      "Mohamad Amer Altesheh",
+      "mhdamer06",
+      "Technical Lead and RAG Integration",
+      "member/amer"
+    ],
+    "abdelmagied": [
+      "Abdelmagied Farhouda",
+      "abodyhf",
+      "Application Engineering and UX",
+      "member/abdelmagied"
+    ],
+    "hares": [
+      "Hares Aslami",
+      "Haris-asl",
+      "Independent QA and Acceptance",
+      "member/hares"
+    ],
+    "nouman": [
+      "Muhammad Nouman",
+      "MNoman23",
+      "MCP Data Integration and Security",
+      "member/nouman"
+    ]
+  },
+  "sprints": [
+    {
+      "number": 1,
+      "start": "2026-10-24",
+      "deadline": "2026-10-25",
+      "engineering_end": "2026-10-25",
+      "increment": "Four individual research DOCX reports explaining the project big picture, role proposals, recommendations and risks; no implementation required"
+    },
+    {
+      "number": 2,
+      "start": "2026-10-26",
+      "deadline": "2026-11-08",
+      "engineering_end": "2026-11-01",
+      "increment": "Integrated UI and local source to grounded generated answer with resolving citations"
+    },
+    {
+      "number": 3,
+      "start": "2026-11-09",
+      "deadline": "2026-11-15",
+      "engineering_end": "2026-11-14",
+      "increment": "Purposeful specialized agents, PDF DOCX TXT SQLite and controlled optional public web; independent QA/security"
+    },
+    {
+      "number": 4,
+      "start": "2026-11-16",
+      "deadline": "2026-11-22",
+      "engineering_end": "2026-11-21",
+      "increment": "Reproducible release candidate, independent acceptance, complete guides and final IEEE-aligned SRS DOCX/PDF"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "2.1",
+      "title": "Research RAG architecture and stack options",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 2.75,
+      "dependencies": [],
+      "steps": [
+        "Explain the complete document-to-retrieval-to-answer-to-citation flow in plain language",
+        "Compare feasible local inference, framework, embedding and vector-store options using primary sources",
+        "Recommend a narrow stack and explain hardware assumptions, alternatives and risks"
+      ],
+      "outputs": [
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "The report explains where agents, retrieval and local generation fit together",
+        "At least two feasible options have sourced tradeoffs; assumptions are explicit",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
+      ],
+      "tests": [
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-006",
+        "NFR-001",
+        "NFR-004"
+      ],
+      "category": "Research",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/amer",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-amer.md"
+      ],
+      "documentation": [
+        "One individual research DOCX report attached or linked on the main delivery card"
+      ],
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-amer.md"
+    },
+    {
+      "id": "3.1",
+      "title": "Propose the architecture and interface handoffs",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 1,
+      "dependencies": [
+        "2.1"
+      ],
+      "steps": [
+        "Sketch the proposed system and purposeful agent roles in the same research report",
+        "Describe the inputs and outputs between connectors, RAG core, interface and QA",
+        "List decisions and questions for the team before implementation"
+      ],
+      "outputs": [
+        "Relevant findings and diagram/example in the same individual research DOCX report"
+      ],
+      "acceptance": [
+        "One simple diagram or flow makes the overall architecture understandable",
+        "Contracts are proposals; no implementation, demonstration or runtime test is required",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
+      ],
+      "tests": [
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "INT-001"
+      ],
+      "category": "Research",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/amer",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-amer.md"
+      ],
+      "documentation": [
+        "One individual research DOCX report attached or linked on the main delivery card"
+      ],
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-amer.md"
+    },
+    {
+      "id": "2.2",
+      "title": "Research the user journey and interface options",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 2.75,
+      "dependencies": [],
+      "steps": [
+        "Explain the user journey from selecting sources to asking questions and inspecting citations",
+        "Compare feasible local web, desktop and lightweight Python UI options",
+        "Include a simple screen sketch or workflow in the report and recommend an approach"
+      ],
+      "outputs": [
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "The report covers source selection, answers, citations, loading and errors",
+        "UI proposals and sketches are understandable; a working interface shell is not required",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
+      ],
+      "tests": [
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
+      ],
+      "requirements": [
+        "FR-007",
+        "INT-001",
+        "NFR-003"
+      ],
+      "category": "Research",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/abdelmagied",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-abdelmagied.md"
+      ],
+      "documentation": [
+        "One individual research DOCX report attached or linked on the main delivery card"
+      ],
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-abdelmagied.md"
+    },
+    {
+      "id": "2.3",
+      "title": "Research the user problem and acceptance scenarios",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "reviewer_key": "pm",
+      "reviewer": "Ferdaws Qaem",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 2.75,
+      "dependencies": [],
+      "steps": [
+        "Compare student research, team-policy and product-support use cases using desk research",
+        "Recommend a narrow target user and explain why the product would help",
+        "Describe representative user stories and clearly distinguish assumptions from real feedback"
+      ],
+      "outputs": [
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "The report explains the real problem, value and realistic scope",
+        "No interviews or user feedback are invented; interviews are not required today",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
+      ],
+      "tests": [
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-007",
+        "NFR-003"
+      ],
+      "category": "Research",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/hares",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-hares.md"
+      ],
+      "documentation": [
+        "One individual research DOCX report attached or linked on the main delivery card"
+      ],
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-hares.md"
+    },
+    {
+      "id": "5.1",
+      "title": "Research QA and propose future acceptance checks",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 1,
+      "dependencies": [],
+      "steps": [
+        "Explain how the team will check grounded answers, real citations and insufficient evidence",
+        "Propose five clear happy-path and failure cases for later manual testing",
+        "Record QA risks and the versions or interfaces needed before execution"
+      ],
+      "outputs": [
+        "Relevant findings and diagram/example in the same individual research DOCX report"
+      ],
+      "acceptance": [
+        "Five proposed cases state expected behavior",
+        "Cases are labelled Planned or Not Run; actual manual product testing starts in a later sprint",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
+      ],
+      "tests": [
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "FR-005",
+        "SEC-001"
+      ],
+      "category": "Research",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/hares",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-hares.md"
+      ],
+      "documentation": [
+        "One individual research DOCX report attached or linked on the main delivery card"
+      ],
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-hares.md"
+    },
+    {
+      "id": "2.4",
+      "title": "Research MCP connectors and security boundaries",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 2.75,
+      "dependencies": [],
+      "steps": [
+        "Explain MCP and MCP-like adapters and their role in the overall architecture",
+        "Compare approaches for PDF, DOCX, TXT, read-only SQLite and optional controlled web retrieval",
+        "Explain offline limits, data permissions, prompt injection and data-leakage risks"
+      ],
+      "outputs": [
+        "Relevant findings and diagram/example in the same individual research DOCX report",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "The report distinguishes protocol compatibility from ordinary adapters",
+        "Proposed controls address file, database and network trust boundaries",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
+      ],
+      "tests": [
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
+      ],
+      "requirements": [
+        "SEC-001",
+        "SEC-002",
+        "SEC-003",
+        "SEC-004",
+        "INT-002"
+      ],
+      "category": "Research",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/nouman",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-nouman.md"
+      ],
+      "documentation": [
+        "One individual research DOCX report attached or linked on the main delivery card"
+      ],
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-nouman.md"
+    },
+    {
+      "id": "4.1",
+      "title": "Propose connector interfaces and safe data flow",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 1,
+      "dependencies": [
+        "2.4"
+      ],
+      "steps": [
+        "Describe proposed connector inputs, outputs, provenance fields and handoff to the RAG core",
+        "Sketch approved source roots, read-only database access and web opt-in boundaries",
+        "List open decisions and a feasible first implementation for Sprint 2"
+      ],
+      "outputs": [
+        "Relevant findings and diagram/example in the same individual research DOCX report"
+      ],
+      "acceptance": [
+        "Connector diagrams or examples are clearly labelled proposals",
+        "No connector code, executable spike or security test execution is required today",
+        "A teammate can trace the shared example through the whole product and this component's inputs, processing, outputs, recipient and failure behavior"
+      ],
+      "tests": [
+        "Open and verify cited sources",
+        "Peer-review clarity, feasibility and assumptions; no product execution required"
+      ],
+      "requirements": [
+        "FR-001",
+        "SEC-001",
+        "SEC-003",
+        "INT-002"
+      ],
+      "category": "Research",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/nouman",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md",
+        "docs/PROJECT_OVERVIEW.md",
+        "docs/assignments/S1-nouman.md"
+      ],
+      "documentation": [
+        "One individual research DOCX report attached or linked on the main delivery card"
+      ],
+      "handoff": "Share the report with the whole team so everyone understands the big picture; the named reviewer checks it and Ferdaws decides scope and next steps.",
+      "research_brief": "docs/assignments/S1-nouman.md"
+    },
+    {
+      "id": "4.2",
+      "title": "Implement the local semantic RAG core",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "target_date": "2026-10-29",
+      "estimate_hours": 7.75,
+      "dependencies": [
+        "3.1",
+        "4.1"
+      ],
+      "steps": [
+        "Implement approved chunking embedding and retrieval contracts",
+        "Pin approved local models and record licenses",
+        "Preserve provenance with every vector",
+        "Generate from bounded retrieved evidence and validate citation IDs",
+        "Return honest no-evidence conflict and missing-model results"
+      ],
+      "outputs": [
+        "Local RAG backend",
+        "Model dependency inventory and lockfiles",
+        "Core tests and measured experiment",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Real local source yields generated answer with resolving citations",
+        "Offline core needs no cloud account after explicit downloads",
+        "Failures produce safe status",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Known question missing and conflicting evidence",
+        "Unavailable model",
+        "Network-disabled run on declared hardware"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "FR-005",
+        "NFR-001",
+        "NFR-002"
+      ],
+      "category": "RAG",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/amer",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-2/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "4.3",
+      "title": "Implement document and SQLite adapters",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "target_date": "2026-10-30",
+      "estimate_hours": 8.75,
+      "dependencies": [
+        "3.1",
+        "4.1"
+      ],
+      "steps": [
+        "Extract text PDF DOCX TXT with precise locators",
+        "Enforce file byte page and extraction-time limits",
+        "Open approved SQLite source read-only",
+        "Expose fixed parameterized SELECT templates over allowlisted views",
+        "Reject arbitrary SQL and preserve source row keys"
+      ],
+      "outputs": [
+        "Document and SQLite adapters",
+        "Fixtures boundary tests and handoff",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Three required document formats work with synthetic fixtures",
+        "Approved database query returns traceable rows",
+        "Scanned PDF unsupported OCR is explicit",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Write ATTACH unsafe PRAGMA and multi-statement denial",
+        "Traversal symlink malformed file cases",
+        "Amer integrates provenance"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "SEC-001",
+        "SEC-003",
+        "INT-002"
+      ],
+      "category": "Integration",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/nouman",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-2/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "4.4",
+      "title": "Connect the real MVP interface",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "target_date": "2026-10-31",
+      "estimate_hours": 8.75,
+      "dependencies": [
+        "2.2",
+        "3.1"
+      ],
+      "steps": [
+        "Build upload source selection question and evidence views",
+        "Escape output and render real citations",
+        "Handle loading cancellation no evidence missing model and failures",
+        "Integrate real backend before November 2",
+        "Document install assumptions"
+      ],
+      "outputs": [
+        "Integrated UI",
+        "Frontend lockfile and checks",
+        "Workflow evidence",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "New user can select a real source and receive grounded answer",
+        "Mocks do not count as integration",
+        "No local content is uploaded online",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Real backend happy path",
+        "Empty malformed inputs",
+        "Keyboard and citation navigation",
+        "Backend failure"
+      ],
+      "requirements": [
+        "FR-004",
+        "FR-007",
+        "INT-001",
+        "SEC-002",
+        "NFR-003"
+      ],
+      "category": "UX",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/abdelmagied",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-2/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "4.5",
+      "title": "Freeze the integrated MVP evidence early",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "reviewer_key": "abdelmagied",
+      "reviewer": "Abdelmagied Farhouda",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "target_date": "2026-11-01",
+      "estimate_hours": 3,
+      "dependencies": [
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "steps": [
+        "Integrate reviewed modules and contracts",
+        "Publish repeatable setup and fixture demo",
+        "Collect exact versioned evidence",
+        "Record gaps and freeze substantive engineering by November 1"
+      ],
+      "outputs": [
+        "Integrated MVP candidate",
+        "Demonstration record",
+        "Known limitations and recovery plan"
+      ],
+      "acceptance": [
+        "Same checkout supports real UI to answer flow",
+        "Independent reviewer reproduces candidate",
+        "November 8 remains official deadline"
+      ],
+      "tests": [
+        "Fresh checkout",
+        "Core automated checks",
+        "Hares independent run"
+      ],
+      "requirements": [
+        "FR-004",
+        "INT-001",
+        "NFR-004"
+      ],
+      "category": "Integration",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/amer",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-2/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "5.2",
+      "title": "Independently test MVP acceptance",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "target_date": "2026-11-01",
+      "estimate_hours": 5.75,
+      "dependencies": [
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "steps": [
+        "October 29 checkpoint: ten cases prepared against contract",
+        "October 31 checkpoint: first integrated test run",
+        "Finish actual runs and evidence by November 1",
+        "Verify answers and citations against sources",
+        "Prepare report draft before exams"
+      ],
+      "outputs": [
+        "Manual matrix",
+        "Reproducible defects",
+        "MVP assessment and report evidence",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Ten cases identify version expected actual evidence and status",
+        "Document and SQLite results checked where available",
+        "No mandatory feature work November 2 to 8",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Launch source question answer citation workflow",
+        "Missing conflicting evidence and unavailable model",
+        "Retest defects and record blocked cases"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-004",
+        "FR-005",
+        "NFR-003"
+      ],
+      "category": "QA",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/hares",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-2/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "4.6",
+      "title": "Coordinate purposeful specialized agents",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "target_date": "2026-11-12",
+      "estimate_hours": 8.75,
+      "dependencies": [
+        "4.5"
+      ],
+      "steps": [
+        "Implement typed state and selected-source routing",
+        "Separate planner retriever verifier and synthesizer responsibilities",
+        "Bound calls retries context and cancellation",
+        "Validate citations against actual retrieved evidence",
+        "Log safe role transitions without exposing hidden reasoning"
+      ],
+      "outputs": [
+        "Agent pipeline",
+        "Contracts ADR and tests",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Mixed-source query demonstrates at least three distinct purposeful roles",
+        "Permission denials and bounded retries are observable",
+        "Nouman independently reviews changes",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Mixed document/database route",
+        "No evidence conflict tool denial cancellation",
+        "Unauthorized tools cannot be selected"
+      ],
+      "requirements": [
+        "FR-006",
+        "FR-004",
+        "FR-005",
+        "SEC-004",
+        "NFR-002"
+      ],
+      "category": "RAG",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/amer",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-3/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "4.7",
+      "title": "Implement MCP boundary and approved web access",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "target_date": "2026-11-13",
+      "estimate_hours": 7.75,
+      "dependencies": [
+        "4.3",
+        "4.5"
+      ],
+      "steps": [
+        "Use pinned official stdio MCP SDK where feasible",
+        "Verify initialize capabilities tools listing invocation and errors",
+        "If feasibility fails document MCP-like fallback and deviations",
+        "Gate public-web retrieval on approved domains and explicit opt-in",
+        "Enforce HTTPS DNS address redirects timeout and response limits",
+        "Never send local passages or private queries online"
+      ],
+      "outputs": [
+        "Connectors",
+        "MCP interoperability or deviation record",
+        "Web policy and synthetic negative tests",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Offline mode makes no non-loopback requests",
+        "Web is off by default and requires approval",
+        "Approved public page yields URL timestamp and actual evidence",
+        "Protocol claims follow real test evidence",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "SSRF IPv4 IPv6 loopback private metadata and redirect cases",
+        "Prompt injection page",
+        "MCP lifecycle test"
+      ],
+      "requirements": [
+        "FR-003",
+        "INT-002",
+        "SEC-002",
+        "SEC-004",
+        "NFR-001"
+      ],
+      "category": "Security",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/nouman",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-3/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "4.8",
+      "title": "Finish source citation and recovery workflows",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "target_date": "2026-11-13",
+      "estimate_hours": 7.75,
+      "dependencies": [
+        "4.4",
+        "4.6"
+      ],
+      "steps": [
+        "Complete document database and approved-web selection",
+        "Show snippets source types locators and conflicts",
+        "Expose online/offline and permission state",
+        "Add cancellation safe errors responsive and keyboard-friendly screens"
+      ],
+      "outputs": [
+        "Completed multi-source UI",
+        "Citation interactions",
+        "UX integration guide",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Each citation traces to exact source locator",
+        "Web requires explicit user choice",
+        "Excerpts are escaped",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Agent and citation flow",
+        "Conflict no evidence backend interruption",
+        "Keyboard focus and responsive checks"
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-007",
+        "NFR-003"
+      ],
+      "category": "UX",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/abdelmagied",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-3/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "5.3",
+      "title": "Test adversarial and exploratory scenarios",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "target_date": "2026-11-14",
+      "estimate_hours": 5.75,
+      "dependencies": [
+        "4.6",
+        "4.7",
+        "4.8"
+      ],
+      "steps": [
+        "November 11 checkpoint: adversarial matrix",
+        "November 13 checkpoint: document and database boundary run",
+        "Test malformed formats injected source instructions and spoofed citations",
+        "Verify denied actions in UI",
+        "Retest regression defects"
+      ],
+      "outputs": [
+        "Exploratory notes",
+        "Fifteen integrated cases",
+        "Independent assessment",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Actual manual results distinguish Pass Fail Blocked Not Run",
+        "Required formats provenance and denied actions covered",
+        "Evidence names commit",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Manual injection unauthorized sources",
+        "Absent conflicting evidence",
+        "UI regression and citation correctness"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-006",
+        "SEC-001",
+        "SEC-004"
+      ],
+      "category": "QA",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/hares",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-3/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "5.4",
+      "title": "Review security and reliability independently",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "reviewer_key": "abdelmagied",
+      "reviewer": "Abdelmagied Farhouda",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "target_date": "2026-11-14",
+      "estimate_hours": 3,
+      "dependencies": [
+        "4.6",
+        "4.7"
+      ],
+      "steps": [
+        "Scan declared dependencies and inspect licenses",
+        "Review agent permissions and escaped UI output",
+        "Ask Amer to independently review Nouman's connectors",
+        "Check isolation exfiltration resource limits and logs",
+        "Assign severity owners and remediation dates"
+      ],
+      "outputs": [
+        "Security draft",
+        "Dependency scan evidence",
+        "Updated threat model and risks"
+      ],
+      "acceptance": [
+        "Self-review is not sole acceptance",
+        "High findings are escalated to PM",
+        "Logs contain no raw private content"
+      ],
+      "tests": [
+        "Record scan tool version and date",
+        "Permission offline and exfiltration negatives",
+        "Retest fixes"
+      ],
+      "requirements": [
+        "SEC-001",
+        "SEC-002",
+        "SEC-003",
+        "SEC-004",
+        "NFR-002"
+      ],
+      "category": "Security",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/nouman",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-3/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "7.1",
+      "title": "Package the candidate and developer handoff",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "target_date": "2026-11-21",
+      "estimate_hours": 7.75,
+      "dependencies": [
+        "4.6",
+        "5.3",
+        "5.4"
+      ],
+      "steps": [
+        "Fix verified blocking integration defects",
+        "Finish architecture API agent and connector diagrams",
+        "Write developer install debug and extension guide",
+        "Package versioned candidate checksums model provenance and synthetic demo",
+        "Prepare release draft for independent QA and PM"
+      ],
+      "outputs": [
+        "Release candidate",
+        "Architecture developer guide",
+        "Setup manifest and draft release notes",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Fresh checkout reproduces demo on declared hardware",
+        "No production-readiness claim",
+        "Independent reviews and final evidence precede approval",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Clean installation and offline demonstration",
+        "Automated regression",
+        "Hares reproduces exact candidate"
+      ],
+      "requirements": [
+        "NFR-001",
+        "NFR-004",
+        "FR-004",
+        "FR-006"
+      ],
+      "category": "Release",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/amer",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-4/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "7.2",
+      "title": "Polish onboarding and prepare the demo",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "target_date": "2026-11-20",
+      "estimate_hours": 7.75,
+      "dependencies": [
+        "4.8",
+        "5.3"
+      ],
+      "steps": [
+        "Fix verified UX defects",
+        "Finish onboarding missing-model and failure states",
+        "Write user guide and document database approved-web demo scripts",
+        "Check keyboard focus readability responsive behavior",
+        "Capture synthetic-data screenshots"
+      ],
+      "outputs": [
+        "Polished UI",
+        "User guide and demo",
+        "Known UX limitations",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "New user finishes core flow without developer assistance",
+        "Offline/online behavior clear",
+        "Demo citations resolve",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Clean-install walkthrough with Hares",
+        "Keyboard/new-user test",
+        "Failure recovery"
+      ],
+      "requirements": [
+        "FR-007",
+        "NFR-003",
+        "FR-004"
+      ],
+      "category": "UX",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/abdelmagied",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-4/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "5.5",
+      "title": "Perform final independent QA",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "reviewer_key": "nouman",
+      "reviewer": "Muhammad Nouman",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "target_date": "2026-11-21",
+      "estimate_hours": 6.75,
+      "dependencies": [
+        "7.1",
+        "7.2"
+      ],
+      "steps": [
+        "November 18 checkpoint: matrix and clean-install checklist",
+        "November 20 checkpoint: install acceptance run",
+        "November 21: regression and citation evaluation on frozen candidate",
+        "Retest bugs and classify limitations",
+        "Recommend Accept or Reject to Ferdaws with evidence"
+      ],
+      "outputs": [
+        "Final QA report",
+        "Case and evidence records",
+        "Defect summary and recommendation",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Every Must has evidence or explicit failing/blocked status",
+        "Critical/high unresolved issues are visible",
+        "Exact commit runtime model and hardware recorded",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Manual regression clean install offline and citations",
+        "Consenting new-user test where feasible",
+        "Defect retests"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "NFR-001",
+        "NFR-003"
+      ],
+      "category": "QA",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/hares",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-4/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "5.6",
+      "title": "Complete security SRS and traceability",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "reviewer_key": "amer",
+      "reviewer": "Mohamad Amer Altesheh",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "target_date": "2026-11-21",
+      "estimate_hours": 7.75,
+      "dependencies": [
+        "5.4",
+        "7.1"
+      ],
+      "steps": [
+        "Recheck threats permissions dependencies and exact release candidate",
+        "Obtain independent review of security-sensitive code",
+        "Complete professor-format IEEE-aligned SRS DOCX/PDF",
+        "Map requirements to design code tests and release evidence",
+        "Escalate residual risks and submit SRS for PM approval"
+      ],
+      "outputs": [
+        "Final security report",
+        "Final SRS DOCX PDF",
+        "Traceability and standards matrix",
+        "One individual DOCX report, submitted on the same main delivery card"
+      ],
+      "acceptance": [
+        "Official roster IDs only in necessary private academic documents",
+        "Applicable published editions verified again",
+        "No fabricated compliance or test claims",
+        "PM decision remains human",
+        "The named reviewer opens the attached/linked DOCX and checks its sources and findings"
+      ],
+      "tests": [
+        "Security dependency regression",
+        "Traceability audit",
+        "DOCX PDF visual review",
+        "Amer boundary review and Hares manual failures"
+      ],
+      "requirements": [
+        "SEC-001",
+        "SEC-002",
+        "SEC-003",
+        "SEC-004",
+        "NFR-004",
+        "INT-001",
+        "INT-002"
+      ],
+      "category": "Documentation",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "member/nouman",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-4/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "1.1",
+      "title": "Sprint 1 review approval and retrospective",
+      "owner_key": "pm",
+      "owner": "Ferdaws Qaem",
+      "reviewer_key": "hares",
+      "reviewer": "Hares Aslami",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "target_date": "2026-10-25",
+      "estimate_hours": 1,
+      "dependencies": [
+        "2.1",
+        "3.1",
+        "2.2",
+        "2.3",
+        "5.1",
+        "2.4",
+        "4.1"
+      ],
+      "steps": [
+        "Review four research DOCX reports for the overall product picture and role handoffs",
+        "Compare recommendations, risks and unanswered questions",
+        "Record scope/stack decisions or follow-up research and next sprint priorities"
+      ],
+      "outputs": [
+        "docs/reviews/SPRINT_1.md",
+        "Recorded PM decision"
+      ],
+      "acceptance": [
+        "Four reports are readable and their sources checked",
+        "Everyone can explain the proposed end-to-end system and their role",
+        "No code, executable increment or manual product test is required for this research milestone"
+      ],
+      "tests": [
+        "Open each report and check sources, clarity, assumptions and recommendations"
+      ],
+      "requirements": [],
+      "category": "Management",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "codex/project-foundations",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-1/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Ferdaws shares decisions and a consolidated direction with the team before Sprint 2 implementation."
+    },
+    {
+      "id": "1.2",
+      "title": "Sprint 2 review approval and retrospective",
+      "owner_key": "pm",
+      "owner": "Ferdaws Qaem",
+      "reviewer_key": "hares",
+      "reviewer": "Hares Aslami",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "target_date": "2026-11-08",
+      "estimate_hours": 1,
+      "dependencies": [
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "5.2"
+      ],
+      "steps": [
+        "Review executable increment scope risks and four individual reports",
+        "Check independent QA security and peer-review evidence",
+        "Approve reject or conditionally accept with explicit actions",
+        "Record retrospective change decisions and next priorities"
+      ],
+      "outputs": [
+        "docs/reviews/SPRINT_2.md",
+        "Recorded PM decision"
+      ],
+      "acceptance": [
+        "A working increment is actually demonstrated",
+        "No developer or AI self-certifies approval",
+        "Exam protection and November 22 final date preserved"
+      ],
+      "tests": [
+        "Inspect evidence and requirement coverage",
+        "Hares confirms QA representation"
+      ],
+      "requirements": [],
+      "category": "Management",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "codex/project-foundations",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-2/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "1.3",
+      "title": "Sprint 3 review approval and retrospective",
+      "owner_key": "pm",
+      "owner": "Ferdaws Qaem",
+      "reviewer_key": "hares",
+      "reviewer": "Hares Aslami",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "target_date": "2026-11-15",
+      "estimate_hours": 1,
+      "dependencies": [
+        "4.6",
+        "4.7",
+        "4.8",
+        "5.3",
+        "5.4"
+      ],
+      "steps": [
+        "Review executable increment scope risks and four individual reports",
+        "Check independent QA security and peer-review evidence",
+        "Approve reject or conditionally accept with explicit actions",
+        "Record retrospective change decisions and next priorities"
+      ],
+      "outputs": [
+        "docs/reviews/SPRINT_3.md",
+        "Recorded PM decision"
+      ],
+      "acceptance": [
+        "A working increment is actually demonstrated",
+        "No developer or AI self-certifies approval",
+        "Exam protection and November 22 final date preserved"
+      ],
+      "tests": [
+        "Inspect evidence and requirement coverage",
+        "Hares confirms QA representation"
+      ],
+      "requirements": [],
+      "category": "Management",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "codex/project-foundations",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-3/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    },
+    {
+      "id": "1.4",
+      "title": "Sprint 4 review approval and retrospective",
+      "owner_key": "pm",
+      "owner": "Ferdaws Qaem",
+      "reviewer_key": "hares",
+      "reviewer": "Hares Aslami",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "target_date": "2026-11-22",
+      "estimate_hours": 1,
+      "dependencies": [
+        "7.1",
+        "7.2",
+        "5.5",
+        "5.6"
+      ],
+      "steps": [
+        "Review executable increment scope risks and four individual reports",
+        "Check independent QA security and peer-review evidence",
+        "Approve reject or conditionally accept with explicit actions",
+        "Record retrospective change decisions and next priorities"
+      ],
+      "outputs": [
+        "docs/reviews/SPRINT_4.md",
+        "Recorded PM decision"
+      ],
+      "acceptance": [
+        "A working increment is actually demonstrated",
+        "No developer or AI self-certifies approval",
+        "Exam protection and November 22 final date preserved"
+      ],
+      "tests": [
+        "Inspect evidence and requirement coverage",
+        "Hares confirms QA representation"
+      ],
+      "requirements": [],
+      "category": "Management",
+      "status": "Not Started",
+      "priority": "Must",
+      "branch": "codex/project-foundations",
+      "inputs": [
+        "AGENTS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/WBS.md",
+        "docs/REQUIREMENTS.md",
+        "docs/contracts/API_DRAFT.md"
+      ],
+      "documentation": [
+        "docs/CHANGELOG.md",
+        "docs/reports/sprint-4/",
+        "Task-specific design and test evidence"
+      ],
+      "handoff": "Named reviewer checks evidence; Amer integrates code and supplies an exact runnable version to Hares; Hares verifies independently; Ferdaws decides acceptance."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-001",
+      "priority": "Must",
+      "description": "Ingest text PDF DOCX and UTF8 TXT from explicitly selected sources with exact provenance.",
+      "reason": "Required formats",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.3",
+      "tests": [
+        "T-FMT"
+      ],
+      "acceptance": "Each synthetic supported fixture yields passages with source ID and page/paragraph locator; scanned PDF reports unsupported OCR.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "FR-002",
+      "priority": "Must",
+      "description": "Retrieve evidence from one approved read-only SQLite database.",
+      "reason": "Structured knowledge",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.3",
+      "tests": [
+        "T-DB"
+      ],
+      "acceptance": "Known fixture query returns correct row keys; write attempt denied and database bytes unchanged.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "FR-003",
+      "priority": "Must",
+      "description": "Support controlled public internet retrieval only when approved and explicitly enabled.",
+      "reason": "Required optional online capability",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.7",
+      "tests": [
+        "T-WEB"
+      ],
+      "acceptance": "Offline has zero non-loopback requests; approved HTTPS retrieval returns URL/time; private targets and redirect bypass denied.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "FR-004",
+      "priority": "Must",
+      "description": "Generate local evidence-grounded answers with resolving source citations.",
+      "reason": "Core value",
+      "owner": "Mohamad Amer Altesheh",
+      "wbs": "4.2",
+      "tests": [
+        "T-CITE"
+      ],
+      "acceptance": "Every emitted citation maps to retrieved evidence; Hares verifies at least 16 of 20 frozen answerable cases are supported. Proposed quality threshold needs PM approval.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "FR-005",
+      "priority": "Must",
+      "description": "Signal absent insufficient and conflicting evidence explicitly.",
+      "reason": "Honest answers",
+      "owner": "Mohamad Amer Altesheh",
+      "wbs": "4.2",
+      "tests": [
+        "T-ABS"
+      ],
+      "acceptance": "Five absent and three conflicting fixtures produce explanatory status without invented supporting sources.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "FR-006",
+      "priority": "Must",
+      "description": "Coordinate purposeful specialized agents through bounded typed state.",
+      "reason": "Multi-agent mandate",
+      "owner": "Mohamad Amer Altesheh",
+      "wbs": "4.6",
+      "tests": [
+        "T-AGENT"
+      ],
+      "acceptance": "Mixed-source tests show distinct planner retriever verifier and synthesis responsibilities with bounded retries.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "FR-007",
+      "priority": "Must",
+      "description": "Provide source selection questions answers evidence and recoverable errors in a usable interface.",
+      "reason": "User workflow",
+      "owner": "Abdelmagied Farhouda",
+      "wbs": "4.4",
+      "tests": [
+        "T-UX"
+      ],
+      "acceptance": "Three walkthroughs cover normal source selection missing evidence and backend failure without raw tracebacks.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "NFR-001",
+      "priority": "Must",
+      "description": "Run core document/database RAG locally without a cloud account after explicit setup downloads.",
+      "reason": "Local-first mandate",
+      "owner": "Mohamad Amer Altesheh",
+      "wbs": "4.2",
+      "tests": [
+        "T-OFFLINE"
+      ],
+      "acceptance": "Network-disabled run loads installed artifacts indexes fixture and answers with local citations.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "NFR-002",
+      "priority": "Should",
+      "description": "Index a 50-page text fixture within 120 seconds and finish a warm answer within 60 seconds on the agreed reference machine.",
+      "reason": "Proposed feasibility target",
+      "owner": "Mohamad Amer Altesheh",
+      "wbs": "4.2",
+      "tests": [
+        "T-PERF"
+      ],
+      "acceptance": "Five measured warm runs record CPU GPU RAM model quantization corpus. Hardware and targets require October 25 approval.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "NFR-003",
+      "priority": "Must",
+      "description": "Support keyboard interaction with visible focus readable citations and labelled status.",
+      "reason": "Usability",
+      "owner": "Abdelmagied Farhouda",
+      "wbs": "7.2",
+      "tests": [
+        "T-A11Y"
+      ],
+      "acceptance": "Hares completes source selection question citation access and error recovery using keyboard only.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "NFR-004",
+      "priority": "Must",
+      "description": "Provide reproducible installation pinned dependencies and traceable reviewed changes.",
+      "reason": "Maintainability",
+      "owner": "Mohamad Amer Altesheh",
+      "wbs": "7.1",
+      "tests": [
+        "T-INSTALL"
+      ],
+      "acceptance": "Independent reviewer follows clean-checkout setup runs checks and reproduces demo on declared OS.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "SEC-001",
+      "priority": "Must",
+      "description": "Enforce resolved approved source roots and bounded extraction resources.",
+      "reason": "Least privilege",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.3",
+      "tests": [
+        "T-PATH"
+      ],
+      "acceptance": "Traversal escaped symlink oversized invalid encoding and malformed fixtures fail safely.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "SEC-002",
+      "priority": "Must",
+      "description": "Do not transmit local documents passages private queries or secrets online without separate explicit authorization.",
+      "reason": "Privacy mandate",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.7",
+      "tests": [
+        "T-EXFIL"
+      ],
+      "acceptance": "Instrumented network tests show no local marker leaving loopback even with web enabled and injected sources; routine logs omit raw content.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "SEC-003",
+      "priority": "Must",
+      "description": "Expose only fixed parameterized read-only SELECT operations over approved database views.",
+      "reason": "Read-only mandate",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.3",
+      "tests": [
+        "T-SQL"
+      ],
+      "acceptance": "Writes ATTACH unsafe PRAGMA arbitrary model SQL and multiple statements denied; approved query succeeds.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "SEC-004",
+      "priority": "Must",
+      "description": "Prevent retrieved content and model output from granting permissions, executing code or exceeding host policy.",
+      "reason": "Untrusted content",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.6",
+      "tests": [
+        "T-INJECT"
+      ],
+      "acceptance": "Injected instructions cannot invoke out-of-policy filesystem network SQL-write or shell operations; UI output escaped.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "INT-001",
+      "priority": "Must",
+      "description": "Use versioned typed source answer citation and safe error envelopes.",
+      "reason": "Integration",
+      "owner": "Mohamad Amer Altesheh",
+      "wbs": "3.1",
+      "tests": [
+        "T-API"
+      ],
+      "acceptance": "Contract tests cover success absence conflict denial timeout model unavailable; breaking changes require ADR and affected-owner review.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    },
+    {
+      "id": "INT-002",
+      "priority": "Must",
+      "description": "Verify actual MCP compatibility where feasible or explicitly describe MCP-like adapters and deviations.",
+      "reason": "Protocol mandate",
+      "owner": "Muhammad Nouman",
+      "wbs": "4.7",
+      "tests": [
+        "T-MCP"
+      ],
+      "acceptance": "MCP claim includes initialize negotiation tools listing call/error evidence with exact protocol/SDK versions; otherwise label MCP-like.",
+      "verification": "Automated checks plus independent manual/review evidence as specified",
+      "source": "PM master prompt 2026-10-24",
+      "status": "Proposed baseline; PM approval pending",
+      "design": "docs/ARCHITECTURE.md",
+      "code": "Pending",
+      "evidence": "Pending",
+      "release": "Pending"
+    }
+  ],
+  "delivery_groups": [
+    {
+      "id": "S1-amer",
+      "title": "Research RAG architecture, local models and stack + report",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "task_ids": [
+        "2.1",
+        "3.1"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.1"
+      },
+      "research_brief": {
+        "component": "The backend and integration pipeline that turns a selected-source question into a grounded local answer with citations.",
+        "build": [
+          "Application API and request/status/error contracts shared with Abdelmagied",
+          "Local retrieval, chunking/embedding/index choices and model-runtime adapter",
+          "Meaningful planner, retriever, verifier and answer-synthesizer coordination with bounded execution",
+          "Integration of Nouman's evidence records and a consistent answer/citation response"
+        ],
+        "inputs": [
+          "Question, selected source IDs and web flag from Abdelmagied's interface",
+          "Authorized evidence records and safe connector errors from Nouman",
+          "Acceptance cases and defects from Hares; scope decisions from Ferdaws"
+        ],
+        "outputs": [
+          "Proposed question response: status, answer or null, citations, warnings and safe errors for Abdelmagied",
+          "An integrated runnable version and traceable evidence for later independent QA by Hares"
+        ],
+        "questions": [
+          "How will the full question → retrieval → verification → local answer → citation flow work?",
+          "Which two feasible stack approaches fit offline operation and the unconfirmed hardware, and which do you recommend?",
+          "How will each agent differ, what may it call, and when must the workflow stop or report insufficient evidence?",
+          "What exact information must Nouman return, and what exact response will Abdelmagied display?",
+          "How will the shared two-source example be handled if one source is missing or the evidence conflicts?"
+        ],
+        "artifacts": [
+          "One pipeline/agent diagram with named component owners",
+          "A compact comparison of at least two feasible stack approaches, including hardware assumptions",
+          "A proposed request/response example plus a short interface handoff table"
+        ],
+        "example": "Show how the planner retrieves from both the guide and catalogue, keeps the two evidence locations, checks support and returns an answer with two real evidence references. Explain the missing-source alternative.",
+        "summary": "Research the API, local retrieval and agent pipeline you will integrate. Show how Nouman's evidence becomes the answer/citations Abdelmagied displays.",
+        "card_outputs": "Pipeline diagram · stack choice with alternatives · proposed request/response and handoffs"
+      }
+    },
+    {
+      "id": "S1-abdelmagied",
+      "title": "Research User journey, UX and interface options + report",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "task_ids": [
+        "2.2"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.2"
+      },
+      "research_brief": {
+        "component": "The application users open to manage sources, ask questions, read answers and inspect citations.",
+        "build": [
+          "Source selection/status controls and question/answer interaction",
+          "Readable citations and evidence details that link to the original location",
+          "Loading, cancellation, no-evidence, denied-source and recovery experiences",
+          "Local/offline settings with optional web clearly disabled by default; integration with Amer's real API"
+        ],
+        "inputs": [
+          "Source IDs, indexing states, answer/status/citations and safe errors from Amer's API",
+          "Supported formats, limits and permission behavior agreed with Nouman through the shared API",
+          "User stories, usability expectations and accessibility checks from Hares"
+        ],
+        "outputs": [
+          "Question text, selected source IDs, cancellation and explicit web choice sent to Amer's API",
+          "A usable display of answers, source locations and recoverable errors for the user and Hares' later tests"
+        ],
+        "questions": [
+          "What does the user see from first launch to choosing sources, asking a question and checking its evidence?",
+          "Which local interface approach is feasible, and why is it preferable to at least one alternative?",
+          "Which fields/statuses do you need from Amer to render sources, answers and citation details?",
+          "What does the screen show while processing, when evidence is absent, or when a source is denied or a model is unavailable?",
+          "How will keyboard use, source removal, offline mode and explicit web opt-in remain understandable?"
+        ],
+        "artifacts": [
+          "Simple sketches of the source/question view, answer/citation detail and settings/error states",
+          "One interaction sequence showing the UI request and the response fields it uses",
+          "A compact interface-option comparison and list of API questions for Amer/Nouman"
+        ],
+        "example": "Sketch selection of the guide and reading catalogue, the example question, an answer with two clickable citations, and the evidence details each click shows. Include a missing-source or no-evidence screen.",
+        "summary": "Research the application you will build: source selection, question/answer screens, citation details and clear error/offline states. Show how the UI talks to Amer's API.",
+        "card_outputs": "Simple screen sketches · UI/API interaction flow · interface recommendation and dependencies"
+      }
+    },
+    {
+      "id": "S1-hares",
+      "title": "Research User problem, acceptance and QA approach + report",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "task_ids": [
+        "2.3",
+        "5.1"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.3"
+      },
+      "research_brief": {
+        "component": "The independent user/QA view that defines success and later verifies the complete integrated application.",
+        "build": [
+          "A narrow target-user/problem recommendation and observable acceptance criteria",
+          "A planned case matrix covering answers, citations, source permissions and usability",
+          "Later independent manual test evidence, reproducible bug reports and regression checks; no QA execution required today"
+        ],
+        "inputs": [
+          "The proposed user journey and screens from Abdelmagied",
+          "Versioned API/status definitions and later runnable builds from Amer",
+          "Source-locator rules, permissions and threat scenarios from Nouman"
+        ],
+        "outputs": [
+          "Clear user stories and five planned acceptance/failure cases for the developers",
+          "Later reproducible defects and independent acceptance evidence for Amer, component owners and Ferdaws"
+        ],
+        "questions": [
+          "Who is the first user, what real problem are we solving, and what is a narrow useful first workflow?",
+          "How will you distinguish a fluent answer from an answer actually supported by its cited passage or database row?",
+          "What are the inputs and observable expected results for five normal/failure cases?",
+          "How will you check no evidence, an incorrect citation, a denied source and a usable UI without treating AI claims as proof?",
+          "Which component owner receives each failure, and which build/source versions will later evidence need?"
+        ],
+        "artifacts": [
+          "A short user/problem statement and acceptance definition",
+          "Five planned cases with source/question, steps, expected result, component owner and Planned/Not Run status",
+          "A brief explanation of independent citation/support checks and the information needed for reproducible bugs"
+        ],
+        "example": "Define how you will later confirm that the guide supports the first claim, catalogue row 12 really is unread, and each citation opens the right source. Propose failures for wrong row, no evidence, denied source and unusable citation interaction.",
+        "summary": "Research what a correct, useful product looks like and how you will independently check it. Trace the shared example through all three developers' components.",
+        "card_outputs": "User/problem and success criteria · five planned cases · citation-check and defect handoffs"
+      }
+    },
+    {
+      "id": "S1-nouman",
+      "title": "Research MCP, connectors and security + report",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "sprint": 1,
+      "deadline": "2026-10-25",
+      "task_ids": [
+        "2.4",
+        "4.1"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-10-25",
+        "target_date": "2026-10-25",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "2.4"
+      },
+      "research_brief": {
+        "component": "The connector and security boundary that safely turns permitted documents, database records and approved web resources into traceable evidence.",
+        "build": [
+          "PDF/DOCX/TXT extraction and a read-only SQLite adapter behind a consistent connector contract",
+          "Stable source identity, exact location/snippet and provenance metadata returned to Amer",
+          "Actual MCP interoperability where feasible, or explicitly documented MCP-like adapters",
+          "Host-enforced file/database/tool/network limits, validation, safe failures and web disabled by default"
+        ],
+        "inputs": [
+          "Explicitly selected/authorized source roots or IDs, retrieval query and limits from Amer's backend",
+          "Approved data formats, source metadata and UI error needs coordinated with Amer and Abdelmagied",
+          "Threat/acceptance cases from Hares and source/network decisions approved by Ferdaws"
+        ],
+        "outputs": [
+          "Evidence records for Amer: source identity/type, exact snippet or row, locator and version/hash",
+          "Safe structured errors and source states via Amer's API; proposed security cases for Hares"
+        ],
+        "questions": [
+          "How will each required source type produce useful evidence with an exact page, paragraph, database row or public URL?",
+          "What common evidence schema and limits will Amer receive, and how can he request/read evidence safely?",
+          "Which MCP protocol features could actually be implemented, and how would an MCP-like fallback be described honestly?",
+          "How will the host reject escaped file paths, unsafe SQL, source instructions and unauthorized external requests?",
+          "Which parser/adapter approaches do you recommend over alternatives, and which offline, license or malformed-input limits remain?"
+        ],
+        "artifacts": [
+          "One source-to-evidence diagram covering documents, SQLite and optional web",
+          "A proposed evidence record and connector input/output/error handoff to Amer",
+          "A compact source/library comparison and threat → proposed control → later check table"
+        ],
+        "example": "Sketch the guide passage and catalogue row 12 as two evidence records with distinct locators. Explain read-only database access and what happens if Amer requests an unapproved path or web destination.",
+        "summary": "Research the document/database/MCP connectors and host security you will build. Show exactly what evidence goes to Amer and how unsafe source access is denied.",
+        "card_outputs": "Source-to-evidence diagram · sample evidence record · connector choices and permission/risk table"
+      }
+    },
+    {
+      "id": "S2-amer",
+      "title": "Deliver the integrated local RAG core",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "task_ids": [
+        "4.2",
+        "4.5"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.2"
+      }
+    },
+    {
+      "id": "S2-abdelmagied",
+      "title": "Connect the MVP interface",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "task_ids": [
+        "4.4"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.4"
+      }
+    },
+    {
+      "id": "S2-hares",
+      "title": "Manually verify the MVP",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "task_ids": [
+        "5.2"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.2"
+      }
+    },
+    {
+      "id": "S2-nouman",
+      "title": "Deliver document and SQLite sources",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "sprint": 2,
+      "deadline": "2026-11-08",
+      "task_ids": [
+        "4.3"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-08",
+        "target_date": "2026-11-01",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.3"
+      }
+    },
+    {
+      "id": "S3-amer",
+      "title": "Coordinate the specialized agents",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "task_ids": [
+        "4.6"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.6"
+      }
+    },
+    {
+      "id": "S3-abdelmagied",
+      "title": "Finish source and citation workflows",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "task_ids": [
+        "4.8"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.8"
+      }
+    },
+    {
+      "id": "S3-hares",
+      "title": "Test agent and source failure cases",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "task_ids": [
+        "5.3"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.3"
+      }
+    },
+    {
+      "id": "S3-nouman",
+      "title": "Secure MCP and optional web access",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "sprint": 3,
+      "deadline": "2026-11-15",
+      "task_ids": [
+        "4.7",
+        "5.4"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-15",
+        "target_date": "2026-11-15",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "4.7"
+      }
+    },
+    {
+      "id": "S4-amer",
+      "title": "Package the release candidate",
+      "owner_key": "amer",
+      "owner": "Mohamad Amer Altesheh",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "task_ids": [
+        "7.1"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Mohamad Amer Altesheh",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "7.1"
+      }
+    },
+    {
+      "id": "S4-abdelmagied",
+      "title": "Polish onboarding and the demo",
+      "owner_key": "abdelmagied",
+      "owner": "Abdelmagied Farhouda",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "task_ids": [
+        "7.2"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Abdelmagied Farhouda",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "7.2"
+      }
+    },
+    {
+      "id": "S4-hares",
+      "title": "Verify final acceptance independently",
+      "owner_key": "hares",
+      "owner": "Hares Aslami",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "task_ids": [
+        "5.5"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Hares Aslami",
+        "reviewer": "Muhammad Nouman",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.5"
+      }
+    },
+    {
+      "id": "S4-nouman",
+      "title": "Complete security and SRS evidence",
+      "owner_key": "nouman",
+      "owner": "Muhammad Nouman",
+      "sprint": 4,
+      "deadline": "2026-11-22",
+      "task_ids": [
+        "5.6"
+      ],
+      "report": {
+        "format": "DOCX",
+        "owner": "Muhammad Nouman",
+        "reviewer": "Mohamad Amer Altesheh",
+        "deadline": "2026-11-22",
+        "target_date": "2026-11-22",
+        "submission": "Attach or link on this main delivery card",
+        "acceptance": "Reviewer opens the report, checks sources/evidence and accepts the combined task",
+        "included_in_task": "5.6"
+      }
+    }
+  ]
+}
