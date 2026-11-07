@@ -57,6 +57,9 @@ jobs:
           $tokens = $null
           [System.Management.Automation.Language.Parser]::ParseFile("$PWD/start.ps1", [ref]$tokens, [ref]$parseErrors) | Out-Null
           if ($parseErrors) { $parseErrors | Write-Error; exit 1 }
+      - name: Launch Streamlit through PowerShell (no models)
+        if: runner.os == 'Windows'
+        run: python scripts/check_streamlit_start.py --output streamlit-startup.json
       - name: Record installed packages
         if: always()
         run: python -m pip freeze > installed-packages.txt
@@ -68,4 +71,5 @@ jobs:
           path: |
             regression.log
             installed-packages.txt
+            streamlit-startup.json
           retention-days: 14

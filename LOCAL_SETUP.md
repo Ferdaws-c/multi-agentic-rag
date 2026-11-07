@@ -1,5 +1,9 @@
 # Set up and test Space
 
+**Windows is now the primary project platform.** Follow [the Windows guide](docs/WINDOWS_SETUP.md)
+and use `start.ps1`. The instructions below preserve the Mac Apple-silicon setup and launcher.
+The Mac lock is not a Windows lock; Windows uses `requirements-windows.lock.txt`.
+
 Clone the private repository after obtaining access, then install dependencies:
 
 ```sh

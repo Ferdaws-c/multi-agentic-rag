@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-07",
+  "branch": "codex/windows-first-ci",
+  "application_commit": "8d476120ee54b65cddcbf7b626045a352aa9a677",
+  "tested_source_sha256_lf_normalized": {
+    "app.py": "5aaddd0a984c3abcc1375816cf46092553c763902a1ba92ef2ce963862a0f7bf",
+    "sdk_utils.py": "232b32a9353be597173277ff49d843b65aa0ed2ce3e8ec10692c8a21e1dea9f6",
+    "space_mcp.py": "2182e17dd44678e7f9c8eeede85e6d2184eb3511b9214a4a67dfea0d9d82aaff",
+    "rag_core.py": "d81e0f0cd0fdf54e9dd1c8318bc2d91ca889724bd9d76fa1e14d917b956f4d1e",
+    "research_workflow.py": "4f3119ff00ca9e0163b970360702b870c2cb09ca9a0b4d73d595794bcf3cf0ef",
+    "agent_roles.py": "a27250b07be05b7e25eb4e49fdadb192ab61cb2d342f22fd017aa4c471b6d8c0",
+    "start.ps1": "521f7ad0b88d1edf843a0ede930204a7b3022e8c4576088acc99bd7f1e7f5fb0"
+  },
+  "hosted_ci": {
+    "status": "Pass at application commit",
+    "windows": "Success",
+    "macos": "Success",
+    "url": "https://github.com/Ferdaws-c/multi-agentic-rag/actions/runs/42367201728",
+    "final_revision": "Final packaging/launcher-check run is recorded in the PR check results and PR description."
+  },
+  "real_windows": {
+    "regressions": "376 passed",
+    "powershell_http": "Pass",
+    "native_components": "Pass",
+    "browser_document": "Pass",
+    "browser_sqlite": "Pass",
+    "full_native_evaluation": "4/7 passed; 3 failed",
+    "failed_cases": [
+      "doc_warranty",
+      "live_web",
+      "combined_live_sources"
+    ]
+  },
+  "acceptance": "Partial: observed Windows core workflows pass; native quality failures, independent teammate setup and final approvals remain open.",
+  "required_check_enforcement": "Blocked by GitHub private repository plan: branch-protection API returned HTTP 403 upgrade requirement.",
+  "review": {
+    "pr": "https://github.com/Ferdaws-c/multi-agentic-rag/pull/2",
+    "Amer": "Pending",
+    "Ferdaws": "Pending",
+    "Hares_independent_QA": "Pending"
+  }
+}

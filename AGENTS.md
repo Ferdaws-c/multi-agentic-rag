@@ -2,6 +2,12 @@
 
 Applies throughout the repository. Ferdaws Qaem is PM and receives no programming assignment.
 
+PM clarification November 7, 2026: Windows is the primary development, testing and demonstration
+platform. Use Python 3.12, preserve the full CI suite on windows-latest, install the application
+dependencies before testing and distinguish scripted CI from real downloaded-model evidence.
+Keep the SDK variants exclusive. Windows uses the standard SDK 2.2.1 and explicit CPU selection;
+retain Mac compatibility. See docs/WINDOWS_SETUP.md and ADR 0002. No CI bypass or main push.
+
 PM clarification October 24, 2026: Sprint 1 is research and one individual DOCX report per developer
 so the whole team understands the product big picture. No coding, executable demonstration,
 runtime experiment or actual manual product testing is required for this research milestone.

@@ -1,5 +1,12 @@
 # Current project and delivery plan
 
+**Windows-first follow-up:** Ferdaws has made Windows the primary platform. See
+[WINDOWS_SETUP.md](WINDOWS_SETUP.md), [the Windows evidence register](evidence/windows/README.md)
+and [PR #2](https://github.com/Ferdaws-c/multi-agentic-rag/pull/2) for the latest platform/CI status.
+The fresh Windows suite now has 376 passing scripted tests and the real browser completed warranty
+and SQLite questions. The separate native seven-case suite passed 4/7; its quality failures remain
+open. This supersedes the earlier platform/CI observations below without changing their historical evidence.
+
 Review date: **7 November 2026**. Source baseline: `e89225b32dcc1d1ed2df4a27dc1e7598e0799427`.
 Current changes are on `codex/team-guides-report-templates`, pending technical review and PM acceptance.
 

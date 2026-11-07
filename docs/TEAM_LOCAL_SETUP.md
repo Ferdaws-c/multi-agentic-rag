@@ -3,6 +3,9 @@
 Our project is **Multi-Agentic RAG**. The local app is called **Space**.
 AI roles plan, research documents / SQLite / saved web pages, check evidence and write an answer through controlled MCP tools.
 
+**Windows is the primary project platform.** Use the current [Windows setup and PowerShell launcher](WINDOWS_SETUP.md).
+The Windows guide supersedes the provisional Windows commands below; the Mac section is retained.
+
 ## 1. Before starting
 
 - Get access to [our private repository](https://github.com/Ferdaws-c/multi-agentic-rag).
@@ -10,7 +13,7 @@ AI roles plan, research documents / SQLite / saved web pages, check evidence and
 - Keep internet available for installation and first model downloads. Allow several GB for models, packages and temporary files; the final hardware minimum is not yet measured.
 - Use your own computer and synthetic/sample files first. The app stores files and chats locally in plaintext.
 
-The documented working setup is **Apple silicon Mac + Python 3.12**. Windows commands below use the repository's cross-platform dependencies; full Windows AI operation still needs a recorded team acceptance run. Linux / Intel Mac are not accepted project environments yet. Upstream SDK support alone is not proof our full app works there.
+The baseline is Windows + Python 3.12, using the Windows lock and real CPU variants. Apple-silicon Mac remains a compatibility target. Use [the Windows evidence register](evidence/windows/README.md) for actual verification status. Linux / Intel Mac are not accepted project environments yet. Upstream SDK support alone is not proof our full app works there.
 
 ## 2. Download the project
 
