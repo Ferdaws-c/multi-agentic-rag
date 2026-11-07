@@ -29,6 +29,10 @@ _loads_in_progress = 0
 _last_unload: dict[str, Any] = {}
 
 
+class ModelSetupError(RuntimeError):
+    """An actionable local-runtime error that is safe to display in the UI."""
+
+
 def _cache_directory(manager=None) -> Path:
     config = getattr(manager, "config", None)
     configured = getattr(config, "model_cache_dir", None)
@@ -66,7 +70,7 @@ def _runtime_details(model) -> dict[str, str]:
 
 
 def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
-    """Initialize Foundry once; let its catalog select the supported device.
+    """Initialize Foundry once and attempt optional CUDA registration.
 
     Registration is limited to a CUDA provider that Foundry actually discovers.
     CPU-only platforms do not emit a misleading acceleration warning.
@@ -77,7 +81,11 @@ def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
             config = Configuration(app_name=app_name or UNIFIED_APP_NAME)
             if hasattr(config, "disable_nonessential_telemetry"):
                 config.disable_nonessential_telemetry = True
-            FoundryLocalManager.initialize(config)
+            try:
+                FoundryLocalManager.initialize(config)
+            except Exception as exc:
+                raise ModelSetupError("Space could not start the local model runtime. "
+                                      "Check the project environment and docs/WINDOWS_SETUP.md, then restart Space.") from exc
             manager = FoundryLocalManager.instance
             try:
                 cuda = (next((ep for ep in manager.discover_eps() if ep.name == "CUDAExecutionProvider"), None)
@@ -88,7 +96,7 @@ def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
                     else:
                         result = manager.download_and_register_eps(["CUDAExecutionProvider"])
                         if not result.success:
-                            _LOG.warning("CUDA provider registration did not succeed; Foundry will use an available provider.")
+                            _LOG.warning("CUDA provider registration did not succeed; selection will check available providers.")
             except Exception as exc:
                 _LOG.warning("Could not register the optional CUDA provider: %s", exc)
         return manager
@@ -101,21 +109,53 @@ def _model_device() -> str:
     return device
 
 
-def select_model(manager: FoundryLocalManager, model_name: str):
-    """Use the SDK's CPU variant when explicitly requested, preserving auto elsewhere."""
+def select_model(manager: FoundryLocalManager, model_name: str, *, cpu_only=False):
+    """Prefer a registered accelerator; otherwise select this alias's CPU variant.
+
+    Catalog preference and cached GPU weights do not prove EP registration.
+    CPU is built into the standard runtime and is not listed by discover_eps().
+    Never substitute another model alias to make an unavailable model load.
+    """
     device = _model_device()
-    model = manager.catalog.get_model(model_name)
-    if device == "cpu":
-        variants = model.variants
-        cpu = next((variant for variant in variants
-                    if _runtime_details(variant)["device"].upper() == "CPU"), None)
-        if cpu is None:
-            raise RuntimeError(f"No CPU variant is available for {model_name}.")
-        model.select_variant(cpu)
+    try:
+        model = manager.catalog.get_model(model_name)
+        variants = list(getattr(model, "variants", [model]))
+    except Exception as exc:
+        raise ModelSetupError(f"Space could not find the configured model {model_name}. "
+                              "Check the model catalog and follow docs/WINDOWS_SETUP.md.") from exc
+    registered = set()
+    if device == "auto" and not cpu_only:
+        try:
+            registered = {ep.name for ep in manager.discover_eps() if ep.is_registered}
+        except Exception:
+            _LOG.warning("Provider discovery failed; selecting a built-in CPU variant.")
+    compatible = []
+    for variant in variants:
+        details = _runtime_details(variant)
+        cpu = details["device"].upper() == "CPU" and details["execution_provider"] == "CPUExecutionProvider"
+        accelerated = (device == "auto" and not cpu_only
+                       and details["device"].upper() in {"GPU", "NPU"}
+                       and details["execution_provider"] in registered)
+        if cpu or accelerated:
+            compatible.append((not accelerated, variant))
+    if not compatible:
+        kind = "CPU" if device == "cpu" or cpu_only else "compatible CPU or registered GPU/NPU"
+        raise ModelSetupError(f"No {kind} variant is available for {model_name}. "
+                              "Check this model's supported hardware and docs/WINDOWS_SETUP.md. "
+                              "Source documents and the existing index have not been changed.")
+    # Stable sorting retains the SDK's order among compatible accelerators.
+    compatible.sort(key=lambda item: item[0])
+    selected = compatible[0][1]
+    if str(model.id) != str(selected.id):
+        try:
+            model.select_variant(selected)
+        except Exception as exc:
+            raise ModelSetupError("Space could not select a compatible local model variant. "
+                                  "Restart Space and check the Windows setup guide.") from exc
     return model
 
 
-def load_model(manager: FoundryLocalManager, model_name: str, model_type: str = "model", progress_callback=None):
+def load_model(manager: FoundryLocalManager, model_name: str, model_type: str = "model", progress_callback=None, *, _cpu_only=False):
     """Download if needed, load once, and retain a handle for safe idle release.
 
     A model download is rejected before it begins when the catalog's advertised
@@ -126,7 +166,7 @@ def load_model(manager: FoundryLocalManager, model_name: str, model_type: str = 
         with _state_lock:
             _loads_in_progress += 1
         try:
-            model = select_model(manager, model_name)
+            model = select_model(manager, model_name, cpu_only=_cpu_only)
             model_id = str(model.id)
             with _state_lock:
                 existing = _tracked_models.get(model_id)
@@ -145,10 +185,31 @@ def load_model(manager: FoundryLocalManager, model_name: str, model_type: str = 
                         f"{available_mb:,.0f} MB is free. Free disk space or select a cached model; "
                         f"at least {_MIN_FREE_DISK_MB} MB must remain available."
                     )
-                model.download(progress_callback if progress_callback is not None else lambda _pct: None)
+                try:
+                    model.download(progress_callback if progress_callback is not None else lambda _pct: None)
+                except Exception as exc:
+                    raise ModelSetupError(f"Space could not download {model_name}. Check internet access, "
+                                          "free disk space and the Windows setup guide. Your existing index is unchanged.") from exc
             if not _is_loaded(model):
                 ensure_smollm3_template_compat(model)
-                model.load()
+                try:
+                    model.load()
+                except Exception as exc:
+                    # An EP can be registered but unusable (driver/DLL mismatch).
+                    # Retry only this alias's CPU variant; ingestion validates its index identity.
+                    if not _cpu_only and _model_device() == "auto" and details["device"].upper() in {"GPU", "NPU"}:
+                        _LOG.warning("Accelerated model load failed; trying the same model alias on CPU.")
+                        if _is_loaded(model):
+                            try:
+                                model.unload()
+                            except Exception as release_exc:
+                                raise ModelSetupError("Space could not release the failed GPU model. "
+                                                      "Restart Space before trying CPU mode.") from release_exc
+                        # RLock and nested load accounting preserve idle-release safety.
+                        return load_model(manager, model_name, model_type, progress_callback, _cpu_only=True)
+                    raise ModelSetupError(f"Space could not start {model_name} on CPU. Restart Space, "
+                                          "check available memory and follow docs/WINDOWS_SETUP.md. "
+                                          "Your source documents and previous index are unchanged.") from exc
             with _state_lock:
                 _tracked_models[model_id] = model
                 MemoryMonitor.is_offloaded = False

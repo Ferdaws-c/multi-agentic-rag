@@ -120,4 +120,13 @@ That command uses actual local chat/embedding inference and isolated synthetic s
 
 Report **Windows version, CPU, RAM, Python version, commit, command, model IDs and exact error** to Amer/Nouman. Hares records an independent follow-through on his device. Keep private data out of logs and screenshots.
 
+### Cached CUDA embedding fails to load
+
+Use the [embedding-provider fix](WINDOWS_EMBEDDING_FIX.md) on its dedicated review branch.
+Automatic selection now checks actual registered providers and falls back within the same
+model alias to CPU. The CPU launcher default remains available. After changing variants, keep
+the original library files and choose **Refresh index**; an upload can also safely rebuild an
+old/incompatible derived index. A failed rebuild keeps the previous index. Do not install
+WinML alongside the standard SDK or delete your source documents to clear the error.
+
 Package references: [SDK source and variant policy](https://github.com/microsoft/foundry-local/blob/main/sdk/python/README.md), [pinned standard package](https://pypi.org/project/foundry-local-sdk/2.2.1/), [WinML package](https://pypi.org/project/foundry-local-sdk-winml/).

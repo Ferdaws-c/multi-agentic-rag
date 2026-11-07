@@ -18,12 +18,12 @@ import re
 import sqlite3
 import threading
 
-from sdk_utils import init_sdk, load_model, UNIFIED_APP_NAME
+from sdk_utils import init_sdk, load_model, UNIFIED_APP_NAME, ModelSetupError
+from embedding_index import EMBEDDING_MODEL, index_state, identity_matches, read_metadata, write_metadata
 
 BASE_DIR = Path(__file__).parent
 DOCUMENTS_DIR = BASE_DIR / "source_documents"
 DB_FILE = BASE_DIR / "knowledge_base.db"
-EMBEDDING_MODEL = "qwen3-embedding-0.6b"
 SUPPORTED_EXTENSIONS = {".txt", ".pdf", ".docx", ".md", ".csv", ".json"}
 CHUNK_CHARS = 1200
 OVERLAP_CHARS = 160
@@ -391,7 +391,12 @@ def generate_embeddings(chunks: list[dict], embedding_client, batch_size: int = 
         _memory_ping()
         batch = chunks[start:start + batch_size]
         _report(progress_callback, 0.25 + 0.60 * start / len(chunks), f"Indexing passages {start + 1}–{start + len(batch)} of {len(chunks)}…")
-        response = embedding_client.generate_embeddings([chunk["content"] for chunk in batch])
+        try:
+            response = embedding_client.generate_embeddings([chunk["content"] for chunk in batch])
+        except Exception as exc:
+            raise ModelSetupError("The local embedding model could not index these documents. "
+                                  "Restart Space and check the Windows setup guide. "
+                                  "Your previous index has been kept.") from exc
         items = list(response.data)
         if len(items) != len(batch):
             raise ValueError("The embedding model returned an incomplete batch. Your previous index has been kept.")
@@ -525,9 +530,31 @@ def run_ingestion(embedding_client, progress_callback=None, target_file=None, is
                 _report(progress_callback, 1.0, "Document removed from the index.")
                 return {"status": "ok", "total": total, "deleted": deleted, "files": [], "message": "Document removed from the index."}
 
-            _report(progress_callback, 0.05, "Reading documents and preserving their sections…")
-            chunks, files, warnings = _load_documents(DOCUMENTS_DIR, target_file)
+            metadata, indexed_names = index_state(DB_FILE)
+            rebuild = bool(indexed_names and not identity_matches(metadata, embedding_client))
+
+            def require_rebuild_sources():
+                # Do not silently discard index-only documents during a model migration.
+                missing = [name for name in indexed_names if not (Path(DOCUMENTS_DIR) / _filename(name)).is_file()]
+                if missing:
+                    raise ValueError("The embedding variant changed, but some indexed source documents are missing. "
+                                     "Restore their original files before rebuilding. The previous index has been kept.")
+
+            if rebuild:
+                require_rebuild_sources()
+            effective_target = None if rebuild else target_file
+            _report(progress_callback, 0.05, "Rebuilding the complete index for the current embedding variant…"
+                    if rebuild else "Reading documents and preserving their sections…")
+            chunks, files, warnings = _load_documents(DOCUMENTS_DIR, effective_target)
             chunks = generate_embeddings(chunks, embedding_client, progress_callback=progress_callback)
+            dimensions = len(chunks[0]["embedding"])
+            if effective_target and indexed_names and metadata and metadata.get("dimensions") != dimensions:
+                require_rebuild_sources()
+                rebuild, effective_target = True, None
+                _report(progress_callback, 0.05, "Embedding dimensions changed; rebuilding the complete index…")
+                chunks, files, warnings = _load_documents(DOCUMENTS_DIR, None)
+                chunks = generate_embeddings(chunks, embedding_client, progress_callback=progress_callback)
+                dimensions = len(chunks[0]["embedding"])
             # Refuse to publish embeddings for a file that changed during the job.
             for info in files:
                 path = Path(DOCUMENTS_DIR) / info["filename"]
@@ -537,15 +564,21 @@ def run_ingestion(embedding_client, progress_callback=None, target_file=None, is
             with closing(sqlite3.connect(DB_FILE, timeout=30)) as conn:
                 init_database(conn)
                 with conn:
-                    if target_file:
-                        conn.execute("DELETE FROM documents WHERE filename = ?", (target_file,))
+                    conn.execute("BEGIN IMMEDIATE")
+                    current_names = {row[0] for row in conn.execute("SELECT DISTINCT filename FROM documents")}
+                    if read_metadata(conn) != metadata or current_names != indexed_names:
+                        raise ValueError("The search index changed in another process while indexing. "
+                                         "Try again; the newer index has been kept.")
+                    if effective_target:
+                        conn.execute("DELETE FROM documents WHERE filename = ?", (effective_target,))
                     else:
                         conn.execute("DELETE FROM documents")
                     _insert_chunks(conn, chunks)
+                    write_metadata(conn, embedding_client, dimensions)
                 total = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
             _clear_retrieval_cache()
             _report(progress_callback, 1.0, f"Ready. {len(chunks)} passages indexed.")
-            return {"status": "ok", "total": total, "files": files, "warnings": warnings,
+            return {"status": "ok", "total": total, "files": files, "warnings": warnings, "reindexed_all": rebuild,
                     "message": f"Indexed {len(files)} document{'s' if len(files) != 1 else ''} into {len(chunks)} passages."}
     except Exception as exc:
         return {"status": "error", "message": str(exc)}

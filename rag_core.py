@@ -19,14 +19,14 @@ import time
 import unicodedata
 from urllib.parse import urlsplit
 
-from sdk_utils import init_sdk, load_model, UNIFIED_APP_NAME
+from sdk_utils import init_sdk, load_model, UNIFIED_APP_NAME, ModelSetupError
+from embedding_index import EMBEDDING_MODEL, read_metadata, validate_query_metadata
 from model_compat import model_system_messages
 from database_evidence import writer_source_text, check_database_claims, result_vocabulary, check_ranking_answer
 from feature_grounding import unsupported_features, supported_source_absence
 
 BASE_DIR = Path(__file__).parent
 DB_FILE = BASE_DIR / "knowledge_base.db"
-EMBEDDING_MODEL = "qwen3-embedding-0.6b"
 REFUSAL = "I couldn't find enough information in your documents to answer that. Try a more specific question or add a relevant document."
 
 _STOP = set("a an the is are was were be been being do does did can could would should will may might must i me my you your we our us they them their he him his she her it its this that these those what which who whom where when how why much many long please tell explain give about of for to from in on at by with and or if as than then also have has had use using used get find document documents file files information question answer according says say length duration period".split())
@@ -113,6 +113,8 @@ def _read_rows(document_filter=None) -> list[dict]:
     selected = {document_filter} if isinstance(document_filter, str) else set(document_filter or [])
     with closing(sqlite3.connect(DB_FILE.resolve().as_uri() + "?mode=ro", uri=True)) as conn, conn:
         conn.row_factory = sqlite3.Row
+        conn.execute("BEGIN")
+        metadata = read_metadata(conn)
         columns = {r[1] for r in conn.execute("PRAGMA table_info(documents)")}
         if not {"id", "filename", "content", "embedding"}.issubset(columns):
             return []
@@ -122,7 +124,7 @@ def _read_rows(document_filter=None) -> list[dict]:
         if selected:
             query += " WHERE filename IN (" + ",".join("?" for _ in selected) + ")"
             params = sorted(selected)
-        return [dict(row) for row in conn.execute(query, params)]
+        return [dict(row, _index_metadata=metadata) for row in conn.execute(query, params)]
 
 
 def _passages(row: dict) -> list[dict]:
@@ -378,9 +380,15 @@ def get_top_chunks(query: str, _embedding_client, top_k: int = 5, document_filte
         weights = {term: weight * (3 if term in focus else 1) for term, weight in weights.items()}
     query_vector = None
     if _embedding_client is not None:
-        response = _embedding_client.generate_embeddings([query])
+        validate_query_metadata(rows[0].get("_index_metadata"), _embedding_client)
+        try:
+            response = _embedding_client.generate_embeddings([query])
+        except Exception as exc:
+            raise ModelSetupError("The local embedding model could not search these documents. "
+                                  "Restart Space and check the Windows setup guide.") from exc
         if response.data:
             query_vector = response.data[0].embedding
+            validate_query_metadata(rows[0].get("_index_metadata"), _embedding_client, len(query_vector))
     ranked = []
     for passage in candidates:
         try:

@@ -1,0 +1,61 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.14",
+  "packages": {
+    "foundry-local-sdk": "2.2.1",
+    "onnxruntime": "1.31.0",
+    "onnxruntime-genai-core": "0.18.0"
+  },
+  "providers": [
+    {
+      "name": "CUDAExecutionProvider",
+      "is_registered": false
+    },
+    {
+      "name": "WebGpuExecutionProvider",
+      "is_registered": false
+    }
+  ],
+  "default_model": {
+    "id": "qwen3-embedding-0.6b-cuda-gpu:1",
+    "alias": "qwen3-embedding-0.6b",
+    "name": "qwen3-embedding-0.6b-cuda-gpu",
+    "version": 1,
+    "task": "embeddings",
+    "runtime": {
+      "device": "GPU",
+      "provider": "CUDAExecutionProvider"
+    },
+    "cached": true
+  },
+  "variants": [
+    {
+      "id": "qwen3-embedding-0.6b-cuda-gpu:1",
+      "alias": "qwen3-embedding-0.6b",
+      "name": "qwen3-embedding-0.6b-cuda-gpu",
+      "version": 1,
+      "task": "embeddings",
+      "runtime": {
+        "device": "GPU",
+        "provider": "CUDAExecutionProvider"
+      },
+      "cached": true
+    },
+    {
+      "id": "qwen3-embedding-0.6b-generic-cpu:1",
+      "alias": "qwen3-embedding-0.6b",
+      "name": "qwen3-embedding-0.6b-generic-cpu",
+      "version": 1,
+      "task": "embeddings",
+      "runtime": {
+        "device": "CPU",
+        "provider": "CPUExecutionProvider"
+      },
+      "cached": true
+    }
+  ],
+  "onnxruntime_python_providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ]
+}

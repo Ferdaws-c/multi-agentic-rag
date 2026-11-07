@@ -298,7 +298,7 @@ def main(argv=None):
         "implementation_sha256": {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
                                   for name in ("agentic_evaluation.py", "agent_roles.py", "agent_sql_validation.py", "research_workflow.py",
                                                "space_mcp.py", "source_connections.py", "web_sources.py", "rag_core.py",
-                                               "model_compat.py", "sdk_utils.py")},
+                                               "model_compat.py", "sdk_utils.py", "embedding_index.py")},
         "answer_mode": args.answer_mode, "max_rounds": args.max_rounds, "time_budget_seconds": args.time_budget,
         "inference_backend": "Actual native local SDK; cached models only", "scripted_agent_responses": False,
         "corpus": {"document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",

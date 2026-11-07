@@ -12,6 +12,7 @@ from pathlib import Path
 import platform
 import sys
 import tempfile
+import traceback
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,7 +85,7 @@ def main():
     report = {"platform": platform.platform(), "python": platform.python_version(),
               "model_responses_mocked": False, "user_data_modified": False,
               "implementation_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                  for name in ("ingest.py", "rag_core.py", "sdk_utils.py", "space_mcp.py", "source_connections.py")}}
+                  for name in ("ingest.py", "rag_core.py", "sdk_utils.py", "embedding_index.py", "space_mcp.py", "source_connections.py")}}
     model = None
     try:
         manager = init_sdk()
@@ -124,6 +125,7 @@ def main():
         report["status"] = "Pass"
         code = 0
     except Exception as exc:
+        traceback.print_exc()
         report.update(status="Fail", error=f"{type(exc).__name__}: {exc}")
         code = 1
     finally:
