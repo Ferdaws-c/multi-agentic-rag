@@ -82,11 +82,11 @@ CASES = (
 
 def _cached_models(model_name: str):
     """Precheck all caches before loading; this function never calls download()."""
-    from sdk_utils import init_sdk
+    from sdk_utils import init_sdk, select_model
 
     manager = init_sdk()
-    models = {"chat": manager.catalog.get_model(model_name),
-              "embedding": manager.catalog.get_model(rag_core.EMBEDDING_MODEL)}
+    models = {"chat": select_model(manager, model_name),
+              "embedding": select_model(manager, rag_core.EMBEDDING_MODEL)}
     missing = [model_name if key == "chat" else rag_core.EMBEDDING_MODEL
                for key, model in models.items() if not model.is_cached]
     if missing:

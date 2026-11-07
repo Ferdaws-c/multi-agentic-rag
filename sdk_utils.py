@@ -80,7 +80,8 @@ def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
             FoundryLocalManager.initialize(config)
             manager = FoundryLocalManager.instance
             try:
-                cuda = next((ep for ep in manager.discover_eps() if ep.name == "CUDAExecutionProvider"), None)
+                cuda = (next((ep for ep in manager.discover_eps() if ep.name == "CUDAExecutionProvider"), None)
+                        if _model_device() != "cpu" else None)
                 if cuda is not None and not cuda.is_registered:
                     if _free_disk_mb(manager) <= _MIN_FREE_DISK_MB:
                         _LOG.warning("Skipping CUDA provider download: less than %s MB free disk space.", _MIN_FREE_DISK_MB)
@@ -91,6 +92,27 @@ def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
             except Exception as exc:
                 _LOG.warning("Could not register the optional CUDA provider: %s", exc)
         return manager
+
+
+def _model_device() -> str:
+    device = os.environ.get("RAG_MODEL_DEVICE", "auto").strip().lower()
+    if device not in {"auto", "cpu"}:
+        raise ValueError("RAG_MODEL_DEVICE must be 'auto' or 'cpu'.")
+    return device
+
+
+def select_model(manager: FoundryLocalManager, model_name: str):
+    """Use the SDK's CPU variant when explicitly requested, preserving auto elsewhere."""
+    device = _model_device()
+    model = manager.catalog.get_model(model_name)
+    if device == "cpu":
+        variants = model.variants
+        cpu = next((variant for variant in variants
+                    if _runtime_details(variant)["device"].upper() == "CPU"), None)
+        if cpu is None:
+            raise RuntimeError(f"No CPU variant is available for {model_name}.")
+        model.select_variant(cpu)
+    return model
 
 
 def load_model(manager: FoundryLocalManager, model_name: str, model_type: str = "model", progress_callback=None):
@@ -104,7 +126,7 @@ def load_model(manager: FoundryLocalManager, model_name: str, model_type: str = 
         with _state_lock:
             _loads_in_progress += 1
         try:
-            model = manager.catalog.get_model(model_name)
+            model = select_model(manager, model_name)
             model_id = str(model.id)
             with _state_lock:
                 existing = _tracked_models.get(model_id)
