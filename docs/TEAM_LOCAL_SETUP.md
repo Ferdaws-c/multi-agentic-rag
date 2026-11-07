@@ -4,7 +4,7 @@ Our project is **Multi-Agentic RAG**. The local app is called **Space**.
 AI roles plan, research documents / SQLite / saved web pages, check evidence and write an answer through controlled MCP tools.
 
 **Windows is the primary project platform.** Use the current [Windows setup and PowerShell launcher](WINDOWS_SETUP.md).
-The Windows guide supersedes the provisional Windows commands below; the Mac section is retained.
+The Windows guide includes the full troubleshooting steps; the Mac section is retained here.
 
 ## 1. Before starting
 
@@ -33,8 +33,10 @@ Already cloned? Open a terminal **inside your existing `multi-agentic-rag` folde
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-windows.lock.txt
 .\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe scripts/check_environment.py
+$env:RAG_MODEL_DEVICE = 'cpu'
 .\.venv\Scripts\python.exe ingest.py
 ```
 
@@ -47,7 +49,7 @@ python3.12 -m venv .venv
 .venv/bin/python ingest.py
 ```
 
-`ingest.py` downloads the embedding model if needed and builds a local index from the sample documents. Wait for it to finish. These steps do not need a cloud API key or a separate Foundry CLI. The lock file records the Mac environment; do not treat it as a verified Windows lock. Do not upgrade pinned packages to hide installation failures: send the error to Amer and Nouman.
+`ingest.py` downloads the embedding model if needed and builds a local index from the sample documents. Wait for it to finish. These steps do not need a cloud API key or a separate Foundry CLI. Each platform has its own lock file. Install only the standard Foundry SDK 2.2.1; never combine it with WinML. Do not upgrade pinned packages to hide installation failures: send the error to Amer and Nouman.
 
 ## 4. Start the app
 
@@ -56,8 +58,7 @@ Run from the project folder.
 **Windows:**
 
 ```powershell
-$env:RAG_CHAT_MODEL = 'qwen2.5-1.5b'
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address=127.0.0.1 --server.port=8501 --browser.gatherUsageStats=false
+.\start.ps1
 ```
 
 **Mac:**
@@ -109,4 +110,4 @@ Mac:
 
 Record results separately from real-model checks and Hares's independent manual QA. Push changes to your own branch, open a PR and wait for Amer's latest-commit confirmation; his work also needs peer review. Ferdaws records final acceptance.
 
-Setup references: repository [LOCAL_SETUP.md](../LOCAL_SETUP.md), [SDK documentation](https://github.com/microsoft/foundry-local/blob/main/sdk_v2/python/README.md). This guide follows the pinned project SDK; newer upstream examples can use different packages.
+Setup references: [Windows guide](WINDOWS_SETUP.md), repository [LOCAL_SETUP.md](../LOCAL_SETUP.md), [SDK documentation](https://github.com/microsoft/foundry-local/blob/main/sdk/python/README.md). This guide follows the pinned project SDK; newer upstream examples can use different packages.
