@@ -27,6 +27,8 @@ _lifecycle_lock = threading.RLock()
 _tracked_models: dict[str, Any] = {}
 _loads_in_progress = 0
 _last_unload: dict[str, Any] = {}
+_dll_directory_handles: dict[str, Any] = {}
+_provider_manager = None
 
 
 class ModelSetupError(RuntimeError):
@@ -69,12 +71,33 @@ def _runtime_details(model) -> dict[str, str]:
     }
 
 
-def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
+def _prepare_windows_cuda(manager):
+    """Expose CUDA dependencies to both native Windows loaders for this process."""
+    if os.name != 'nt' or not hasattr(os, 'add_dll_directory'):
+        return
+    config = getattr(manager, 'config', None)
+    app_root = Path(getattr(config, 'app_data_dir', None) or
+                    Path.home() / f'.{getattr(config, "app_name", None) or UNIFIED_APP_NAME}')
+    directories = [app_root / 'ep' / 'cuda-ep']
+    for variable in ('CUDA_PATH', 'CUDNN_PATH'):
+        if os.environ.get(variable):
+            directories.append(Path(os.environ[variable]) / 'bin')
+    directories.extend(Path(value) for value in os.environ.get('RAG_CUDA_DLL_DIRS', '').split(os.pathsep) if value)
+    for directory in directories:
+        if directory.is_dir() and not directory.is_symlink():
+            path = str(directory.resolve())
+            if path not in _dll_directory_handles:
+                _dll_directory_handles[path] = os.add_dll_directory(path)
+                os.environ['PATH'] = path + os.pathsep + os.environ.get('PATH', '')
+
+
+def init_sdk(app_name: str = UNIFIED_APP_NAME, *, register_providers=True) -> FoundryLocalManager:
     """Initialize Foundry once and attempt optional CUDA registration.
 
     Registration is limited to a CUDA provider that Foundry actually discovers.
     CPU-only platforms do not emit a misleading acceleration warning.
     """
+    global _provider_manager
     with _lifecycle_lock:
         manager = FoundryLocalManager.instance
         if manager is None:
@@ -87,6 +110,8 @@ def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
                 raise ModelSetupError("Space could not start the local model runtime. "
                                       "Check the project environment and docs/WINDOWS_SETUP.md, then restart Space.") from exc
             manager = FoundryLocalManager.instance
+        if register_providers and _model_device() != 'cpu' and _provider_manager is not manager:
+            _prepare_windows_cuda(manager)
             try:
                 cuda = (next((ep for ep in manager.discover_eps() if ep.name == "CUDAExecutionProvider"), None)
                         if _model_device() != "cpu" else None)
@@ -99,13 +124,14 @@ def init_sdk(app_name: str = UNIFIED_APP_NAME) -> FoundryLocalManager:
                             _LOG.warning("CUDA provider registration did not succeed; selection will check available providers.")
             except Exception as exc:
                 _LOG.warning("Could not register the optional CUDA provider: %s", exc)
+            _provider_manager = manager
         return manager
 
 
 def _model_device() -> str:
     device = os.environ.get("RAG_MODEL_DEVICE", "auto").strip().lower()
-    if device not in {"auto", "cpu"}:
-        raise ValueError("RAG_MODEL_DEVICE must be 'auto' or 'cpu'.")
+    if device not in {"auto", "cpu", "gpu"}:
+        raise ValueError("RAG_MODEL_DEVICE must be 'auto', 'cpu' or 'gpu'.")
     return device
 
 
@@ -124,7 +150,7 @@ def select_model(manager: FoundryLocalManager, model_name: str, *, cpu_only=Fals
         raise ModelSetupError(f"Space could not find the configured model {model_name}. "
                               "Check the model catalog and follow docs/WINDOWS_SETUP.md.") from exc
     registered = set()
-    if device == "auto" and not cpu_only:
+    if device in {'auto', 'gpu'} and not cpu_only:
         try:
             registered = {ep.name for ep in manager.discover_eps() if ep.is_registered}
         except Exception:
@@ -132,14 +158,15 @@ def select_model(manager: FoundryLocalManager, model_name: str, *, cpu_only=Fals
     compatible = []
     for variant in variants:
         details = _runtime_details(variant)
-        cpu = details["device"].upper() == "CPU" and details["execution_provider"] == "CPUExecutionProvider"
-        accelerated = (device == "auto" and not cpu_only
-                       and details["device"].upper() in {"GPU", "NPU"}
+        cpu = ((device != 'gpu' or cpu_only) and details["device"].upper() == "CPU"
+               and details["execution_provider"] == "CPUExecutionProvider")
+        accelerated = (device in {'auto', 'gpu'} and not cpu_only
+                       and details["device"].upper() in ({"GPU"} if device == 'gpu' else {"GPU", "NPU"})
                        and details["execution_provider"] in registered)
         if cpu or accelerated:
             compatible.append((not accelerated, variant))
     if not compatible:
-        kind = "CPU" if device == "cpu" or cpu_only else "compatible CPU or registered GPU/NPU"
+        kind = "CPU" if device == "cpu" or cpu_only else 'registered GPU' if device == 'gpu' else "compatible CPU or registered GPU/NPU"
         raise ModelSetupError(f"No {kind} variant is available for {model_name}. "
                               "Check this model's supported hardware and docs/WINDOWS_SETUP.md. "
                               "Source documents and the existing index have not been changed.")
@@ -207,7 +234,8 @@ def load_model(manager: FoundryLocalManager, model_name: str, model_type: str = 
                                                       "Restart Space before trying CPU mode.") from release_exc
                         # RLock and nested load accounting preserve idle-release safety.
                         return load_model(manager, model_name, model_type, progress_callback, _cpu_only=True)
-                    raise ModelSetupError(f"Space could not start {model_name} on CPU. Restart Space, "
+                    target = 'GPU' if _model_device() == 'gpu' else 'CPU'
+                    raise ModelSetupError(f"Space could not start {model_name} on {target}. Restart Space, "
                                           "check available memory and follow docs/WINDOWS_SETUP.md. "
                                           "Your source documents and previous index are unchanged.") from exc
             with _state_lock:

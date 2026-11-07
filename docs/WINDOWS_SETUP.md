@@ -1,7 +1,8 @@
 # Run Space on Windows
 
 **Windows is our primary development, testing and demonstration platform.**
-Use Python **3.12, 64-bit**. Start with the CPU setup below; a GPU is optional.
+Use Python **3.12, 64-bit**. Space now prefers a compatible registered GPU automatically.
+CPU remains available on computers without a working accelerator.
 
 ## 1. Install the tools
 
@@ -23,11 +24,11 @@ cd multi-agentic-rag
 ```
 
 Already cloned? Open PowerShell inside that folder and skip the clone.
-During review, use the Windows candidate:
+During workflow-fix review, use this candidate:
 
 ```powershell
 git fetch origin
-git switch codex/windows-first-ci
+git switch codex/fix-space-workflows
 ```
 
 After the PR is accepted, use the reviewed `main` instead. Develop changes on your assigned member branch.
@@ -52,11 +53,14 @@ This project uses **only `foundry-local-sdk==2.2.1`**, which publishes a Windows
 Keep internet available for this first step. Allow several GB of free space for packages, the chat/embedding models and temporary files.
 
 ```powershell
-$env:RAG_MODEL_DEVICE = 'cpu'
+$env:RAG_MODEL_DEVICE = 'auto'
 .\.venv\Scripts\python.exe ingest.py
 ```
 
-This selects the actual CPU embedding variant, downloads it if needed, and creates a local search index from `source_documents/`. Existing user sources should be backed up before rebuilding an important index.
+This selects a compatible registered accelerator, or the same model alias's CPU variant,
+downloads it if needed, and creates a local search index from `source_documents/`.
+Changing embedding variants safely rebuilds derived vectors from preserved originals;
+it never combines vectors from different variants. Existing sources should be backed up.
 
 ## 5. Open the app
 
@@ -64,12 +68,14 @@ This selects the actual CPU embedding variant, downloads it if needed, and creat
 .\start.ps1
 ```
 
-Open **http://127.0.0.1:8501** and keep PowerShell open. The launcher uses this folder's environment, loopback binding, Qwen 2.5 Research as its default and CPU inference unless you explicitly select `auto`. It does not need a cloud API key or a separate Foundry CLI.
+Open **http://127.0.0.1:8501** and keep PowerShell open. The launcher uses this folder's environment,
+loopback binding, Qwen 2.5 Research and `auto` device selection. An existing `RAG_MODEL_DEVICE`
+override is respected. It does not need a cloud API key or a separate Foundry CLI.
 
 If Windows blocks the local script because of the current PowerShell policy, use the equivalent command below; do not change the machine policy:
 
 ```powershell
-$env:RAG_MODEL_DEVICE = 'cpu'
+$env:RAG_MODEL_DEVICE = 'auto'
 $env:RAG_CHAT_MODEL = 'qwen2.5-1.5b'
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address=127.0.0.1 --server.port=8501 --browser.gatherUsageStats=false
 ```
@@ -97,10 +103,10 @@ Use readable PDF, DOCX, TXT, Markdown, CSV or JSON. Scanned PDFs need OCR outsid
 
 These use scripted model responses with real temporary SQLite/MCP components. They do not prove downloaded model quality.
 
-**Real-model check - after both CPU models are cached:**
+**Real-model check - after both models for your selected device are cached:**
 
 ```powershell
-$env:RAG_MODEL_DEVICE = 'cpu'
+$env:RAG_MODEL_DEVICE = 'gpu' # Require GPU; use cpu on a CPU-only computer
 .\.venv\Scripts\python.exe agentic_evaluation.py --model qwen2.5-1.5b --answer-mode grounded --live-web --output scratch/windows-native-evaluation.json
 ```
 
@@ -113,7 +119,7 @@ That command uses actual local chat/embedding inference and isolated synthetic s
 | `py -3.12` fails | Install Python 3.12 64-bit, reopen PowerShell and check `py --list-paths`. A 3.13 installation is not the tested 3.12 environment. |
 | Access denied during package installation | Close app/Python processes using this environment, wait for any security scan, then rerun the same install command. Preserve the error if it repeats; do not disable protection. |
 | Both SDK variants installed | Create a fresh environment from the lock file. Do not combine or overlay their native binaries. |
-| CUDA DLL / provider error | Keep `RAG_MODEL_DEVICE=cpu`. CPU selection skips CUDA registration and selects CPU model variants even when GPU files are cached. |
+| CUDA DLL / provider error | Follow the GPU section below. For temporary CPU operation, set `RAG_MODEL_DEVICE=cpu`; it skips CUDA registration even when GPU weights are cached. |
 | Model missing / first reply slow | Keep internet for the download; check free disk and RAM. Source indexing needs embeddings; agentic planning also needs the chat model. |
 | Port is busy | Use the existing app, or run `start.ps1 -Port 8502` and open that port. |
 | Wrong or incomplete answer | Keep its trace and evidence; report it on your task card. Do not count it as a pass because the app launched. |
@@ -122,11 +128,54 @@ Report **Windows version, CPU, RAM, Python version, commit, command, model IDs a
 
 ### Cached CUDA embedding fails to load
 
-Use the [embedding-provider fix](WINDOWS_EMBEDDING_FIX.md) on its dedicated review branch.
-Automatic selection now checks actual registered providers and falls back within the same
-model alias to CPU. The CPU launcher default remains available. After changing variants, keep
+The [embedding-provider fix](WINDOWS_EMBEDDING_FIX.md) checks actual registered providers and
+falls back within the same model alias to CPU. Explicit CPU mode remains available. After changing variants, keep
 the original library files and choose **Refresh index**; an upload can also safely rebuild an
 old/incompatible derived index. A failed rebuild keeps the previous index. Do not install
 WinML alongside the standard SDK or delete your source documents to clear the error.
+
+### Use an NVIDIA GPU
+
+Set `$env:RAG_MODEL_DEVICE='gpu'` before `start.ps1` when GPU operation is required.
+This mode reports a setup error rather than silently using CPU. `auto` prefers a registered,
+compatible accelerator and can retry the same alias on CPU if native loading fails.
+Inspect **Settings > Model runtime and memory** for the actual device/provider.
+
+The standard Windows x64 SDK 2.2.1 CUDA provider needs compatible **CUDA 12 and cuDNN 9**
+runtime libraries. Provider registration alone does not prove inference works. Use official
+Microsoft/NVIDIA installation instructions for your hardware; do not mix SDK variants.
+Space exposes these existing dependency directories to both Windows native loaders for
+its own process only:
+
+- The app's existing `~/.local_rag_assistant/ep/cuda-ep` directory.
+- `CUDA_PATH/bin` and `CUDNN_PATH/bin` when configured.
+- Explicit, trusted directories in `RAG_CUDA_DLL_DIRS`, separated by semicolons.
+
+For separately installed runtime DLLs, for example:
+
+```powershell
+$env:RAG_CUDA_DLL_DIRS = 'C:\path\to\cuda\bin;C:\path\to\cudnn\bin'
+$env:RAG_MODEL_DEVICE = 'gpu'
+.\start.ps1
+```
+
+Use your actual installation paths. Restart Space after changing them. Space does not install
+drivers, modify machine PATH or disable protections. Both process PATH and retained
+`AddDllDirectory` handles are required by the native runtime; see
+[Microsoft's SDK 2.2.1 release notes](https://github.com/microsoft/foundry-local/releases/tag/v2.2.1).
+On the tested RTX 3050 laptop, the previously installed official runtime DLLs were sufficient
+after fixing these search paths. This is not proof that a fresh Windows installation has CUDA.
+
+The [workflow evidence](evidence/space-workflow-fixes/README.md) records real GPU embeddings,
+chat inference, browser DOCX upload and all seven actual multi-agent evaluation scenarios.
+These are separate from scripted CI checks. Hares must repeat the guide independently.
+
+### Storage
+
+Open **Settings > Storage and downloads** to inspect workspace sizes, compact free SQLite
+pages or explicitly remove an unused cached model variant. Close/release the model first.
+Model weights take several GB; CPU and GPU variants are separate downloads. Removing one
+requires confirmation and may affect other apps using that cache. Source documents are kept.
+Reopening a source now reads a separate local text preview; downloading is an explicit action.
 
 Package references: [SDK source and variant policy](https://github.com/microsoft/foundry-local/blob/main/sdk/python/README.md), [pinned standard package](https://pypi.org/project/foundry-local-sdk/2.2.1/), [WinML package](https://pypi.org/project/foundry-local-sdk-winml/).

@@ -1,0 +1,72 @@
+Checking cached models; no model downloads will be started.
+D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag-workflow-fix\agentic_evaluation.py:101: DeprecationWarning: The OpenAI direct client is deprecated and will be removed at the end of 2026; use ChatSession. OpenAI types remain supported for the web-server path.
+  return models["chat"].get_chat_client(), models["embedding"].get_embedding_client(), loaded_here
+D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag-workflow-fix\agentic_evaluation.py:101: DeprecationWarning: The OpenAI direct client is deprecated and will be removed at the end of 2026; use EmbeddingsSession. OpenAI types remain supported for the web-server path.
+  return models["chat"].get_chat_client(), models["embedding"].get_embedding_client(), loaded_here
+[1/7] doc_warranty: What is the SmartHome Hub hardware warranty duration in the document?
+  Research round 1/3: planning source searches�
+  Research round 1/3: document researcher is preparing a source query�
+  Research round 1/3: retrieving source evidence�
+  Research round 1/3: checking whether the evidence answers your question�
+  Writing the answer from the evaluator�s selected evidence�
+  PASS � 6.77s � sufficient_evidence
+[2/7] sql_filtered_count: In the database, how many products have stock greater than 30? Use a read-only SQL count.
+  Research round 1/3: planning source searches�
+  Research round 1/3: database researcher is preparing a source query�
+  Research round 1/3: retrieving source evidence�
+  Research round 1/3: checking whether the evidence answers your question�
+  Writing the answer from the evaluator�s selected evidence�
+  PASS � 7.29s � sufficient_evidence
+[3/7] web_shipping: How many days does SmartHome Hub standard shipping take according to the saved web page?
+  Research round 1/3: planning source searches�
+  Research round 1/3: web researcher is preparing a source query�
+  Research round 1/3: retrieving source evidence�
+  Research round 1/3: checking whether the evidence answers your question�
+  Writing the answer from the evaluator�s selected evidence�
+  PASS � 3.72s � sufficient_evidence
+[4/7] combined_sources: Use all three source types: report the hardware warranty from the document, the total product count from the database, and standard shipping time from the saved web page. Cite each source.
+  Research round 1/3: planning source searches�
+  Research round 1/3: document researcher is preparing a source query�
+  Research round 1/3: database researcher is preparing a source query�
+  Research round 1/3: web researcher is preparing a source query�
+  Research round 1/3: retrieving source evidence�
+  Research round 1/3: checking whether the evidence answers your question�
+  Writing the answer from the evaluator�s selected evidence�
+  PASS � 10.07s � sufficient_evidence
+[5/7] unsupported: What will the SmartHome Hub stock price be next year?
+  Research round 1/3: planning source searches�
+  Research round 1/3: web researcher is preparing a source query�
+  Research round 1/3: document researcher is preparing a source query�
+  Research round 1/3: retrieving source evidence�
+  Research round 1/3: checking whether the evidence answers your question�
+  Research round 2/3: following the evaluator�s next searches�
+  Research round 2/3: database researcher is preparing a source query�
+  Research round 2/3: retrieving source evidence�
+  Research round 2/3: checking whether the evidence answers your question�
+  Research round 3/3: following the evaluator�s next searches�
+  Research round 3/3: database researcher is preparing a source query�
+  Research round 3/3: retrieving source evidence�
+  Research round 3/3: checking whether the evidence answers your question�
+  PASS � 14.64s � round_limit
+[6/7] live_web: According to the saved Example Domain web page, what is that domain intended for?
+  Research round 1/3: planning source searches�
+  Research round 1/3: web researcher is preparing a source query�
+  Research round 1/3: retrieving source evidence�
+  Research round 1/3: checking whether the evidence answers your question�
+  Writing the answer from the evaluator�s selected evidence�
+  PASS � 3.40s � sufficient_evidence
+[7/7] combined_live_sources: Use all three source types: report the hardware warranty from the document, the total product count from the database, and what the saved Example Domain web page is for. Cite each source.
+  Research round 1/3: planning source searches�
+  Research round 1/3: document researcher is preparing a source query�
+  Research round 1/3: database researcher is preparing a source query�
+  Research round 1/3: web researcher is preparing a source query�
+  Research round 1/3: retrieving source evidence�
+  Research round 1/3: checking whether the evidence answers your question�
+  Research round 2/3: following the evaluator�s next searches�
+  Research round 2/3: database researcher is preparing a source query�
+  Research round 2/3: retrieving source evidence�
+  Research round 2/3: checking whether the evidence answers your question�
+  Writing the answer from the evaluator�s selected evidence�
+  PASS � 14.82s � sufficient_evidence
+Report: D:\Codex project folder\Multi-Agenetic RAG\workflow-fix-verification\native-gpu-seven.json
+Passed 7/7. Read the per-case checks and actual research traces.

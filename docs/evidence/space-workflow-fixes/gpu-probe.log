@@ -1,0 +1,3 @@
+D:\Codex project folder\Multi-Agenetic RAG\workflow-fix-verification\probe_gpu.py:28: DeprecationWarning: The OpenAI direct client is deprecated and will be removed at the end of 2026; use EmbeddingsSession. OpenAI types remain supported for the web-server path.
+  response = model.get_embedding_client().generate_embeddings(['Synthetic GPU verification'])
+Invalid handle. Cannot load symbol cudnnCreate

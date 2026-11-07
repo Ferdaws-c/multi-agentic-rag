@@ -1,0 +1,68 @@
+2026-11-07 20:13:53.816 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:13:56.111 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:13:56.985 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:13:57.428 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:13:58.070 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:13:59.353 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:00.190 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:00.722 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:01.640 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:02.365 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:03.502 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:03.965 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:04.823 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:05.473 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:06.229 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:06.660 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:07.115 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:07.716 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:08.228 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:09.251 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:10.123 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:11.056 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:11.501 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:12.268 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:12.744 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:13.501 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:14.829 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:15.606 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:16.576 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:17.618 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:18.223 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:18.654 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:19.363 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:20.215 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:21.266 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 20:14:21.910 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Provider discovery failed; selecting a built-in CPU variant.
+======================================================================
+FAIL: test_conversation_rename_and_confirmed_delete_preserve_other_data (tests.test_app.AppTests.test_conversation_rename_and_confirmed_delete_preserve_other_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag-workflow-fix\tests\test_app.py", line 166, in test_conversation_rename_and_confirmed_delete_preserve_other_data
+    self.assertEqual(next(s for s in chat_history.get_all_sessions() if s['id']==selected)['name'],'Renamed conversation')
+AssertionError: 'Synthetic conversation' != 'Renamed conversation'
+- Synthetic conversation
++ Renamed conversation
+
+
+======================================================================
+FAIL: test_library_rename_form_updates_index_and_selected_scope (tests.test_app.AppTests.test_library_rename_form_updates_index_and_selected_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag-workflow-fix\tests\test_app.py", line 150, in test_library_rename_form_updates_index_and_selected_scope
+    self.assertTrue((self.documents/'Renamed.txt').is_file())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_library_ui_is_native_html_rather_than_literal_markup_code (tests.test_app.AppTests.test_library_ui_is_native_html_rather_than_literal_markup_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Codex project folder\Multi-Agenetic RAG\Cloned\multi-agentic-rag-workflow-fix\tests\test_app.py", line 211, in test_library_ui_is_native_html_rather_than_literal_markup_code
+    self.assertFalse(self.knowledge_db.exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 54 tests in 29.476s
+
+FAILED (failures=3)

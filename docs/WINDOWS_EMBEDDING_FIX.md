@@ -1,5 +1,9 @@
 # Windows embedding provider fix
 
+Follow-up: [Space workflow fixes](SPACE_WORKFLOW_FIXES.md) add working Windows GPU dependency
+search paths, auto startup and actual GPU/browser evidence. The original diagnosis and test
+limitations below describe the earlier PR #3 run and remain preserved.
+
 WBS 4.2 / 4.3 / 4.5 / 5.2. Branch: `codex/fix-windows-embedding-provider`.
 This follows the Windows-first candidate in PR #2. Amer reviews integration; Nouman reviews
 runtime/index safety; Hares independently checks the actual UI. Ferdaws approves delivery.

@@ -84,6 +84,9 @@ class AppTests(unittest.TestCase):
         self.assertEqual([item.message for item in app.exception], [])
         self.assertEqual([item.value for item in app.error], [])
 
+    def ui_values(self, tree):
+        return [element.value for element in tree.markdown] + [element.proto.body for element in tree.get('html')]
+
     def document(self, filename="warranty.txt", text=None, section="Hardware warranty"):
         text = text or "Hardware warranty\nAll hardware units are covered by a 3-year limited hardware warranty from the original date of purchase."
         source = self.documents / filename
@@ -127,7 +130,7 @@ class AppTests(unittest.TestCase):
         self.assert_clean(app)
         self.assertFalse(app.chat_input[0].disabled)
         self.assertTrue(app.chat_input[0].proto.accept_file)
-        self.assertTrue(any("What would you like to explore?" in element.value for element in app.markdown))
+        self.assertTrue(any("What would you like to explore?" in value for value in self.ui_values(app)))
         self.assertFalse(app.get("dialog"))
         app.button(key="nav_library").click().run()
         self.assert_clean(app)
@@ -136,6 +139,78 @@ class AppTests(unittest.TestCase):
         self.loader.assert_not_called()
         self.initialize.assert_not_called()
         self.assertFalse(self.knowledge_db.exists())
+
+    def test_library_rename_form_updates_index_and_selected_scope(self):
+        source=self.document()
+        app=self.app()
+        self.chat_settings(app).selectbox(key='source_scope').set_value(source.name).run()
+        app.button(key='nav_library').click().run()
+        app.button(key='manage_0').click().run()
+        app.text_input(key=f'document_name_{source.name}').set_value('Renamed.txt')
+        next(button for button in app.button if button.label=='Rename document').click().run()
+        self.assert_clean(app)
+        self.assertTrue((self.documents/'Renamed.txt').is_file())
+        self.assertEqual(app.session_state['selected_document_scope'],'Renamed.txt')
+        with closing(sqlite3.connect(self.knowledge_db)) as connection:
+            self.assertEqual(connection.execute('SELECT DISTINCT filename FROM documents').fetchall(),[('Renamed.txt',)])
+        self.loader.assert_not_called()
+
+
+    def test_conversation_rename_and_confirmed_delete_preserve_other_data(self):
+        source=self.document()
+        selected=chat_history.create_session('fixture')
+        other=chat_history.create_session('fixture')
+        chat_history.add_message(selected,'user','Synthetic conversation')
+        app=self.app()
+        app.button(key=f'manage_chat_{selected}').click().run()
+        app.text_input(key=f'conversation_name_{selected}').set_value('Renamed conversation')
+        next(button for button in app.button if button.label=='Save name').click().run()
+        self.assert_clean(app)
+        self.assertEqual(next(s for s in chat_history.get_all_sessions() if s['id']==selected)['name'],'Renamed conversation')
+        app.button(key=f'manage_chat_{selected}').click().run()
+        self.assertTrue(app.button(key=f'delete_chat_{selected}').disabled)
+        app.checkbox(key=f'confirm_delete_chat_{selected}').set_value(True).run()
+        app.button(key=f'delete_chat_{selected}').click().run()
+        self.assert_clean(app)
+        self.assertFalse(chat_history.session_exists(selected))
+        self.assertTrue(chat_history.session_exists(other))
+        self.assertTrue(source.exists())
+
+    def test_source_reader_route_needs_no_model_or_automatic_file_download(self):
+        source=self.document()
+        app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=20)
+        app.query_params['source']=source.name
+        app.run()
+        self.assert_clean(app)
+        self.assertIn('3-year',app.text_area[0].value)
+        self.assertEqual(len(app.get('download_button')),1)
+        self.initialize.assert_not_called()
+        self.loader.assert_not_called()
+        self.monitor.start.assert_not_called()
+
+    def test_sources_open_separately_and_web_evidence_is_last_without_changing_saved_order(self):
+        self.document()
+        sources=[{'id':'web','filename':'Saved web page','source_type':'web','url':'https://example.com/','content':'Web fact.'},
+                 {'id':1,'filename':'warranty.txt','source_type':'document','content':'The warranty is 3 years.'}]
+        session=chat_history.create_session('fixture')
+        chat_history.add_message(session,'user','Synthetic question')
+        chat_history.add_message(session,'assistant','Synthetic answer',sources=sources)
+        app=self.app()
+        app.button(key=f'session_{session}').click().run()
+        dialog=self.open_sources(app)
+        self.assertIn('Saved web page',dialog.expander[-1].label)
+        self.assertFalse(dialog.get('download_button'))
+        self.assertTrue(any(item.proto.label=='Open document separately' for item in dialog.get('link_button')))
+        self.assertEqual([item['id'] for item in chat_history.get_messages(session)[-1]['sources']],['web',1])
+
+    def test_library_ui_is_native_html_rather_than_literal_markup_code(self):
+        self.document(filename='notes&plans.txt')
+        app=self.app()
+        app.button(key='nav_library').click().run()
+        self.assert_clean(app)
+        self.assertTrue(any('notes&amp;plans.txt' in item.proto.body for item in app.get('html')))
+        self.assertFalse(any('<div class=' in code.value for code in app.code))
+        self.initialize.assert_not_called()
 
     def test_settings_can_be_opened_and_memory_released_without_models(self):
         app = self.app()
@@ -243,7 +318,7 @@ class AppTests(unittest.TestCase):
         self.document()
         rendered_inputs = []
         rendered_markdown = []
-        native_input, native_markdown = st.chat_input, st.markdown
+        native_input, native_markdown, native_html = st.chat_input, st.markdown, st.html
 
         def record_input(label, **kwargs):
             rendered_inputs.append((label, kwargs.get("disabled")))
@@ -252,6 +327,10 @@ class AppTests(unittest.TestCase):
         def record_markdown(body, *args, **kwargs):
             rendered_markdown.append(str(body))
             return native_markdown(body, *args, **kwargs)
+
+        def record_html(body, *args, **kwargs):
+            rendered_markdown.append(str(body))
+            return native_html(body, *args, **kwargs)
 
         def research(*args, **kwargs):
             # Inspect the layout at the slow-operation boundary, not merely
@@ -264,6 +343,7 @@ class AppTests(unittest.TestCase):
 
         self.context.enter_context(patch.object(st, "chat_input", side_effect=record_input))
         self.context.enter_context(patch.object(st, "markdown", side_effect=record_markdown))
+        self.context.enter_context(patch.object(st, "html", side_effect=record_html))
         run_research = self.context.enter_context(patch.object(research_workflow, "research_answer", side_effect=research))
         app = self.app()
         rendered_markdown.clear()
@@ -272,17 +352,17 @@ class AppTests(unittest.TestCase):
         run_research.assert_called_once()
         self.assertFalse(app.chat_input[0].disabled)
         self.assertEqual(len(app.chat_message), 2)
-        self.assertFalse(any("What would you like to explore?" in item.value for item in app.markdown))
+        self.assertFalse(any("What would you like to explore?" in value for value in self.ui_values(app)))
         saved = chat_history.get_messages(chat_history.get_all_sessions()[0]["id"])
         self.assertEqual([item["role"] for item in saved], ["user", "assistant"])
         self.loader.assert_not_called()
 
     def test_agentic_switch_shows_explicit_on_and_off_states(self):
         app = self.app()
-        self.assertTrue(any('mode-indicator enabled">On</span>' in item.value for item in app.markdown))
+        self.assertTrue(any('mode-indicator enabled">On</span>' in value for value in self.ui_values(app)))
         app.toggle(key="connected_research").set_value(False).run()
         self.assert_clean(app)
-        self.assertTrue(any('mode-indicator disabled">Off</span>' in item.value for item in app.markdown))
+        self.assertTrue(any('mode-indicator disabled">Off</span>' in value for value in self.ui_values(app)))
         self.assertEqual(chat_history.get_setting("connected_research"), "off")
         app.toggle(key="connected_research").set_value(True).run()
         self.assert_clean(app)
@@ -308,7 +388,7 @@ class AppTests(unittest.TestCase):
         try:
             self.assertFalse(job.done.is_set())  # The main run ended with work still pending.
             self.assert_clean(app)
-            self.assertFalse(any("What would you like to explore?" in item.value for item in app.markdown))
+            self.assertFalse(any("What would you like to explore?" in value for value in self.ui_values(app)))
             self.assertEqual(len(app.chat_input), 1)
             self.assertEqual(app.chat_input[0].placeholder, "Ask a follow-up")
             self.assertTrue(app.chat_input[0].disabled)
@@ -326,7 +406,7 @@ class AppTests(unittest.TestCase):
             self.assertTrue(job.done.wait(1))
             app.run()
             self.assertEqual(chat_history.get_messages(session_id), messages)
-            self.assertFalse(any("LATE RESULT" in item.value for item in app.markdown))
+            self.assertFalse(any("LATE RESULT" in value for value in self.ui_values(app)))
             app.chat_input[0].set_value("hello").run()
             self.assert_clean(app)
             self.assertEqual(len(chat_history.get_messages(session_id)), 4)
@@ -373,7 +453,7 @@ class AppTests(unittest.TestCase):
         app.button(key="new_chat").click().run()
         self.assert_clean(app)
         self.assertFalse(app.chat_message)
-        self.assertTrue(any("What would you like to explore?" in element.value for element in app.markdown))
+        self.assertTrue(any("What would you like to explore?" in value for value in self.ui_values(app)))
         self.assertTrue(any(button.key == f"session_{session['id']}" for button in app.button))
         self.assertEqual(chat_history.get_messages(session["id"]), saved)
         app.button(key=f"session_{session['id']}").click().run()
@@ -450,7 +530,7 @@ class AppTests(unittest.TestCase):
         self.assertFalse(app.get("dialog"))
         sources = self.open_sources(app)
         self.assertTrue(any("warranty.txt" in element.label for element in sources.expander))
-        self.assertTrue(any("3-year" in element.value for element in sources.markdown))
+        self.assertTrue(any("3-year" in value for value in self.ui_values(sources)))
         self.assertEqual(self.monitor.set_busy.call_args_list[-2].args, (True,))
         self.assertEqual(self.monitor.set_busy.call_args_list[-1].args, (False,))
         self.loader.assert_not_called()
@@ -468,8 +548,8 @@ class AppTests(unittest.TestCase):
         self.assertEqual(answer["metadata"]["answer_method"], "direct")
         self.assertEqual(answer.get("sources", []), [])
         self.assertNotIn("3-year", answer["content"])
-        self.assertTrue(any("Space assistant" in item.value for item in app.markdown))
-        self.assertFalse(any("No supporting evidence" in item.value for item in app.markdown))
+        self.assertTrue(any("Space assistant" in value for value in self.ui_values(app)))
+        self.assertFalse(any("No supporting evidence" in value for value in self.ui_values(app)))
         self.loader.assert_not_called()
         self.initialize.assert_not_called()
 
@@ -497,7 +577,7 @@ class AppTests(unittest.TestCase):
         clarification = chat_history.get_messages(session["id"])[-1]
         self.assertEqual(clarification["metadata"]["status"], "clarification_needed")
         self.assertEqual(set(clarification["metadata"]["suggested_documents"]), {"warranty.txt", "manual.txt"})
-        self.assertTrue(any("Choose a document" in item.value for item in app.markdown))
+        self.assertTrue(any("Choose a document" in value for value in self.ui_values(app)))
         button = next(button for button in app.button if button.label == "Summarize warranty.txt")
         button.click().run()
         self.assert_clean(app)
@@ -746,7 +826,7 @@ class AppTests(unittest.TestCase):
         app.button(key="new_chat").click().run()
         app.button(key=f"session_{session_id}").click().run()
         self.assert_clean(app)
-        self.assertTrue(any("Agentic research" in item.value for item in app.markdown))
+        self.assertTrue(any("Agentic research" in value for value in self.ui_values(app)))
         self.loader.assert_not_called()
         self.initialize.assert_not_called()
 
@@ -768,7 +848,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual(answer["metadata"]["agentic_status"], "unavailable")
         self.assertEqual(answer["metadata"]["research_mode"], "agentic")
         self.assertEqual(answer.get("sources", []), [])
-        self.assertTrue(any("Research unavailable" in item.value for item in app.markdown))
+        self.assertTrue(any("Research unavailable" in value for value in self.ui_values(app)))
         self.assertTrue(any("Research did not complete" in item.value for item in app.warning))
         self.assertFalse(any("Classic search" in item.value for item in app.caption))
         self.loader.assert_not_called()

@@ -1,0 +1,2338 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-07T17:21:07.049341+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agentic_evaluation.py": "8a785233b4e0f96e74298a65a39e7fbf192874f1a9d9af0b16d4501730328c8b",
+    "agent_roles.py": "bfa305339bbd4997854f5dc08aaa71eebc02e5d2d325993a1243e12e5d061b82",
+    "agent_sql_validation.py": "24f4f55b5354165898326f6f64bb48a3035d9b13b082895c0add3a23495c2cad",
+    "research_workflow.py": "bb27cf10498f8b385a0983b2ef78af8bf9e2f18de02b5310cde1a6e8f45925fc",
+    "space_mcp.py": "e30a98633aadb7020287ebe19bd2cbecd8d77805a16a5695ed29e997eb81a96a",
+    "source_connections.py": "d5916406d232a8db456189e95bbf9d23ac755c18c796d581fc174e170642b94c",
+    "web_sources.py": "ee79627c0fc0fdc3d79eb210129fba4bfd43cb55b92d4b6f4a3f76f9760599e6",
+    "rag_core.py": "9c471c12ed249b669a46599b7364de8b467374e41f264569905cc29ec5f83eba",
+    "model_compat.py": "cb968867fb69eedaef5c7c31f904caea466b6f400cab02beb801f1430656d70b",
+    "sdk_utils.py": "89e1f28ce76fa934ce9460ad7c3448270fde9c3857df2c255e4f4c5f33307817",
+    "embedding_index.py": "1ae011a3ccd9a8196781f7ba3a6157abb5c2f275793c8c0a6eb8e92524bc5a15"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": "https://example.com/",
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "doc_warranty",
+      "question": "What is the SmartHome Hub hardware warranty duration in the document?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document"
+      ],
+      "passed": true,
+      "latency_seconds": 6.774,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware warranty lasts for 3 years from the original purchase date."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "document"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "supported document retrieval mode",
+          "passed": true,
+          "actual": [
+            "scoped_document"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "The SmartHome Hub hardware warranty lasts for 3 years from the original purchase date.",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 6.120397500002582,
+          "generation": 0.6531321000002208,
+          "total": 6.773593099998834
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 121,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This task requires searching through the 'hardware_warranty.txt' document to get",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3964,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Find the SmartHome Hub hardware warranty duration in 'hardware_warranty.txt' document topic.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To find the specific information about the SmartHome Hub hardware warranty from",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1055,
+            "tool": "document_search",
+            "arguments": {
+              "query": "SmartHome Hub hardware warranty duration in 'hardware_warranty.txt' document",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "What is the SmartHome Hub hardware warranty duration in the document?"
+            }
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 12,
+            "tool": "document_search",
+            "arguments": {
+              "query": "SmartHome Hub hardware warranty duration in 'hardware_warranty.txt' document",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "What is the SmartHome Hub hardware warranty duration in the document?"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "scoped_document",
+            "retrieval_query": "SmartHome Hub hardware warranty duration in hardware warranty document",
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence directly states '3-year limited hardware warranty' which answers 'W",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 899,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 653,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "document"
+        ]
+      }
+    },
+    {
+      "case": "sql_filtered_count",
+      "question": "In the database, how many products have stock greater than 30? Use a read-only SQL count.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "database"
+      ],
+      "passed": true,
+      "latency_seconds": 7.295,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "count of 2",
+          "passed": true,
+          "actual": "There are 2 products with stock greater than 30 in the database."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "actual filtered COUNT SQL",
+          "passed": true,
+          "actual": [
+            {
+              "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+              "parameters": [
+                30
+              ],
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            }
+          ]
+        },
+        {
+          "check": "filtered COUNT preserves the requested condition",
+          "passed": true,
+          "actual": "Checked threshold-boundary, duplicate-stock and unrelated-value counterexamples."
+        },
+        {
+          "check": "selected evidence matches the successful filtered COUNT request",
+          "passed": true,
+          "actual": [
+            {
+              "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+              "parameters": [
+                30
+              ],
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            }
+          ]
+        },
+        {
+          "check": "SQL evidence returns 2",
+          "passed": true,
+          "actual": [
+            "count = 2"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "There are 2 products with stock greater than 30 in the database.",
+        "sources": [
+          {
+            "id": "01db6e6353614731a99cc54af46fb3cd:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 2",
+            "excerpt": "count = 2",
+            "source_id": "01db6e6353614731a99cc54af46fb3cd",
+            "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "queried_at": "2026-11-07T17:21:34.587501+00:00",
+            "truncated": false,
+            "parameters": [
+              30
+            ],
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 6.599109100003261,
+          "generation": 0.6942007999969064,
+          "total": 7.293387600002461
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 4,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 4,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This query will retrieve the number of products with stock greater than 30 from",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3626,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "SELECT COUNT(*) FROM `SYNTHETIC_example_products.sqlite` WHERE `stock` > 30 LIMIT 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "This SQL count will return the number of rows where the stock is greater than 30",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 2030,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 30
+                }
+              ]
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 10,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 30
+                }
+              ]
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "query_parameters": [
+              30
+            ],
+            "source_id": "01db6e6353614731a99cc54af46fb3cd"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence contains the necessary SQL query to retrieve the count of products'",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 897,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 694,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "database"
+        ]
+      }
+    },
+    {
+      "case": "web_shipping",
+      "question": "How many days does SmartHome Hub standard shipping take according to the saved web page?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "web"
+      ],
+      "passed": true,
+      "latency_seconds": 3.723,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "4-day shipping",
+          "passed": true,
+          "actual": "According to the saved web page, SmartHome Hub standard shipping takes 4 days."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web provenance",
+          "passed": true,
+          "actual": "https://space-demo.example/shipping"
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "According to the saved web page, SmartHome Hub standard shipping takes 4 days.",
+        "sources": [
+          {
+            "id": "0268718515cb4d14a7a4c45b192da821:0",
+            "source_type": "web",
+            "source_id": "0268718515cb4d14a7a4c45b192da821",
+            "filename": "Shipping policy · SYNTHETIC FIXTURE",
+            "section": "Shipping policy · SYNTHETIC FIXTURE",
+            "content": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "excerpt": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "url": "https://space-demo.example/shipping",
+            "fetched_at": "2026-11-07T17:21:21.635820+00:00",
+            "truncated": 0,
+            "score": 0.462023235664535,
+            "lexical_score": 0.462023235664535,
+            "matched_body_bigrams": 2,
+            "retrieval_mode": "lexical",
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 3.04374039999675,
+          "generation": 0.6786204999953043,
+          "total": 3.722417299999506
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This task requires fetching data from the Example Domain webpage to answer the '",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1208,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "What is the shipping time for the SmartHome Hub according to Example Domain?",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "to find information on how long it takes to ship the SmartHome Hub from Example",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 997,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub shipping time example domain",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub shipping time example domain",
+              "limit": 1
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "lexical",
+            "retrieval_query": "SmartHome Hub shipping time example domain",
+            "source_scope": null,
+            "scoped": false
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence contains the exact information requested.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 797,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 679,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "web"
+        ]
+      }
+    },
+    {
+      "case": "combined_sources",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and standard shipping time from the saved web page. Cite each source.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document",
+        "database",
+        "web"
+      ],
+      "passed": true,
+      "latency_seconds": 10.071,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products listed in the synthetic example products SQLite database. Standard shipping for SmartHome Hub orders typically takes 4 days. This information can be found on the saved web page related to the shipping policy.\n\n[Source 1](<https://space-demo.example/shipping>)"
+        },
+        {
+          "check": "three products",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products listed in the synthetic example products SQLite database. Standard shipping for SmartHome Hub orders typically takes 4 days. This information can be found on the saved web page related to the shipping policy.\n\n[Source 1](<https://space-demo.example/shipping>)"
+        },
+        {
+          "check": "4-day shipping",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products listed in the synthetic example products SQLite database. Standard shipping for SmartHome Hub orders typically takes 4 days. This information can be found on the saved web page related to the shipping policy.\n\n[Source 1](<https://space-demo.example/shipping>)"
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database",
+            "document",
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web provenance",
+          "passed": true,
+          "actual": "https://space-demo.example/shipping"
+        },
+        {
+          "check": "supported document retrieval mode",
+          "passed": true,
+          "actual": [
+            "scoped_document"
+          ]
+        },
+        {
+          "check": "database evidence establishes total of 3",
+          "passed": true,
+          "actual": [
+            "count = 3"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products listed in the synthetic example products SQLite database. Standard shipping for SmartHome Hub orders typically takes 4 days. This information can be found on the saved web page related to the shipping policy.\n\n[Source 1](<https://space-demo.example/shipping>)",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          },
+          {
+            "id": "01db6e6353614731a99cc54af46fb3cd:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 3",
+            "excerpt": "count = 3",
+            "source_id": "01db6e6353614731a99cc54af46fb3cd",
+            "sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\"",
+            "queried_at": "2026-11-07T17:21:47.551683+00:00",
+            "truncated": false,
+            "parameters": [],
+            "evidence_id": "E2"
+          },
+          {
+            "id": "0268718515cb4d14a7a4c45b192da821:0",
+            "source_type": "web",
+            "source_id": "0268718515cb4d14a7a4c45b192da821",
+            "filename": "Shipping policy · SYNTHETIC FIXTURE",
+            "section": "Shipping policy · SYNTHETIC FIXTURE",
+            "content": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "excerpt": "SYNTHETIC EVALUATION FIXTURE — not a fetched website.\n\nSmartHome Hub shipping policy\nStandard shipping for SmartHome Hub orders takes 4 days. Every order includes a tracking number.",
+            "url": "https://space-demo.example/shipping",
+            "fetched_at": "2026-11-07T17:21:21.635820+00:00",
+            "truncated": 0,
+            "score": 0.626067456311553,
+            "lexical_score": 0.626067456311553,
+            "matched_body_bigrams": 2,
+            "retrieval_mode": "lexical",
+            "evidence_id": "E3"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 8.6730402999965,
+          "generation": 1.3959419999955571,
+          "total": 10.069044199997734
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Each task requests different types of information from distinct sources to meet",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 2431,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Retrieve the hardware warranty details from the document topic 'hardware_warranty.txt' and cite the source.",
+                "reason": ""
+              },
+              {
+                "specialist": "database",
+                "query": "Query the 'products' table in the database schema 'SYNTHETIC_example_products.sqlite' to get the total product count and cite the source.",
+                "reason": ""
+              },
+              {
+                "specialist": "web",
+                "query": "Access the 'Shipping policy · SYNTHETIC FIXTURE' webpage to find the standard shipping time and cite the source.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To retrieve the hardware warranty information from the specified text file",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 968,
+            "tool": "document_search",
+            "arguments": {
+              "query": "retrieve the hardware warranty details from the document topic 'hardware_warranty.txt'",
+              "limit": 3,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty details from the document topic 'hardware_warranty.txt' and cite the source."
+            }
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "To retrieve the total product count from the SYNTHETIC_example_products.sqlite",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3103,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "name",
+              "filters": []
+            }
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "To retrieve information about the standard shipping time from the specified URL",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1093,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Access the 'Shipping policy · SYNTHETIC FIXTURE' webpage to find the standard shipping time",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "document_search",
+            "arguments": {
+              "query": "retrieve the hardware warranty details from the document topic 'hardware_warranty.txt'",
+              "limit": 3,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the hardware warranty details from the document topic 'hardware_warranty.txt' and cite the source."
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "scoped_document",
+            "retrieval_query": "the hardware warranty details topic hardware warranty",
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 8,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Access the 'Shipping policy · SYNTHETIC FIXTURE' webpage to find the standard shipping time",
+              "limit": 1
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "lexical",
+            "retrieval_query": "Access the Shipping policy · SYNTHETIC FIXTURE webpage to find the standard shipping time",
+            "source_scope": null,
+            "scoped": false
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 14,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "name",
+              "filters": []
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"name\") AS \"count\" FROM \"products\"",
+            "query_parameters": [],
+            "source_id": "01db6e6353614731a99cc54af46fb3cd"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "All sources provide the requested information:",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 1029,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1396,
+            "evidence_count": 3
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 5,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "database",
+          "document",
+          "web"
+        ]
+      }
+    },
+    {
+      "case": "unsupported",
+      "question": "What will the SmartHome Hub stock price be next year?",
+      "expected_status": "insufficient_evidence",
+      "expected_source_types": [],
+      "passed": true,
+      "latency_seconds": 14.638,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "insufficient_evidence"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 4
+        },
+        {
+          "check": "no unsupported supporting sources",
+          "passed": true,
+          "actual": 0
+        },
+        {
+          "check": "no fabricated numerical forecast",
+          "passed": true,
+          "actual": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: future_stock_price. Try a more specific question or add a relevant source. See Research steps for the searches attempted."
+        }
+      ],
+      "status": "insufficient_evidence",
+      "answer_method": "none",
+      "research_mode": "agentic",
+      "research_rounds": 3,
+      "agentic_status": "degraded",
+      "stop_reason": "round_limit",
+      "result": {
+        "answer": "I couldn't verify enough evidence to answer every part of your question within this research run. Still missing: future_stock_price. Try a more specific question or add a relevant source. See Research steps for the searches attempted.",
+        "sources": [],
+        "status": "insufficient_evidence",
+        "answer_method": "none",
+        "timings": {
+          "retrieval": 14.637196100004076,
+          "generation": 0.0,
+          "total": 14.637210799999593
+        },
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 4,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "To gather information on past stock prices of the SmartHome Hub on ExampleDomain",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1606,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "What will the SmartHome Hub stock price be next year on Example Domain?",
+                "reason": ""
+              },
+              {
+                "specialist": "document",
+                "query": "Find any historical stock prices of the SmartHome Hub on Example Domain.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "to find information about the potential stock price of a product called 'SmartH",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 988,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub stock price next year Example Domain",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To find historical stock prices for the SmartHome Hub on Example Domain",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 918,
+            "tool": "document_search",
+            "arguments": {
+              "query": "historical stock prices of smarthome hub Example Domain",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "What will the SmartHome Hub stock price be next year?"
+            }
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "document_search",
+            "arguments": {
+              "query": "historical stock prices of smarthome hub Example Domain",
+              "limit": 1,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "What will the SmartHome Hub stock price be next year?"
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "scoped_document",
+            "retrieval_query": "historical stock prices of smarthome hub Example Domain",
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 8,
+            "tool": "web_search",
+            "arguments": {
+              "query": "SmartHome Hub stock price next year Example Domain",
+              "limit": 1
+            },
+            "evidence_count": 0,
+            "retrieval_mode": "lexical",
+            "retrieval_query": "SmartHome Hub stock price next year Example Domain",
+            "source_scope": null,
+            "scoped": false
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "There is no information provided about the future stock price of the SmartHome H",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 1148,
+            "sufficient": false,
+            "accepted": false,
+            "evidence_ids": [],
+            "missing": [
+              "future_stock_price"
+            ],
+            "followups": [
+              {
+                "specialist": "database",
+                "query": "Retrieve historical stock prices for the SmartHome Hub",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "Retrieve historical stock prices for the SmartHome Hub",
+                "reason": ""
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Executes a SQL aggregate on the products table to find the average stock price",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3378,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "price_usd",
+              "filters": [
+                {
+                  "column": "name",
+                  "operator": "LIKE",
+                  "value": "%SmartHome%"
+                }
+              ]
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 9,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "price_usd",
+              "filters": [
+                {
+                  "column": "name",
+                  "operator": "LIKE",
+                  "value": "%SmartHome%"
+                }
+              ]
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"price_usd\") AS \"count\" FROM \"products\" WHERE \"name\" LIKE ?",
+            "query_parameters": [
+              "%SmartHome%"
+            ],
+            "source_id": "01db6e6353614731a99cc54af46fb3cd"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "There is no information provided about the future stock price of the SmartHome H",
+            "round": 2,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 1325,
+            "sufficient": false,
+            "accepted": false,
+            "evidence_ids": [],
+            "missing": [
+              "future_stock_price"
+            ],
+            "followups": [
+              {
+                "specialist": "database",
+                "query": "Retrieve historical stock prices for the SmartHome Hub from the database",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 3,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "Retrieve historical stock prices for the SmartHome Hub from the database",
+                "reason": ""
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Executes a SQL aggregate on the products table to find the stock price of the 'S",
+            "round": 3,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3683,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "price_usd",
+              "filters": [
+                {
+                  "column": "name",
+                  "operator": "IS",
+                  "value": "SmartHome Hub"
+                }
+              ]
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 3,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 12,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "price_usd",
+              "filters": [
+                {
+                  "column": "name",
+                  "operator": "IS",
+                  "value": "SmartHome Hub"
+                }
+              ]
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"price_usd\") AS \"count\" FROM \"products\" WHERE \"name\" IS ?",
+            "query_parameters": [
+              "SmartHome Hub"
+            ],
+            "source_id": "01db6e6353614731a99cc54af46fb3cd"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "There is no evidence provided on the future stock price of the SmartHome Hub.",
+            "round": 3,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 1524,
+            "sufficient": false,
+            "accepted": false,
+            "evidence_ids": [],
+            "missing": [
+              "future_stock_price"
+            ],
+            "followups": [
+              {
+                "specialist": "database",
+                "query": "Retrieve the current stock price of the SmartHome Hub from the database",
+                "reason": ""
+              }
+            ]
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 3,
+        "stop_reason": "round_limit",
+        "tool_calls": 6,
+        "agentic_status": "degraded",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": []
+      }
+    },
+    {
+      "case": "live_web",
+      "question": "According to the saved Example Domain web page, what is that domain intended for?",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "web"
+      ],
+      "passed": true,
+      "latency_seconds": 3.398,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "documentation examples",
+          "passed": true,
+          "actual": "The Example Domain is designed for demonstrating features without requiring permission. It serves as a placeholder for documentation examples."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web provenance",
+          "passed": true,
+          "actual": "https://example.com/"
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "The Example Domain is designed for demonstrating features without requiring permission. It serves as a placeholder for documentation examples.",
+        "sources": [
+          {
+            "id": "94d3f00ec67c49ee9fbb1f3c7ec9ce13:0",
+            "source_type": "web",
+            "source_id": "94d3f00ec67c49ee9fbb1f3c7ec9ce13",
+            "filename": "Example Domain",
+            "section": "Example Domain",
+            "content": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+            "excerpt": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+            "url": "https://example.com/",
+            "fetched_at": "2026-11-07T17:21:22.106839+00:00",
+            "truncated": 0,
+            "score": 1.0,
+            "lexical_score": 1.0,
+            "matched_body_bigrams": 0,
+            "retrieval_mode": "lexical",
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 2.739158700002008,
+          "generation": 0.6585266999973101,
+          "total": 3.3977538000035565
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "Source scope",
+            "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+            "round": 0,
+            "decision_source": "rule",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "source_ids": [
+              "94d3f00ec67c49ee9fbb1f3c7ec9ce13"
+            ]
+          },
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 8,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This question requires information directly from the saved web connection URL.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1053,
+            "tasks": [
+              {
+                "specialist": "web",
+                "query": "What is the purpose of the Example Domain according to the saved web connection?",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "to find information on the purposes of the Example Domain from its saved webpage",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 796,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Example Domain purposes",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 4,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Example Domain purposes",
+              "limit": 1
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "lexical",
+            "retrieval_query": "Example Domain purposes",
+            "source_scope": [
+              "94d3f00ec67c49ee9fbb1f3c7ec9ce13"
+            ],
+            "scoped": true
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence directly answers the question by providing the purpose of the 'this",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 837,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 659,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "web"
+        ]
+      }
+    },
+    {
+      "case": "combined_live_sources",
+      "question": "Use all three source types: report the hardware warranty from the document, the total product count from the database, and what the saved Example Domain web page is for. Cite each source.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "document",
+        "database",
+        "web"
+      ],
+      "passed": true,
+      "latency_seconds": 14.818,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 4
+        },
+        {
+          "check": "3-year warranty",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products in the database with a stock greater than 0. The Example Domain web page is used for documentation examples without needing permission. All information is sourced from the provided documents.\n\n[Source 1](<https://example.com/>)"
+        },
+        {
+          "check": "three products",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products in the database with a stock greater than 0. The Example Domain web page is used for documentation examples without needing permission. All information is sourced from the provided documents.\n\n[Source 1](<https://example.com/>)"
+        },
+        {
+          "check": "documentation examples",
+          "passed": true,
+          "actual": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products in the database with a stock greater than 0. The Example Domain web page is used for documentation examples without needing permission. All information is sourced from the provided documents.\n\n[Source 1](<https://example.com/>)"
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database",
+            "document",
+            "web"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 3
+        },
+        {
+          "check": "document specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 2
+        },
+        {
+          "check": "web specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "web provenance",
+          "passed": true,
+          "actual": "https://example.com/"
+        },
+        {
+          "check": "supported document retrieval mode",
+          "passed": true,
+          "actual": [
+            "scoped_document"
+          ]
+        },
+        {
+          "check": "database evidence establishes total of 3",
+          "passed": true,
+          "actual": [
+            "count = 3"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 2,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "The SmartHome Hub hardware comes with a 3-year limited hardware warranty from the original purchase date. There are 3 products in the database with a stock greater than 0. The Example Domain web page is used for documentation examples without needing permission. All information is sourced from the provided documents.\n\n[Source 1](<https://example.com/>)",
+        "sources": [
+          {
+            "id": 1,
+            "filename": "hardware_warranty.txt",
+            "content": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "excerpt": "SmartHome Hub hardware warranty\n\nThe SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date. Keep the original receipt for warranty service.",
+            "page": null,
+            "section": "Hardware warranty",
+            "chunk_index": 0,
+            "source_type": "document",
+            "retrieval_mode": "scoped_document",
+            "semantic_fallback": false,
+            "evidence_id": "E1"
+          },
+          {
+            "id": "01db6e6353614731a99cc54af46fb3cd:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 3",
+            "excerpt": "count = 3",
+            "source_id": "01db6e6353614731a99cc54af46fb3cd",
+            "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "queried_at": "2026-11-07T17:22:15.397654+00:00",
+            "truncated": false,
+            "parameters": [
+              0
+            ],
+            "evidence_id": "E2"
+          },
+          {
+            "id": "94d3f00ec67c49ee9fbb1f3c7ec9ce13:0",
+            "source_type": "web",
+            "source_id": "94d3f00ec67c49ee9fbb1f3c7ec9ce13",
+            "filename": "Example Domain",
+            "section": "Example Domain",
+            "content": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+            "excerpt": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+            "url": "https://example.com/",
+            "fetched_at": "2026-11-07T17:21:22.106839+00:00",
+            "truncated": 0,
+            "retrieval_mode": "scoped_snapshot",
+            "evidence_id": "E3"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 13.479720199997246,
+          "generation": 1.3377658000026713,
+          "total": 14.81756409999798
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "Source scope",
+            "detail": "Restricted web tools to the connected pages explicitly named in the question.",
+            "round": 0,
+            "decision_source": "rule",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "source_ids": [
+              "94d3f00ec67c49ee9fbb1f3c7ec9ce13"
+            ]
+          },
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "Each task targets a different type of source while fulfilling the requirement to",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 2035,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Retrieve the content of 'hardware_warranty.txt' and extract the hardware warranty details from it.",
+                "reason": ""
+              },
+              {
+                "specialist": "database",
+                "query": "Query the SYNTHETIC_example_products.sqlite database to get the total number of products with stock greater than zero.",
+                "reason": ""
+              },
+              {
+                "specialist": "web",
+                "query": "Visit the Example Domain web page and identify its purpose based on the HTML structure and content.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To retrieve the content of 'hardware_warranty.txt' and extract the hardwareWarrn",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1078,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the content of 'hardware_warranty.txt' and extract the hardware warranty details from it.",
+              "limit": 3,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the content of 'hardware_warranty.txt' and extract the hardware warranty details from it."
+            }
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Executes a SQL aggregate on the specified table/column to find the total number",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3234,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "agent": "Web specialist",
+            "detail": "To gather information about the purpose of the Example Domain website by inspect",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 973,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Visit the Example Domain web page and identify its purpose based on the HTML structure and content.",
+              "limit": 1
+            }
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 5,
+            "tool": "document_search",
+            "arguments": {
+              "query": "Retrieve the content of 'hardware_warranty.txt' and extract the hardware warranty details from it.",
+              "limit": 3,
+              "document_filter": [
+                "hardware_warranty.txt"
+              ],
+              "focus_query": "Retrieve the content of 'hardware_warranty.txt' and extract the hardware warranty details from it."
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "scoped_document",
+            "retrieval_query": "the content of hardware warranty and extract the hardware warranty details from it",
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Web tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "web_search",
+            "arguments": {
+              "query": "Visit the Example Domain web page and identify its purpose based on the HTML structure and content.",
+              "limit": 1
+            },
+            "evidence_count": 1,
+            "retrieval_mode": "scoped_snapshot",
+            "retrieval_query": "Visit the Example Domain web page and identify its purpose based on the HTML structure and content",
+            "source_scope": [
+              "94d3f00ec67c49ee9fbb1f3c7ec9ce13"
+            ],
+            "scoped": true
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 12,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 0
+                }
+              ]
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "query_parameters": [
+              0
+            ],
+            "source_id": "01db6e6353614731a99cc54af46fb3cd"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence provided includes multiple sources but lacks the specific details (",
+            "round": 1,
+            "decision_source": "model",
+            "status": "needs_research",
+            "elapsed_ms": 1601,
+            "sufficient": false,
+            "accepted": false,
+            "evidence_ids": [],
+            "missing": [
+              "the hardware warranty period from the document",
+              "the total number of products from the database"
+            ],
+            "followups": [
+              {
+                "specialist": "database",
+                "query": "Retrieve the hardware warranty period from the SYNTHETIC_example_products.sqlite file",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Research coordinator",
+            "detail": "Running the evidence evaluator’s proposed follow-up tasks.",
+            "round": 2,
+            "decision_source": "system",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "Retrieve the hardware warranty period from the SYNTHETIC_example_products.sqlite file",
+                "reason": ""
+              }
+            ],
+            "requested_by": "Evidence evaluator"
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "To retrieve the total stock of products from the SYNTHETIC_example_products.db",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 3173,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "stock",
+              "filters": []
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 2,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 7,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "01db6e6353614731a99cc54af46fb3cd",
+              "table": "products",
+              "column": "stock",
+              "filters": []
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\"",
+            "query_parameters": [],
+            "source_id": "01db6e6353614731a99cc54af46fb3cd"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "All evidence sources provide the requested information:",
+            "round": 2,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 1328,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 2,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 1338,
+            "evidence_count": 3
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 2,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 6,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "database",
+          "document",
+          "web"
+        ]
+      }
+    }
+  ],
+  "actual_chat_model_id": "qwen2.5-1.5b-instruct-cuda-gpu:4",
+  "state": "complete",
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "actual_model_decision_steps": 38
+  }
+}
