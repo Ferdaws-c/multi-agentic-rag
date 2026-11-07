@@ -1,0 +1,5 @@
+Synthetic source policy fixture
+
+Local documents remain on the device. Internet retrieval is disabled by default and uses only explicitly approved public sources when enabled.
+
+Database retrieval uses read-only access and fixed parameterized queries over approved views. A language model cannot authorize a write or expand tool permissions.
