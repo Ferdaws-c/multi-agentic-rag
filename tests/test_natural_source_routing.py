@@ -1,5 +1,6 @@
 """Ordinary questions exercise real MCP tools without naming a source."""
 import json
+from contextlib import closing
 import sqlite3
 import unittest
 from unittest.mock import patch
@@ -16,7 +17,7 @@ class NaturalSourceRoutingTests(Fixtures, unittest.TestCase):
         self.fixture()
 
     def test_device_and_accessory_durations_require_separate_evidence(self):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             db.execute("UPDATE documents SET section='Hardware Warranty'")
             db.execute("INSERT INTO documents(filename,content,embedding,section) VALUES(?,?,?,?)",
                        ('hub.txt', 'Included accessories have a 90-day warranty.', '[1,0]', 'Accessories Warranty'))

@@ -1,6 +1,7 @@
 """MCP text-query cleanup retains facts and leaves database intents untouched."""
 from contextlib import ExitStack
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -22,7 +23,7 @@ class RetrievalQueryTests(unittest.IsolatedAsyncioTestCase):
         self.index = self.root / "knowledge_base.db"
         self.stack.enter_context(patch.object(rag_core, "DB_FILE", self.index))
         self.store = SourceStore(self.root / "sources")
-        with sqlite3.connect(self.index) as connection:
+        with closing(sqlite3.connect(self.index)) as connection, connection:
             connection.execute("CREATE TABLE documents (id INTEGER PRIMARY KEY,filename TEXT,content TEXT,embedding TEXT,section TEXT)")
             connection.executemany("INSERT INTO documents(filename,content,embedding,section) VALUES(?,?,?,?)", [
                 ("hardware_warranty.txt", "SmartHome Hub hardware has a 3-year limited hardware warranty from the original purchase date.", "[1,0]", "Hardware warranty"),

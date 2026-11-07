@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from functools import partial
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import sys
 import tempfile
@@ -33,7 +34,7 @@ class Fixtures:
         self.sid = self.store.add_database("inventory.sqlite", example_database())
         self.db = self.root / "knowledge_base.db"
         self.stack.enter_context(patch.object(rag_core, "DB_FILE", self.db))
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("CREATE TABLE documents (id INTEGER PRIMARY KEY,filename TEXT,content TEXT,embedding TEXT,section TEXT)")
             conn.execute("INSERT INTO documents(filename,content,embedding,section) VALUES(?,?,?,?)",
                          ("hub.txt", "SmartHome Hub hardware has a 3-year warranty.", "[1,0]", "SmartHome Hub warranty"))

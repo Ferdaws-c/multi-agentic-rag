@@ -2,6 +2,7 @@
 from contextlib import ExitStack
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 from types import SimpleNamespace
@@ -24,7 +25,7 @@ class SemanticMCPTests(unittest.IsolatedAsyncioTestCase):
         self.store = SourceStore(self.root / "sources")
         self.index = self.root / "knowledge_base.db"
         self.stack.enter_context(patch.object(rag_core, "DB_FILE", self.index))
-        with sqlite3.connect(self.index) as conn:
+        with closing(sqlite3.connect(self.index)) as conn, conn:
             conn.execute("CREATE TABLE documents (id INTEGER PRIMARY KEY,filename TEXT,content TEXT,embedding TEXT,section TEXT,page INTEGER)")
             conn.executemany("INSERT INTO documents(filename,content,embedding,section,page) VALUES(?,?,?,?,?)", [
                 ("less-relevant.txt", "The Hub hardware warranty covers three years.", "[0,1]", "Hub hardware warranty", 2),
@@ -178,7 +179,7 @@ class SemanticMCPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(rag_core._evidence([source], question, allow_semantic_only=True), [source])
 
     async def test_weak_semantic_similarity_is_not_treated_as_evidence(self):
-        with sqlite3.connect(self.index) as conn:
+        with closing(sqlite3.connect(self.index)) as conn, conn:
             conn.execute("DELETE FROM documents")
             conn.execute("INSERT INTO documents(filename,content,embedding,section,page) VALUES(?,?,?,?,?)",
                          ("warranty.txt", "The Hub hardware warranty covers three years.", "[1,0]", "Hub warranty", 2))

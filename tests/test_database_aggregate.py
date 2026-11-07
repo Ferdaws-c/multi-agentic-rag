@@ -2,6 +2,7 @@
 from contextlib import ExitStack
 import hashlib
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -159,7 +160,7 @@ class AggregateMCPTests(unittest.IsolatedAsyncioTestCase):
     async def test_schema_known_quote_characters_are_safely_escaped_as_identifiers(self):
         table = 'records"; DROP TABLE products; --'
         column = 'measure") FROM products; --'
-        with sqlite3.connect(":memory:") as connection:
+        with closing(sqlite3.connect(":memory:")) as connection, connection:
             connection.execute("CREATE TABLE products (id INTEGER)")
             connection.execute("INSERT INTO products VALUES (1)")
             connection.execute(f"CREATE TABLE {identifier(table)} ({identifier(column)} INTEGER)")
@@ -175,7 +176,7 @@ class AggregateMCPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.store.database_query(source_id, "SELECT COUNT(*) FROM products")["rows"], [[1]])
 
     async def test_views_are_not_accepted_as_ordinary_aggregate_tables(self):
-        with sqlite3.connect(":memory:") as connection:
+        with closing(sqlite3.connect(":memory:")) as connection, connection:
             connection.execute("CREATE TABLE products (id INTEGER)")
             connection.execute("CREATE VIEW product_view AS SELECT * FROM products")
             connection.commit()

@@ -13,6 +13,7 @@ import json
 import math
 from pathlib import Path
 import re
+from contextlib import closing
 import sqlite3
 import time
 import unicodedata
@@ -110,7 +111,7 @@ def _read_rows(document_filter=None) -> list[dict]:
     if not DB_FILE.exists():
         return []
     selected = {document_filter} if isinstance(document_filter, str) else set(document_filter or [])
-    with sqlite3.connect(DB_FILE.resolve().as_uri() + "?mode=ro", uri=True) as conn:
+    with closing(sqlite3.connect(DB_FILE.resolve().as_uri() + "?mode=ro", uri=True)) as conn, conn:
         conn.row_factory = sqlite3.Row
         columns = {r[1] for r in conn.execute("PRAGMA table_info(documents)")}
         if not {"id", "filename", "content", "embedding"}.issubset(columns):

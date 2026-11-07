@@ -70,8 +70,9 @@ class AgenticWorkflowTests(Fixtures, unittest.TestCase):
         self.assertIn("2 products", result["answer"])
 
     def test_duration_evaluator_cannot_approve_exclusions_without_a_duration(self):
+        from contextlib import closing
         import sqlite3
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("UPDATE documents SET content=?", ("Hardware warranty excludes accidental damage and power surges.",))
         model = ScriptedModel([plan(("document", "hardware warranty")),
             action("document_search", query="hardware warranty"), review(True, ["E1"])])

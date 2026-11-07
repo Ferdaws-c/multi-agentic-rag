@@ -7,6 +7,7 @@ from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 from threading import Event
@@ -87,7 +88,7 @@ class AppTests(unittest.TestCase):
         text = text or "Hardware warranty\nAll hardware units are covered by a 3-year limited hardware warranty from the original date of purchase."
         source = self.documents / filename
         source.write_text(text, encoding="utf-8")
-        with sqlite3.connect(self.knowledge_db) as conn:
+        with closing(sqlite3.connect(self.knowledge_db)) as conn, conn:
             ingest.init_database(conn)
             conn.execute("INSERT INTO documents(filename,content,embedding,page,section,chunk_index,file_hash) VALUES(?,?,?,?,?,?,?)",
                          (filename, text, json.dumps([1.0, 0.0]), None, section, 0, ingest.document_hash(source)))
@@ -510,7 +511,7 @@ class AppTests(unittest.TestCase):
     def test_selected_document_overview_covers_sections_without_loading_models(self):
         chat_history.set_setting("answer_mode", "extractive")
         source = self.document("guide.txt", "Launch guide\nPreparation\nCharge the probe before launch.", section="Preparation")
-        with sqlite3.connect(self.knowledge_db) as conn:
+        with closing(sqlite3.connect(self.knowledge_db)) as conn, conn:
             conn.execute("INSERT INTO documents(filename,content,embedding,page,section,chunk_index,file_hash) VALUES(?,?,?,?,?,?,?)",
                          ("guide.txt", "Launch guide\nAfter landing\nInspect the rover after landing.", json.dumps([1.0, 0.0]), None, "After landing", 1, ingest.document_hash(source)))
         self.document()

@@ -2,8 +2,11 @@
 from contextlib import ExitStack
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
+import threading
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -54,7 +57,7 @@ class WorkflowEdgeTests(unittest.TestCase):
         self.store = SourceStore(self.root / "sources")
         self.index = self.root / "knowledge_base.db"
         self.stack.enter_context(patch.object(rag_core, "DB_FILE", self.index))
-        with sqlite3.connect(self.index) as conn:
+        with closing(sqlite3.connect(self.index)) as conn, conn:
             conn.execute("CREATE TABLE documents (id INTEGER PRIMARY KEY,filename TEXT,content TEXT,embedding TEXT,section TEXT)")
             conn.executemany("INSERT INTO documents(filename,content,embedding,section) VALUES(?,?,?,?)", [
                 ("hub.txt", "SmartHome Hub hardware has a 3-year warranty.", "[1,0]", "SmartHome Hub hardware warranty"),
@@ -215,6 +218,34 @@ class WorkflowEdgeTests(unittest.TestCase):
         self.assertEqual(result["research_mode"], "agentic")
         self.assertEqual(result["tool_calls"], 0)
         self.assertEqual(result["sources"], [])
+
+    def test_budget_stop_waits_for_already_started_document_reader(self):
+        web = self.add_web()
+        action = {"tool": "web_search", "arguments": {"source_id": web, "query": "hardware warranty"},
+                  "reason": "Read the saved page."}
+        model = ScriptedChat([plan("document", "web"), document_action(), action])
+        original_read = rag_core._read_rows
+        started, finished = threading.Event(), threading.Event()
+
+        def delayed_read(document_filter=None):
+            if document_filter:
+                with closing(sqlite3.connect(self.index)) as connection:
+                    connection.execute("SELECT * FROM documents").fetchall()
+                    started.set()
+                    time.sleep(.1)
+                    rows = original_read(document_filter)
+                finished.set()
+                return rows
+            return original_read(document_filter)
+
+        with patch.object(rag_core, "_read_rows", side_effect=delayed_read):
+            result = research_workflow.research_answer(
+                "Compare SmartHome Hub warranty across documents and web", self.store,
+                agent_client=model, document_filter=["hub.txt"], max_rounds=1, max_tool_calls=2)
+        self.assertTrue(started.is_set())
+        self.assertTrue(finished.is_set(), "A tool worker still owns the index after research returned")
+        self.assertEqual(result["stop_reason"], "tool_budget")
+        self.assertLessEqual(result["tool_calls"], 2)
 
 
 if __name__ == "__main__":

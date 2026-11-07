@@ -95,6 +95,22 @@ class EvaluationCheckTests(unittest.TestCase):
 
 
 class EvaluationIsolationTests(unittest.TestCase):
+    def test_document_modes_accept_complete_scoped_reads_without_calling_them_semantic(self):
+        case = next(case for case in evaluation.CASES if case.name == "doc_warranty")
+        for mode, status, expected in (("hybrid", "complete", True),
+                                      ("scoped_document", "complete", True),
+                                      ("lexical", "complete", False),
+                                      ("scoped_document", "error", False)):
+            with self.subTest(mode=mode, status=status):
+                result = {"answer": "3 years", "sources": [], "research_trace": [
+                    {"decision_source": "tool", "tool": "document_search",
+                     "status": status, "retrieval_mode": mode}]}
+                checks = {item["check"]: item for item in evaluation.check_result(case, result)}
+                check = checks["supported document retrieval mode"]
+                self.assertEqual(check["passed"], expected)
+                self.assertNotIn("actual semantic document retrieval", checks)
+                self.assertEqual(check["actual"], [mode] if status == "complete" else [])
+
     def test_fixture_preparation_never_reads_or_changes_the_original_index(self):
         embedding = SimpleNamespace(generate_embeddings=lambda inputs: SimpleNamespace(
             data=[SimpleNamespace(index=index, embedding=[1.0, 0.5]) for index, _ in enumerate(inputs)]))
