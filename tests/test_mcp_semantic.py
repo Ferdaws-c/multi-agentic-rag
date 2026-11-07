@@ -12,6 +12,7 @@ from unittest.mock import Mock, patch
 from mcp import Client
 
 import rag_core
+from embedding_index import write_metadata
 import source_connections
 from source_connections import SourceStore, example_database
 from space_mcp import build_server
@@ -59,6 +60,29 @@ class SemanticMCPTests(unittest.IsolatedAsyncioTestCase):
             await client.call_tool("document_search", {"query": "Hub hardware warranty"})
         factory.assert_called_once_with()
         self.assertEqual(embedding.generate_embeddings.call_count, 2)
+
+    async def test_mcp_adapter_preserves_known_model_identity_for_hybrid_search(self):
+        embedding = self.embedding_client()
+        embedding.model_id = "qwen3-embedding-0.6b-generic-cpu:1"
+        with closing(sqlite3.connect(self.index)) as connection, connection:
+            write_metadata(connection, embedding, 2)
+        async with Client(build_server(self.store, embedding_client=embedding)) as client:
+            result = await client.call_tool("document_search", {"query": "Hub hardware warranty"})
+        self.assertEqual(result.structured_content["retrieval_mode"], "hybrid")
+        self.assertFalse(result.structured_content["semantic_fallback"])
+
+    async def test_mcp_discloses_identity_mismatch_without_comparing_wrong_vectors(self):
+        embedding = self.embedding_client()
+        embedding.model_id = "qwen3-embedding-0.6b-generic-cpu:1"
+        with closing(sqlite3.connect(self.index)) as connection, connection:
+            write_metadata(connection, SimpleNamespace(model_id="other-model:1"), 2)
+        async with Client(build_server(self.store, embedding_client=embedding)) as client:
+            result = await client.call_tool("document_search", {"query": "Hub hardware warranty"})
+        payload = result.structured_content
+        self.assertEqual(payload["retrieval_mode"], "lexical")
+        self.assertTrue(payload["semantic_fallback"])
+        self.assertIn("Refresh index", " ".join(payload["warnings"]))
+        embedding.generate_embeddings.assert_not_called()
         json.dumps(payload)
 
     async def test_default_server_stays_model_free_and_reports_lexical(self):

@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-07T12:03:27.481521+00:00",
+  "evaluation": "Live local-AI multi-agent RAG on disposable synthetic sources",
+  "model": "qwen2.5-1.5b",
+  "embedding_model": "qwen3-embedding-0.6b",
+  "implementation_sha256": {
+    "agentic_evaluation.py": "8a785233b4e0f96e74298a65a39e7fbf192874f1a9d9af0b16d4501730328c8b",
+    "agent_roles.py": "bfa305339bbd4997854f5dc08aaa71eebc02e5d2d325993a1243e12e5d061b82",
+    "agent_sql_validation.py": "24f4f55b5354165898326f6f64bb48a3035d9b13b082895c0add3a23495c2cad",
+    "research_workflow.py": "bb27cf10498f8b385a0983b2ef78af8bf9e2f18de02b5310cde1a6e8f45925fc",
+    "space_mcp.py": "e30a98633aadb7020287ebe19bd2cbecd8d77805a16a5695ed29e997eb81a96a",
+    "source_connections.py": "d5916406d232a8db456189e95bbf9d23ac755c18c796d581fc174e170642b94c",
+    "web_sources.py": "ee79627c0fc0fdc3d79eb210129fba4bfd43cb55b92d4b6f4a3f76f9760599e6",
+    "rag_core.py": "9c471c12ed249b669a46599b7364de8b467374e41f264569905cc29ec5f83eba",
+    "model_compat.py": "cb968867fb69eedaef5c7c31f904caea466b6f400cab02beb801f1430656d70b",
+    "sdk_utils.py": "eba7180595a1f4b0ad1059405f40b4d7cfb996772983b56de9c08e38bff36f92",
+    "embedding_index.py": "f6d249854aee4308af09be918bc03fb4c76154788f19b47fb14e54960b9c897c"
+  },
+  "answer_mode": "grounded",
+  "max_rounds": 3,
+  "time_budget_seconds": 180,
+  "inference_backend": "Actual native local SDK; cached models only",
+  "scripted_agent_responses": false,
+  "corpus": {
+    "document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",
+    "database": "Synthetic three-product SQLite fixture; 2 products have stock > 30",
+    "web": "Synthetic 4-day shipping snapshot; .example URL is never contacted",
+    "live_web_url": null,
+    "isolated_workspace": true,
+    "user_data_modified": false
+  },
+  "limitations": [
+    "Small known-fact evaluation, not a general accuracy score or grading guarantee.",
+    "Offline fixtures test source coordination; only --live-web demonstrates an actual page fetch.",
+    "Native inference already in progress may exceed the between-step time budget."
+  ],
+  "cases": [
+    {
+      "case": "sql_filtered_count",
+      "question": "In the database, how many products have stock greater than 30? Use a read-only SQL count.",
+      "expected_status": "answered",
+      "expected_source_types": [
+        "database"
+      ],
+      "passed": true,
+      "latency_seconds": 28.566,
+      "checks": [
+        {
+          "check": "agentic mode",
+          "passed": true,
+          "actual": "agentic"
+        },
+        {
+          "check": "expected status",
+          "passed": true,
+          "actual": "answered"
+        },
+        {
+          "check": "nonempty answer",
+          "passed": true,
+          "actual": true
+        },
+        {
+          "check": "Research planner made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "Evidence evaluator made a real model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "retrieval went through MCP",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "count of 2",
+          "passed": true,
+          "actual": "There are 2 products with stock greater than 30 in the database."
+        },
+        {
+          "check": "evaluator accepted evidence",
+          "passed": true,
+          "actual": "sufficient_evidence"
+        },
+        {
+          "check": "requested source types",
+          "passed": true,
+          "actual": [
+            "database"
+          ]
+        },
+        {
+          "check": "source passages retained",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "database specialist made a model decision",
+          "passed": true,
+          "actual": 1
+        },
+        {
+          "check": "actual filtered COUNT SQL",
+          "passed": true,
+          "actual": [
+            {
+              "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+              "parameters": [
+                30
+              ],
+              "source_id": "e545a0ba2acf4c2eb34182cd27c8590e"
+            }
+          ]
+        },
+        {
+          "check": "filtered COUNT preserves the requested condition",
+          "passed": true,
+          "actual": "Checked threshold-boundary, duplicate-stock and unrelated-value counterexamples."
+        },
+        {
+          "check": "selected evidence matches the successful filtered COUNT request",
+          "passed": true,
+          "actual": [
+            {
+              "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+              "parameters": [
+                30
+              ],
+              "source_id": "e545a0ba2acf4c2eb34182cd27c8590e"
+            }
+          ]
+        },
+        {
+          "check": "SQL evidence returns 2",
+          "passed": true,
+          "actual": [
+            "count = 2"
+          ]
+        }
+      ],
+      "status": "answered",
+      "answer_method": "generated",
+      "research_mode": "agentic",
+      "research_rounds": 1,
+      "agentic_status": "complete",
+      "stop_reason": "sufficient_evidence",
+      "result": {
+        "answer": "There are 2 products with stock greater than 30 in the database.",
+        "sources": [
+          {
+            "id": "e545a0ba2acf4c2eb34182cd27c8590e:AI query:1",
+            "source_type": "database",
+            "filename": "SYNTHETIC_example_products.sqlite · AI query",
+            "section": "AI query",
+            "content": "count = 2",
+            "excerpt": "count = 2",
+            "source_id": "e545a0ba2acf4c2eb34182cd27c8590e",
+            "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "queried_at": "2026-11-07T12:03:57.448068+00:00",
+            "truncated": false,
+            "parameters": [
+              30
+            ],
+            "evidence_id": "E1"
+          }
+        ],
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 23.01390790000005,
+          "generation": 5.551058099998045,
+          "total": 28.565031900001486
+        },
+        "generation_attempts": 1,
+        "claims_verified": true,
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 78,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 3,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "e545a0ba2acf4c2eb34182cd27c8590e"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This query will retrieve the number of products with stock greater than 30 from",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 8975,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "SELECT COUNT(*) FROM `products` WHERE stock > 30 LIMIT 1;",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Executes a read-only SQL count on the specified table using the provided filters",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 8373,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "e545a0ba2acf4c2eb34182cd27c8590e",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 30
+                }
+              ]
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 8,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "e545a0ba2acf4c2eb34182cd27c8590e",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 30
+                }
+              ]
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "query_parameters": [
+              30
+            ],
+            "source_id": "e545a0ba2acf4c2eb34182cd27c8590e"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence contains the necessary SQL query to retrieve the count of products'",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 5530,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 5551,
+            "evidence_count": 1
+          }
+        ],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "tool_calls": 3,
+        "agentic_status": "complete",
+        "answer_kind": "research",
+        "warnings": [],
+        "source_types": [
+          "database"
+        ]
+      }
+    }
+  ],
+  "actual_chat_model_id": "qwen2.5-1.5b-instruct-generic-cpu:4",
+  "state": "complete",
+  "summary": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1,
+    "actual_model_decision_steps": 4
+  }
+}

@@ -142,6 +142,9 @@ class EvaluationIsolationTests(unittest.TestCase):
             with self.subTest(missing=missing):
                 chat = SimpleNamespace(is_cached=missing != "chat", is_loaded=False, load=Mock(), download=Mock())
                 embed = SimpleNamespace(is_cached=missing != "embedding", is_loaded=False, load=Mock(), download=Mock())
+                for model in (chat, embed):
+                    model.id = "fixture-cpu:1"
+                    model.info = SimpleNamespace(runtime=SimpleNamespace(device_type="CPU", execution_provider="CPUExecutionProvider"))
                 manager = SimpleNamespace(catalog=SimpleNamespace(get_model=Mock(side_effect=[chat, embed])))
                 with patch.object(sdk_utils, "init_sdk", return_value=manager):
                     with self.assertRaisesRegex(RuntimeError, "No model download was started"):
@@ -156,6 +159,9 @@ class EvaluationIsolationTests(unittest.TestCase):
         embed = SimpleNamespace(is_cached=True, is_loaded=False, load=Mock(), download=Mock(), unload=Mock(),
                                 get_embedding_client=Mock(return_value="embedding-client"))
         manager = SimpleNamespace(catalog=SimpleNamespace(get_model=Mock(side_effect=[chat, embed])))
+        for model in (chat, embed):
+            model.id = "fixture-cpu:1"
+            model.info = SimpleNamespace(runtime=SimpleNamespace(device_type="CPU", execution_provider="CPUExecutionProvider"))
         with patch.object(sdk_utils, "init_sdk", return_value=manager):
             client, embedding, owned = evaluation._cached_models("cached-model")
         self.assertEqual((client, embedding), ("chat-client", "embedding-client"))

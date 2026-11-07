@@ -134,6 +134,11 @@ def _valid_vector(vector: Any) -> bool:
 class _CheckedEmbeddingClient:
     """Detect unavailable/incompatible embeddings instead of claiming hybrid search."""
 
+    @property
+    def model_id(self):
+        # Preserve identity through the MCP vector-validation adapter.
+        return getattr(self.client, "model_id", None)
+
     def __init__(self, client, rows: list[dict]):
         self.client = client
         self.used = False

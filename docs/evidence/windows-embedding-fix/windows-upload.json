@@ -1,0 +1,45 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.14",
+  "requested_device": "auto",
+  "scope": "Actual Streamlit UploadedFile + Space attachment handler; not a completed browser upload.",
+  "model_responses_mocked": false,
+  "user_data_modified": false,
+  "source_sha256_lf": {
+    "sdk_utils.py": "6acfcc77cc1521e0bbfe268ef53293d0eec4879ff7d2966535c051be4bb1b6e7",
+    "ingest.py": "5be9190f6c9d54ff098bfde7b51b1f7296fa138e95b542e6a97229bfffcdee2e",
+    "rag_core.py": "d69899a3362dfbf25b72958e37da123efa717ae2224ac48044249b13b84f0786",
+    "embedding_index.py": "f6d249854aee4308af09be918bc03fb4c76154788f19b47fb14e54960b9c897c",
+    "chat_uploads.py": "5b700676e2dadbd4492fe52f49be2e6eb2396f6a00f862ab8d3bf867d4a04ef7",
+    "space_mcp.py": "ac0876b2127038479e01815828d8947a7627c4eea1932106d2cc6b4beb820af4"
+  },
+  "providers": [
+    {
+      "name": "CUDAExecutionProvider",
+      "is_registered": false
+    },
+    {
+      "name": "WebGpuExecutionProvider",
+      "is_registered": false
+    }
+  ],
+  "embedding_model_id": "qwen3-embedding-0.6b-generic-cpu:1",
+  "status": "Pass",
+  "upload_names": [
+    "Windows_upload_check.docx"
+  ],
+  "indexed_files": [
+    "Windows_upload_check.docx",
+    "original.txt"
+  ],
+  "index_metadata": {
+    "format": 1,
+    "model_id": "qwen3-embedding-0.6b-generic-cpu:1",
+    "dimensions": 1024,
+    "chunker": "sections-1200-160-v1"
+  },
+  "original_source_preserved": true,
+  "upload_bytes_preserved": true,
+  "semantic_query_found": "MAPLE-27",
+  "legacy_index_rebuilt": true
+}

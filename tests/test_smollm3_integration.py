@@ -59,6 +59,8 @@ class SmolLM3IntegrationTests(unittest.TestCase):
         embed = SimpleNamespace(id="embedding:1", is_cached=True, is_loaded=True,
                                 load=Mock(), unload=Mock(), download=Mock(), get_embedding_client=Mock(return_value="embedding"))
         manager = SimpleNamespace(catalog=SimpleNamespace(get_model=Mock(side_effect=[chat, embed])))
+        for model in (chat, embed):
+            model.info = SimpleNamespace(runtime=SimpleNamespace(device_type="CPU", execution_provider="CPUExecutionProvider"))
         with patch.object(sdk_utils, "init_sdk", return_value=manager), patch.object(evaluation, "ensure_smollm3_template_compat", side_effect=lambda model: events.append("compatibility " + model.id)) as compat:
             result = evaluation._cached_models("smollm3-3b")
         self.assertEqual(result, ("chat", "embedding", [chat]))

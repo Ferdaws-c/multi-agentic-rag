@@ -1,0 +1,63 @@
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+2026-11-07 14:59:53.430 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:54.883 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:55.757 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:56.063 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:57.166 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:57.742 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:58.123 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:58.956 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 14:59:59.525 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:00.179 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:00.509 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:01.420 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:01.873 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:03.305 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:03.647 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:12.676 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:16.506 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:17.392 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:18.951 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:20.107 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:21.691 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:22.809 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:24.466 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:25.637 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:27.008 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:28.487 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:29.536 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:30.235 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:30.817 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-07 15:00:31.400 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Accelerated model load failed; trying the same model alias on CPU.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+Provider discovery failed; selecting a built-in CPU variant.
+----------------------------------------------------------------------
+Ran 394 tests in 50.870s
+
+OK
+  manual.txt: 8 chunks
+  manual.txt: 2 chunks
+  guide.md: 1 chunks
+  inventory.csv: 1 chunks
+  records.json: 1 chunks
