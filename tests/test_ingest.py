@@ -2,6 +2,7 @@
 from contextlib import ExitStack
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 from types import SimpleNamespace
@@ -40,12 +41,12 @@ class IngestionTests(unittest.TestCase):
         self.temp.cleanup()
 
     def seed(self, name="previous.txt", content="Previously indexed and still usable."):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             ingest.init_database(conn)
             ingest.insert_chunks(conn, [{"filename": name, "content": content, "embedding": [1.0, 0.5, 0.2]}])
 
     def rows(self):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             return conn.execute("SELECT filename, content, embedding FROM documents ORDER BY filename").fetchall()
 
     def test_failed_full_rebuild_preserves_existing_index(self):
@@ -94,7 +95,7 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(result["files"][0]["filename"], "warranty.txt")
 
     def test_legacy_schema_migration_keeps_existing_rows(self):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("CREATE TABLE documents (id INTEGER PRIMARY KEY AUTOINCREMENT, filename TEXT NOT NULL, content TEXT NOT NULL, embedding TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)")
             conn.execute("INSERT INTO documents(filename,content,embedding) VALUES('legacy.txt','Old content','[1, 0.5]')")
             conn.commit()

@@ -27,3 +27,18 @@ authorized public queries, never local content.
 MCP mapping requires verified negotiation lifecycle and tools; local signatures alone are MCP-like.
 Contract tests cover success missing/conflicting evidence invalid citation denied source missing
 model parse failure timeout and cancellation. Breaking changes need ADR and affected-owner review.
+
+## Implemented Space internal index contract - candidate PR #3
+
+This is separate from the proposed HTTP routes above. The derived SQLite index stores one
+embedding identity: exact variant ID, dimensions, index format and chunker version. Actual Foundry
+clients identify their selected variant with `model_id`; wrappers must forward it. An unknown or
+changed identity requires complete re-embedding from preserved sources before incremental writes.
+Rows and identity metadata commit together; concurrent identity changes abort publication.
+Semantic retrieval validates metadata and rows from one read snapshot. Exact-text retrieval can
+remain available without comparing incompatible vectors. MCP explicitly labels such a fallback.
+
+`ModelSetupError` and `IndexCompatibilityError` carry display-safe recovery instructions. No raw
+native model exception is presented by load/embedding operations. External question/citation and
+source-permission contracts are unchanged. See [the fix](../WINDOWS_EMBEDDING_FIX.md); owner review
+and independent acceptance remain pending.

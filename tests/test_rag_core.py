@@ -1,6 +1,7 @@
 """Regression tests for grounded retrieval using a temporary local index."""
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 from types import SimpleNamespace
@@ -49,10 +50,36 @@ class GroundingTests(unittest.TestCase):
         self.temp.cleanup()
 
     def write_rows(self, rows):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("DROP TABLE IF EXISTS documents")
             conn.execute("CREATE TABLE documents (id INTEGER PRIMARY KEY, filename TEXT, content TEXT, embedding TEXT, page INTEGER, section TEXT)")
             conn.executemany("INSERT INTO documents(filename,content,embedding,page,section) VALUES (?,?,?,?,?)", [(name, content, json.dumps([1.0, 0.0]), page, section) for name, content, page, section in rows])
+
+    def test_index_connection_closes_before_returning_rows(self):
+        connections = []
+        real_connect = sqlite3.connect
+
+        def connect(*args, **kwargs):
+            connection = real_connect(*args, **kwargs)
+            connections.append(connection)
+            return connection
+
+        with patch.object(rag.sqlite3, "connect", side_effect=connect):
+            rows = rag._read_rows()
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(len(connections), 1)
+        with self.assertRaises(sqlite3.ProgrammingError):
+            connections[0].execute("SELECT 1")
+
+    def test_index_connection_closes_on_invalid_schema(self):
+        with closing(sqlite3.connect(self.db)) as connection, connection:
+            connection.execute("DROP TABLE documents")
+            connection.execute("CREATE TABLE documents (filename TEXT)")
+        connection = sqlite3.connect(self.db)
+        with patch.object(rag.sqlite3, "connect", return_value=connection):
+            self.assertEqual(rag._read_rows(), [])
+        with self.assertRaises(sqlite3.ProgrammingError):
+            connection.execute("SELECT 1")
 
     def test_wrong_warranty_quantity_falls_back_to_exact_evidence(self):
         shown = []
@@ -413,7 +440,7 @@ class GroundingTests(unittest.TestCase):
         self.assertIn("5 years", second[0]["content"])
 
     def test_legacy_schema_without_metadata_remains_usable(self):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("DROP TABLE documents")
             conn.execute("CREATE TABLE documents(id INTEGER PRIMARY KEY, filename TEXT, content TEXT, embedding TEXT)")
             conn.execute("INSERT INTO documents VALUES (1, 'old.txt', 'The hardware warranty is 3 years.', ?)", (json.dumps([1.0, 0.0]),))

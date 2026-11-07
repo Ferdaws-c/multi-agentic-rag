@@ -10,6 +10,16 @@
 
 ## Current focus
 
+**7 November update:** Windows + Python 3.12 is our primary platform. Use the
+[Windows setup guide](WINDOWS_SETUP.md), `start.ps1` and the
+[actual Windows evidence](evidence/windows/README.md). An integrated MVP exists;
+the research instructions below describe the historical Sprint 1 milestone.
+Use the current [English professor report guidance](REPORT_TEMPLATE.md) for future reports.
+The [Windows candidate PR](https://github.com/Ferdaws-c/multi-agentic-rag/pull/2) needs Amer's
+latest-commit review and Ferdaws's approval. Native-model quality gaps remain open even with green CI.
+
+### Historical Sprint 1 focus
+
 **Read first:** [What we are building together](PROJECT_OVERVIEW.md). It shows the complete user
 journey, the component owners and one shared question that all four research reports will explain.
 Your linked brief below specifies what you will build later, its inputs/outputs, teammate handoffs,

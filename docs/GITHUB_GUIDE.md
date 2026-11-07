@@ -66,6 +66,12 @@ AI assistants must never invent Amer's confirmation or merge on behalf of review
 
 ## Current enforcement limit
 
+**Windows checks (Python 3.12)** is a mandatory CI gate. Do not merge if it fails or has not run.
+The macOS compatibility job also runs the full suite without ignoring failures. CI uses scripted
+models; review the separate real-Windows inference evidence as well. The November 7 API check
+returned HTTP 403 for private-repository branch protection on the current plan. This limitation
+does not authorize bypassing the Windows gate or the human review rules.
+
 GitHub currently reports that the saved `main` protection settings are **not enforced** for this
 private repository on its current plan. These are mandatory team rules even if GitHub displays a
 push or merge button. The guide does not claim that direct pushes are technically blocked.

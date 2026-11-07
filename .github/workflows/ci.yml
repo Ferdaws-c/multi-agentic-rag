@@ -2,20 +2,74 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONUTF8: "1"
+  # This suite uses scripted models; it does not download or validate LLMs.
 jobs:
-  foundations:
-    name: Foundations checks
-    runs-on: ubuntu-latest
+  tests:
+    name: ${{ matrix.platform }} checks (Python 3.12)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows
+            os: windows-latest
+            requirements: requirements-windows.lock.txt
+          - platform: macOS
+            os: macos-15
+            requirements: requirements-local.lock.txt
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: python -m unittest discover -s tests -v
-      - run: python scripts/audit_plan.py
-      - run: python -m compileall -q backend scripts
-# Add component and dependency scans when actual dependencies and components are introduced.
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ matrix.requirements }}
+      - name: Install complete application dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r "${{ matrix.requirements }}"
+          python -m pip check
+      - name: Verify real package imports and SDK variant
+        run: python scripts/check_environment.py
+      - name: Run all regressions (scripted models, real SQLite and MCP)
+        run: python -m unittest discover -s tests -v 2>&1 | tee regression.log
+      - name: Audit project governance
+        run: python scripts/audit_plan.py
+      - name: Compile application and tooling
+        run: python -m compileall -q backend scripts tests app.py ingest.py rag_core.py research_workflow.py space_mcp.py sdk_utils.py
+      - name: Check Windows launcher syntax
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $parseErrors = $null
+          $tokens = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/start.ps1", [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors) { $parseErrors | Write-Error; exit 1 }
+      - name: Launch Streamlit through PowerShell (no models)
+        if: runner.os == 'Windows'
+        run: python scripts/check_streamlit_start.py --output streamlit-startup.json
+      - name: Record installed packages
+        if: always()
+        run: python -m pip freeze > installed-packages.txt
+      - name: Retain CI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-${{ matrix.platform }}-python312
+          path: |
+            regression.log
+            installed-packages.txt
+            streamlit-startup.json
+          retention-days: 14

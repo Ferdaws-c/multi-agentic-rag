@@ -1,0 +1,3091 @@
+{
+  "review_date": "2026-11-07",
+  "source_commit": "e89225b32dcc1d1ed2df4a27dc1e7598e0799427",
+  "method": "All tracked docs bytes read; narrative sections reviewed, diagrams inspected, JSON recursively parsed and summarized. Historical evidence is not a current execution or independent acceptance.",
+  "files": [
+    {
+      "path": "docs/CONNECTED_RESEARCH.md",
+      "bytes": 19888,
+      "sha256": "5badb71d1b96c923d2f70532edd31cfdf3bce14a4d01e012034679b0eded79d6",
+      "characters_read": 19870,
+      "headings": [
+        "# Agentic research in Space\r",
+        "## Set it up\r",
+        "## Architecture\r",
+        "## MCP interface\r",
+        "## SQLite boundaries\r",
+        "## Web boundaries\r",
+        "## Validate\r"
+      ]
+    },
+    {
+      "path": "docs/TEACHER_DEMO.md",
+      "bytes": 12455,
+      "sha256": "4162543e09edf19881800a0dd0f7f68466c9f3d0e70ec7cd2c0e95884efed23e",
+      "characters_read": 12422,
+      "headings": [
+        "# Demonstrating Space to your teacher\r",
+        "## Prepare three source types\r",
+        "## Show one source at a time\r",
+        "## Demonstrate coordination across sources\r",
+        "## Demonstrate an honest boundary\r",
+        "## Describe the implementation precisely\r",
+        "## Reproduce a live-AI evaluation without touching your workspace\r"
+      ]
+    },
+    {
+      "path": "docs/TEACHER_REQUIREMENTS.md",
+      "bytes": 8579,
+      "sha256": "95974cc4e4b87ded729838ba92b1b74858c9b7ada4a92cdd29c28fcb1ed9831d",
+      "characters_read": 8572,
+      "headings": [
+        "# Mapping the requested extension to Space\r",
+        "## Evidence to present\r"
+      ]
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 4310,
+      "sha256": "5a2bcbea06b1d287f2e4b091d80ff8023b921df27968f774df0160cf7bef108e",
+      "characters_read": 4310,
+      "headings": [
+        "# Validation record\r",
+        "## Completed offline checks\r",
+        "## Historical investigations\r",
+        "## Comprehensive native scope\r"
+      ]
+    },
+    {
+      "path": "docs/agentic-combined-validation.json",
+      "bytes": 36137,
+      "sha256": "ace406c033c4694a0e38c0992716914fc672af78ad4158d56bb37d851d0f0ed0",
+      "characters_read": 36121,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 2,
+          "failed": 0,
+          "total": 2,
+          "actual_model_decision_steps": 15
+        }
+      },
+      "cases": [
+        {
+          "case": "combined_sources",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_live_sources",
+          "passed": true,
+          "failed_checks": []
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/agentic-final-evaluation.json",
+      "bytes": 91346,
+      "sha256": "d0fe9bc9c9768bc16d70e665c18946d5d94555618ae7e3401978ba75dbd851a4",
+      "characters_read": 91294,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 5,
+          "failed": 2,
+          "total": 7,
+          "actual_model_decision_steps": 42
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "web_shipping",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance",
+            "database evidence establishes total of 3"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_live_sources",
+          "passed": false,
+          "failed_checks": [
+            "documentation examples",
+            "web provenance"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/README.md",
+      "bytes": 7768,
+      "sha256": "176a8b5c297c5f986573500e2c6732a2664db547203a68eeaaa7fb3cda012255",
+      "characters_read": 7768,
+      "headings": [
+        "# Evaluation records\r"
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agent_roles_native_smoke.json",
+      "bytes": 12579,
+      "sha256": "a779954c1fe1037daed27b23681c433d46955e714e0049a28b9752ecde4f597d",
+      "characters_read": 12579,
+      "json_valid": true,
+      "summary": {
+        "passed": 6,
+        "total": 7
+      }
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-before-body-phrase-ranking.json",
+      "bytes": 84805,
+      "sha256": "a20541c1226f35a65f893009eaec809e4b7587c9f18cbf26908d932aec88c38d",
+      "characters_read": 84758,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 5,
+          "failed": 2,
+          "total": 7,
+          "actual_model_decision_steps": 37
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "web_shipping",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "4-day shipping",
+            "web provenance"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_live_sources",
+          "passed": false,
+          "failed_checks": [
+            "documentation examples",
+            "web provenance"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-before-recovery.json",
+      "bytes": 35359,
+      "sha256": "35d306b7e22e8963cca98669306f196588a9546c0bc53b8761592a4ad83f58d0",
+      "characters_read": 35359,
+      "json_valid": true,
+      "summary": {
+        "state": "interrupted_for_recovery_fix"
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "retrieval went through MCP",
+            "3-year warranty",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "document specialist made a model decision",
+            "actual semantic document retrieval"
+          ]
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "count of 2",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "actual filtered COUNT SQL",
+            "selected evidence matches the successful filtered COUNT request",
+            "SQL evidence returns 2"
+          ]
+        },
+        {
+          "case": "web_shipping",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance"
+          ]
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "retrieval went through MCP",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "document specialist made a model decision",
+            "database specialist made a model decision",
+            "web specialist made a model decision",
+            "web provenance",
+            "actual semantic document retrieval",
+            "database evidence establishes total of 3"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-before-short-specialists.json",
+      "bytes": 59777,
+      "sha256": "030a6530b1e57b86dbf8407fa505fda505872788182b3081f3a85b146e055721",
+      "characters_read": 59756,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "actual_model_decision_steps": 32
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "web_shipping",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "database specialist made a model decision",
+            "web provenance",
+            "database evidence establishes total of 3"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-before-text-query-cleanup.json",
+      "bytes": 72339,
+      "sha256": "c94da5e19e47d572693fffa0a2b4e8f3a7bbb2a1247d98aa7211f6deefa7d092",
+      "characters_read": 72319,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 5,
+          "failed": 2,
+          "total": 7,
+          "actual_model_decision_steps": 33
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "web_shipping",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance",
+            "database evidence establishes total of 3"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_live_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "3-year warranty",
+            "three products",
+            "documentation examples",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance",
+            "database evidence establishes total of 3"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-live-qwen.json",
+      "bytes": 40222,
+      "sha256": "75013f7154af319b4725dbe3167c01bd5c477721012d38e4f11fec5a5774a8f9",
+      "characters_read": 40222,
+      "json_valid": true,
+      "summary": {
+        "summary": {
+          "passed": 0,
+          "failed": 5,
+          "total": 5,
+          "actual_model_decision_steps": 25
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "3-year warranty",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained"
+          ]
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "count of 2",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "SQL evidence returns 2"
+          ]
+        },
+        {
+          "case": "web_shipping",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "retrieval went through MCP",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance"
+          ]
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "retrieval went through MCP",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance",
+            "actual semantic document retrieval",
+            "database evidence establishes total of 3"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": false,
+          "failed_checks": [
+            "expected status"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-live-refined.json",
+      "bytes": 11505,
+      "sha256": "6a2d7539f108e727dcf6b054721737c8cc7c19e08b85be8e19da980b121a9161",
+      "characters_read": 11505,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 0,
+          "failed": 2,
+          "total": 2,
+          "actual_model_decision_steps": 2
+        }
+      },
+      "cases": [
+        {
+          "case": "sql_filtered_count",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Research planner made a real model decision",
+            "Evidence evaluator made a real model decision",
+            "retrieval went through MCP",
+            "count of 2",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "database specialist made a model decision",
+            "actual filtered COUNT SQL",
+            "selected evidence matches the successful filtered COUNT request",
+            "SQL evidence returns 2"
+          ]
+        },
+        {
+          "case": "live_web",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "documentation examples",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-live-research.json",
+      "bytes": 52922,
+      "sha256": "478ecc4ee3544668b722e2b2c6d9e5a54337f55c1e0446f39c36dd8f3ff55ff2",
+      "characters_read": 52886,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "actual_model_decision_steps": 24
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "count of 2",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "actual filtered COUNT SQL",
+            "selected evidence matches the successful filtered COUNT request",
+            "SQL evidence returns 2"
+          ]
+        },
+        {
+          "case": "web_shipping",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_sources",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Evidence evaluator made a real model decision",
+            "documentation examples",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-ordered-output-initial.json",
+      "bytes": 51382,
+      "sha256": "ec8faa138a7d32823b0b95d08a0ce5c448704fbd9168157b32c5638025bbc5c0",
+      "characters_read": 51368,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "actual_model_decision_steps": 25
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "count of 2",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "actual filtered COUNT SQL",
+            "filtered COUNT preserves the requested condition",
+            "selected evidence matches the successful filtered COUNT request",
+            "SQL evidence returns 2"
+          ]
+        },
+        {
+          "case": "web_shipping",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Research planner made a real model decision",
+            "Evidence evaluator made a real model decision",
+            "retrieval went through MCP",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "document specialist made a model decision",
+            "database specialist made a model decision",
+            "web specialist made a model decision",
+            "web provenance",
+            "actual semantic document retrieval",
+            "database evidence establishes total of 3"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": true,
+          "failed_checks": []
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-phi-initial-timeout.json",
+      "bytes": 565,
+      "sha256": "fc3cd01f0a02945f216446f834ab24aa040f37ff8423e122857078019f230aa5",
+      "characters_read": 565,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-prefix-scopes-native.json",
+      "bytes": 61857,
+      "sha256": "dd4ad8e8dde65771a777dd769ca747f199bf074b8ac92c380b7545635b84ebad",
+      "characters_read": 61844,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 4,
+          "failed": 2,
+          "total": 6,
+          "actual_model_decision_steps": 29
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "web_shipping",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance"
+          ]
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance",
+            "database evidence establishes total of 3"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": true,
+          "failed_checks": []
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-reason-first-qwen.json",
+      "bytes": 91346,
+      "sha256": "d0fe9bc9c9768bc16d70e665c18946d5d94555618ae7e3401978ba75dbd851a4",
+      "characters_read": 91294,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 5,
+          "failed": 2,
+          "total": 7,
+          "actual_model_decision_steps": 42
+        }
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "web_shipping",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_sources",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "3-year warranty",
+            "three products",
+            "4-day shipping",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "web provenance",
+            "database evidence establishes total of 3"
+          ]
+        },
+        {
+          "case": "unsupported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "live_web",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "combined_live_sources",
+          "passed": false,
+          "failed_checks": [
+            "documentation examples",
+            "web provenance"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-required-source-validation-trial.json",
+      "bytes": 6401,
+      "sha256": "ff0c2c149d80671cfdf33a4220a1a81042221747902d9a92b7bbcd1fed661dcc",
+      "characters_read": 6401,
+      "json_valid": true,
+      "summary": {
+        "state": "running"
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "Research planner made a real model decision",
+            "Evidence evaluator made a real model decision",
+            "retrieval went through MCP",
+            "3-year warranty",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "document specialist made a model decision",
+            "actual semantic document retrieval"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-source-routing-before-validation.json",
+      "bytes": 13363,
+      "sha256": "5870281d1df91144213d618f35360b2e60718edff7e34ff70615281583352c78",
+      "characters_read": 13359,
+      "json_valid": true,
+      "summary": {
+        "state": "running"
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": false,
+          "failed_checks": [
+            "expected status",
+            "3-year warranty",
+            "evaluator accepted evidence",
+            "requested source types",
+            "source passages retained",
+            "document specialist made a model decision",
+            "actual semantic document retrieval"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/agentic-sql-native-verified.json",
+      "bytes": 9476,
+      "sha256": "91b10ae1f8e892cc899bc07b1daf9f6b80b3a4bdd35963bc22f1edf1d4596065",
+      "characters_read": 9473,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "actual_model_decision_steps": 3
+        }
+      },
+      "cases": [
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/evaluator-format-probe-facts_first.json",
+      "bytes": 37893,
+      "sha256": "f21b9803326b65ff3b109e26a222f3a81ba40109e30ce126ddd42fa6d65df7ff",
+      "characters_read": 37843,
+      "json_valid": true,
+      "summary": {
+        "passed": 3,
+        "total": 4
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/evaluator-format-probe-facts_first_flags.json",
+      "bytes": 12935,
+      "sha256": "28f736d6b846c4ac2415db8bae07e31d597049901e13b89f6ecac8561cb00d34",
+      "characters_read": 12917,
+      "json_valid": true,
+      "summary": {
+        "passed": 1,
+        "total": 1
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": null,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/evaluator-format-probe-facts_first_kinds.json",
+      "bytes": 46646,
+      "sha256": "10d2f2ed7de80f6b0768fd49eedbc0a199214b4af3d4d7ccd84293880e3dcc67",
+      "characters_read": 46596,
+      "json_valid": true,
+      "summary": {
+        "passed": 2,
+        "total": 4
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/evaluator-format-probe-plain_short.json",
+      "bytes": 32976,
+      "sha256": "676d15cefc80d4f526b3ba22bdeb8834f89747ab6f4c9e3538aba7ce6ef3c889",
+      "characters_read": 32926,
+      "json_valid": true,
+      "summary": {
+        "passed": 2,
+        "total": 4
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": true,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/evaluator-format-probe-plain_unconstrained.json",
+      "bytes": 38196,
+      "sha256": "55bec4b3e9a7253a685b178f793081e71cb3ea9686f3e2ac1869383dbbcc5c41",
+      "characters_read": 38112,
+      "json_valid": true,
+      "summary": {
+        "passed": 0,
+        "total": 4
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/evaluator-format-summary.json",
+      "bytes": 17192,
+      "sha256": "4c012a33709df500f8f7c645e4d82e57f4b74c5bdd7f57aaf436f2fb098aa122",
+      "characters_read": 17192,
+      "json_valid": true,
+      "summary": {
+        "scope": "Actual cached Qwen2.5-1.5B evaluator format investigation; no core edits; paired public/synthetic evidence only"
+      }
+    },
+    {
+      "path": "docs/evaluations/archive/ordered-evaluator-native-diagnostic.json",
+      "bytes": 1177,
+      "sha256": "dac1ebe23a94098772fe999b65b8aebc6bfdc4df7920f9f0236a7a26081f3dc5",
+      "characters_read": 1177,
+      "json_valid": true
+    },
+    {
+      "path": "docs/evaluations/archive/planner-short-output-diagnostic.json",
+      "bytes": 1431,
+      "sha256": "44a85c56ee859b36af5aac1906104c7f36260449d1b9e93ff398f312b8a3d423",
+      "characters_read": 1431,
+      "json_valid": true
+    },
+    {
+      "path": "docs/evaluations/archive/short-specialists-native-trial.json",
+      "bytes": 1675,
+      "sha256": "58e1aabb77b142e9709a5fbcc61f3bb70eafdb03f73b93eb059664e1a49b2234",
+      "characters_read": 1675,
+      "json_valid": true
+    },
+    {
+      "path": "docs/evaluations/archive/structured-output-enum-diagnostic.json",
+      "bytes": 402,
+      "sha256": "2cea9b3096406f2b62ba30104966cc02b73328e8f62ddb1e21db920461920786",
+      "characters_read": 402,
+      "json_valid": true
+    },
+    {
+      "path": "docs/evaluations/archive/teacher-before-named-web-scope.json",
+      "bytes": 18365,
+      "sha256": "46e0ecc00f83dedac1c4e1d74bb2ef741f5b171d4fc7cff657fb9d4542da259d",
+      "characters_read": 18338,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 0,
+          "failed": 1,
+          "total": 1,
+          "actual_model_decision_steps": 5
+        }
+      },
+      "cases": [
+        {
+          "case": "combined_live_sources",
+          "passed": false,
+          "failed_checks": [
+            "documentation examples",
+            "web provenance"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "model_compat.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "sdk_utils.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/teacher-named-web-scope-first-pass.json",
+      "bytes": 17677,
+      "sha256": "876c85e9ed5c82d20550b86a615f94b5716a8db444cbe4a0f1a3bc94c4161061",
+      "characters_read": 17676,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "actual_model_decision_steps": 6
+        }
+      },
+      "cases": [
+        {
+          "case": "combined_live_sources",
+          "passed": true,
+          "failed_checks": []
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "model_compat.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "sdk_utils.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/archive/web-evaluator-prompt-trials.json",
+      "bytes": 2101,
+      "sha256": "6828088625f715223116055ddf08fc83547b2ec336bf700cec0eb60cb33b9ff3",
+      "characters_read": 2101,
+      "json_valid": true
+    },
+    {
+      "path": "docs/evaluations/database-agentic-ai-ui-check.json",
+      "bytes": 7727,
+      "sha256": "312fb675e4a764902bf5e406a1f8fbcacf48e80de4212277c1233084641ca5ba",
+      "characters_read": 7726,
+      "json_valid": true,
+      "summary": {
+        "passed": true
+      }
+    },
+    {
+      "path": "docs/evaluations/evaluator-fact-coverage-check.json",
+      "bytes": 13014,
+      "sha256": "a6859849491cec5819ecf44ef888219f28a413fb007cb1b0d00ece9b1b1143a3",
+      "characters_read": 12998,
+      "json_valid": true,
+      "summary": {
+        "passed": 1,
+        "total": 4,
+        "scope": "Actual native evaluator only; paired factual adequacy checks, not end-to-end research"
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-chat-after-fix.json",
+      "bytes": 21069,
+      "sha256": "77150e9c710daa1bf5710f658be7ee24b54be9c0c191786fdce529b89f8dab43",
+      "characters_read": 21063,
+      "json_valid": true,
+      "summary": {
+        "passed": 1,
+        "total": 2
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-chat-evaluation.json",
+      "bytes": 69592,
+      "sha256": "c3b7a6bd78799ec6512fb7ebb030781f79d8df5b285a6131fb570576225effc9",
+      "characters_read": 69376,
+      "json_valid": true,
+      "summary": {
+        "passed": 1,
+        "total": 7
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-chat-final.json",
+      "bytes": 15396,
+      "sha256": "eca5b9fedbb943018ca1498a5952d2bfc075b5cf643319950f989432762d3b38",
+      "characters_read": 15386,
+      "json_valid": true,
+      "summary": {
+        "passed": 0,
+        "total": 1
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-chat-fixed.json",
+      "bytes": 97061,
+      "sha256": "76f569968681b062f05969131184682b6bae6922597fdbc6e85084c679826853",
+      "characters_read": 88369,
+      "json_valid": true,
+      "summary": {
+        "passed": 2,
+        "total": 8
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-chat-verified.json",
+      "bytes": 96050,
+      "sha256": "cc29e63ea4432ae117a0c4a7c8fbcf91c2ec19181c60b2fac5d86b9eac2ce305",
+      "characters_read": 87413,
+      "json_valid": true,
+      "summary": {
+        "passed": 3,
+        "total": 8
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-completed.json",
+      "bytes": 60016,
+      "sha256": "a48706f786bc1e447f3a7b8aa12fc09adda22bb2a8b5621ba82fe959dba6c4d4",
+      "characters_read": 51431,
+      "json_valid": true,
+      "summary": {
+        "passed": 3,
+        "total": 6
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-final-rechecks.json",
+      "bytes": 37473,
+      "sha256": "b31fb32c5f022ee2b369dc1ffdcef6b782f294193ea1b5c585c32477e21092bd",
+      "characters_read": 33082,
+      "json_valid": true,
+      "summary": {
+        "passed": 1,
+        "total": 4
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-fix-results.json",
+      "bytes": 93342,
+      "sha256": "064d92cccf5e320a3013ebf793461a7693dc38f3bff4229ee9f0632b87fe8030",
+      "characters_read": 84748,
+      "json_valid": true,
+      "summary": {
+        "passed": 8,
+        "total": 8,
+        "aggregation": "Latest completed focused rerun for each case. This is an aggregate of regression runs, not a claim of one uninterrupted run. Original run, output and implementation hashes are preserved per case."
+      }
+    },
+    {
+      "path": "docs/evaluations/natural-language-fix-results.md",
+      "bytes": 3411,
+      "sha256": "8aa7a3139a1dc50f57362f39f6d2763de293f1877951acfbef1b58c631082693",
+      "characters_read": 3311,
+      "headings": [
+        "# Natural-language chat validation\r",
+        "## How long are the hub and its accessories covered?\r",
+        "## What power adapter does the hub need?\r",
+        "## How many of our products have more than 30 in stock?\r",
+        "## Which item do we have the most of?\r",
+        "## What's Zone? What would I use it for?\r",
+        "## Will it alert me when someone gets home?\r",
+        "## هل أقدر أشوف تنقلات عائلتي خلال اليوم في زون؟\r",
+        "## Can I use Zone to make video calls?\r",
+        "## Practical changes\r"
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-language-last-two.json",
+      "bytes": 21425,
+      "sha256": "dde8e0ff7d63eea6034e2e0d52e4d74b8ea1b53f3f0d74e34cd7c0a96d4f922a",
+      "characters_read": 19296,
+      "json_valid": true,
+      "summary": {
+        "passed": 1,
+        "total": 2
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/natural-warranty-final.json",
+      "bytes": 12592,
+      "sha256": "c9ead6d0d95ebd8b63282429745d1a46f4560c409e15c388eed87d74bb502ddf",
+      "characters_read": 12592,
+      "json_valid": true,
+      "summary": {
+        "passed": 0,
+        "total": 1
+      },
+      "implementation_comparison": [
+        {
+          "file": "app.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/run_natural_chat_checks.py",
+      "bytes": 8935,
+      "sha256": "3dff107f6855819adc865b161af10f8e4471fbca42797ccbdd28a54c68e0b7a5",
+      "characters_read": 8834
+    },
+    {
+      "path": "docs/evaluations/smollm3-compatible-evaluator-check.json",
+      "bytes": 12474,
+      "sha256": "91fa7efc77a9b00d549865abdbcf8720d0e3b5f022f646d6341901b13a014582",
+      "characters_read": 12458,
+      "json_valid": true,
+      "summary": {
+        "passed": 2,
+        "total": 4,
+        "scope": "Actual native evaluator capacity trial only; no end-to-end research claims"
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/smollm3-evaluator-fact-coverage-check.json",
+      "bytes": 16517,
+      "sha256": "e075a881106446d9f70fb8df8ddf22adebd0a9d7887a16b94a6a83e6b5f6fedc",
+      "characters_read": 16421,
+      "json_valid": true,
+      "summary": {
+        "passed": 0,
+        "total": 4,
+        "scope": "Actual native evaluator capacity trial only; no end-to-end research claims"
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/smollm3-fact-review.json",
+      "bytes": 48591,
+      "sha256": "e149157b5ca2c5b96c881bbae03b89c711e4b4bc5068958b791283e565f60f2b",
+      "characters_read": 48541,
+      "json_valid": true,
+      "summary": {
+        "passed": 2,
+        "total": 4,
+        "scope": "Actual evaluator format trial only; no end-to-end research claim"
+      },
+      "cases": [
+        {
+          "case": "shipping_supported",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "shipping_missing_wrong_web_page",
+          "passed": true,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_supported",
+          "passed": false,
+          "failed_checks": []
+        },
+        {
+          "case": "domain_purpose_missing_wrong_web_page",
+          "passed": false,
+          "failed_checks": []
+        }
+      ]
+    },
+    {
+      "path": "docs/evaluations/warranty-agentic-ai-only-ui-check.json",
+      "bytes": 7067,
+      "sha256": "046607491a962e43e34b98bf4ec479f91b68bc41020dec2ab8498f3f41eb7fc0",
+      "characters_read": 7063,
+      "json_valid": true,
+      "summary": {
+        "passed": true
+      }
+    },
+    {
+      "path": "docs/evaluations/zone-arabic-source-scope-check.json",
+      "bytes": 12638,
+      "sha256": "f5b6289017a034c0736056d131da1d07cb73d78f5ed19ae1909d45b9c7cf2a82",
+      "characters_read": 9368,
+      "json_valid": true,
+      "summary": {
+        "passed": true
+      }
+    },
+    {
+      "path": "docs/evaluations/zone-arabic-summary-check.json",
+      "bytes": 16576,
+      "sha256": "13c9160b72c2f95dc218816b3e92b0a42f8a9823413191af7139d098e0f13802",
+      "characters_read": 11923,
+      "json_valid": true,
+      "summary": {
+        "passed": true
+      }
+    },
+    {
+      "path": "docs/evaluations/zone-live-chat-ui-check.json",
+      "bytes": 16799,
+      "sha256": "5b513e0ba533408265f12853c69dd6a104a6d7d9c12d8826a15e2e74cea2e80f",
+      "characters_read": 12060,
+      "json_valid": true,
+      "summary": {
+        "passed": true
+      }
+    },
+    {
+      "path": "docs/handover/.env.example",
+      "bytes": 179,
+      "sha256": "5ec481da906e9c12b96da3c528fa236d8322cf1f41059aca8789511ce5fef8ad",
+      "characters_read": 179
+    },
+    {
+      "path": "docs/handover/00_HANDOVER_INDEX.md",
+      "bytes": 3368,
+      "sha256": "298edfe8c4e4968b834642c75f182696b0ccbbc41a31289d1bcb935352f59323",
+      "characters_read": 3368,
+      "headings": [
+        "# Technical handover index\r",
+        "## Inspection identity\r",
+        "## Reading order\r",
+        "## Scope and limits\r",
+        "## Acceptance declaration\r"
+      ]
+    },
+    {
+      "path": "docs/handover/01_EXECUTIVE_TECHNICAL_REPORT.md",
+      "bytes": 5036,
+      "sha256": "5b20ac64e0876862b251efdb0870a9bf61d373fb25c602de81c92872eb768c3c",
+      "characters_read": 5036,
+      "headings": [
+        "# 01 Executive technical report\r",
+        "## 1.1 What has been built\r",
+        "## 1.2 Implemented capabilities\r",
+        "## 1.3 Inherited versus new\r",
+        "## 1.4 Execution and strengths\r",
+        "## 1.5 Readiness, gaps and decisions\r"
+      ]
+    },
+    {
+      "path": "docs/handover/02_SYSTEM_ARCHITECTURE.md",
+      "bytes": 8297,
+      "sha256": "53e19ff619fa4a76e2deb19c662e4dd4ca231e254e42c8a125af6f511faa4808",
+      "characters_read": 8297,
+      "headings": [
+        "# 02 System architecture\r",
+        "## 2.1 Implemented topology\r",
+        "## 2.2 Component contracts\r",
+        "## 2.3 Runtime and data flow\r",
+        "## 2.4 Storage and external interfaces\r",
+        "## 2.5 Deployment, boundaries and scale\r"
+      ]
+    },
+    {
+      "path": "docs/handover/03_DESIGN_DECISIONS.md",
+      "bytes": 9227,
+      "sha256": "6ac693c443bbffe55a5fa151947672351667b4fa2a2fab6b4ad149b1c18c8dd9",
+      "characters_read": 9227,
+      "headings": [
+        "# 03 Architectural design decisions\r",
+        "## 3.1 Evidence rule\r",
+        "## 3.2 Python and Streamlit\r",
+        "## 3.3 Foundry Local runtime\r",
+        "## 3.4 Default chat and embedding aliases\r",
+        "## 3.5 SQLite and JSON vectors\r",
+        "## 3.6 Custom hybrid retrieval\r",
+        "## 3.7 Custom role orchestration\r",
+        "## 3.8 MCP SDK integration\r",
+        "## 3.9 Document parsers and chunking\r",
+        "## 3.10 Managed database copies\r",
+        "## 3.11 Saved HTTPS pages\r",
+        "## 3.12 Grounding and citations\r",
+        "## 3.13 Tests and evaluation\r",
+        "## 3.14 Packaging and lifecycle\r",
+        "## 3.15 SmolLM3 compatibility helper\r"
+      ]
+    },
+    {
+      "path": "docs/handover/04_RAG_AGENTS_MCP_ANALYSIS.md",
+      "bytes": 10117,
+      "sha256": "3fbe73092b7199e2ca3ac853b636facbd7aa92803ccfe909a3a955390729cb21",
+      "characters_read": 10117,
+      "headings": [
+        "# 04 RAG, agents and MCP analysis\r",
+        "## 4.1 Actual RAG pipeline\r",
+        "## 4.2 Agent inventory and classification\r",
+        "## 4.3 MCP interface\r",
+        "## 4.4 Source support matrix\r"
+      ]
+    },
+    {
+      "path": "docs/handover/05_REQUIREMENTS_STANDARDS_AUDIT.md",
+      "bytes": 7736,
+      "sha256": "96c34de551e8c916d7eb0a287fbd0cc649ffe6ceef5b84df687371774a566b76",
+      "characters_read": 7736,
+      "headings": [
+        "# 05 Requirements and standards gap analysis\r",
+        "## 5.1 Evaluation basis\r",
+        "## 5.2 Standards-related practice assessment\r",
+        "## 5.3 PMBOK management artifact assessment\r"
+      ]
+    },
+    {
+      "path": "docs/handover/06_SECURITY_ASSESSMENT.md",
+      "bytes": 9164,
+      "sha256": "d22c89154c4faa1915a7a943be202d0a5d93bcc25939cf52af36803572e33914",
+      "characters_read": 9164,
+      "headings": [
+        "# 06 Security assessment\r",
+        "## 6.1 Scope and method\r",
+        "## 6.2 SEC-F01: Local UI and persistence\r",
+        "## 6.3 SEC-F02: Document ingestion\r",
+        "## 6.4 SEC-F03: Untrusted retrieval and shared-model answer checks\r",
+        "## 6.5 SEC-F04: External MCP host access\r",
+        "## 6.6 SEC-F05: Message rendering and possible browser egress\r",
+        "## 6.7 SEC-F06: Errors and diagnostic traces\r",
+        "## 6.8 SEC-F07: Dependencies, native libraries and release process\r",
+        "## 6.9 Existing controls and residual risks\r"
+      ]
+    },
+    {
+      "path": "docs/handover/07_TESTING_VERIFICATION.md",
+      "bytes": 8993,
+      "sha256": "60108e7f87bf28053be4bf3cfbb2c5436108b38196778cda32017b5607582109",
+      "characters_read": 8993,
+      "headings": [
+        "# 07 Testing and verification report\r",
+        "## 7.1 Environment and execution policy\r",
+        "## 7.2 New verification matrix\r",
+        "## 7.3 Commands actually executed\r",
+        "## 7.4 Coverage and what remains to test\r"
+      ]
+    },
+    {
+      "path": "docs/handover/08_INSTALLATION_AND_OPERATIONS.md",
+      "bytes": 8941,
+      "sha256": "9f8d5e09e2b471e3133bf241b3dcebd3f9b4909285f839fc15e7b367e291caf9",
+      "characters_read": 8933,
+      "headings": [
+        "# 08 Installation, operations and reproducibility\r",
+        "## 8.1 Supported and unverified environments\r",
+        "## 8.2 Obtain the correct implementation\r",
+        "## 8.3 Clean setup procedure - not independently reproduced here\r",
+        "## 8.4 Models and configuration\r",
+        "## 8.5 Data and sample workflows\r",
+        "## 8.6 Test and MCP operations\r",
+        "## 8.7 Troubleshooting and maintenance\r"
+      ]
+    },
+    {
+      "path": "docs/handover/09_PROJECT_PROVENANCE.md",
+      "bytes": 5749,
+      "sha256": "72fa819bd8912a77c5c5db81053f51bb84b010e4f4617b94051dfaa0b75893e6",
+      "characters_read": 5749,
+      "headings": [
+        "# 09 Original project provenance and development history\r",
+        "## 9.1 What history establishes\r",
+        "## 9.2 Baseline comparison\r",
+        "## 9.3 Concurrent changes and snapshot identity\r",
+        "## 9.4 Licensing and distribution limits\r"
+      ]
+    },
+    {
+      "path": "docs/handover/10_ISSUES_AND_REMAINING_WORK.md",
+      "bytes": 5862,
+      "sha256": "cb1f6a730bb8e593a71c2e4cc8c869ddaa7de4e5bb5da7e6d506131e0319aa77",
+      "characters_read": 5862,
+      "headings": [
+        "# 10 Known issues, technical debt and remaining work\r",
+        "## 10.1 Priorities and confidence\r",
+        "## 10.2 Proposed development sequence\r",
+        "## 10.3 Acceptance gates before a release claim\r"
+      ]
+    },
+    {
+      "path": "docs/handover/11_SRS_DRAFT.md",
+      "bytes": 12403,
+      "sha256": "45cce41f50c67385ec7fa83f28d3c91fccbf4e20e87c320cee7def0ad65e5d4a",
+      "characters_read": 12403,
+      "headings": [
+        "# 11 Initial ISO/IEC/IEEE-aligned SRS draft\r",
+        "## 11.1 Status, purpose and scope\r",
+        "## 11.2 Definitions and users\r",
+        "## 11.3 Operating environment and interfaces\r",
+        "## 11.4 Functional, interface, data, quality and security requirements\r",
+        "## 11.5 Data requirements\r",
+        "## 11.6 Constraints, assumptions and unresolved decisions\r",
+        "## 11.7 Approval and traceability process\r"
+      ]
+    },
+    {
+      "path": "docs/handover/12_AI_DEVELOPMENT_HANDOVER.md",
+      "bytes": 5174,
+      "sha256": "1500093f5b83b1ba09a01f0a4df2a91c085cd82804f41b513fc8a5546d818ed0",
+      "characters_read": 5174,
+      "headings": [
+        "# 12 AI development and technical handover report\r",
+        "## 12.1 Evidence available\r",
+        "## 12.2 What can be stated responsibly\r",
+        "## 12.3 Work performed in this assignment\r",
+        "## 12.4 Limits of automated verification\r",
+        "## 12.5 Continuing with another coding assistant\r",
+        "## 12.6 Formal declaration\r"
+      ]
+    },
+    {
+      "path": "docs/handover/EVIDENCE_REGISTER.md",
+      "bytes": 5438,
+      "sha256": "6afee557e464d0c3042a70b861c68a9f86de73af934f87811da2dfec8123de8e",
+      "characters_read": 5438,
+      "headings": [
+        "# Evidence register\r",
+        "## How to verify the claims\r",
+        "## Significant source claims\r",
+        "## External references\r",
+        "## Reproduction and interpretation notes\r"
+      ]
+    },
+    {
+      "path": "docs/handover/FILE_MANIFEST.md",
+      "bytes": 8930,
+      "sha256": "f4a790d0f476f3f1ba4b8048bc94b20f8dd8151905c0cd8f340b3eb0ab7b4dd1",
+      "characters_read": 8930,
+      "headings": [
+        "# File manifest and source handover\r",
+        "## Snapshot identity\r",
+        "## Included source files\r",
+        "## Packaging decisions\r"
+      ]
+    },
+    {
+      "path": "docs/handover/LICENSE_STATUS.md",
+      "bytes": 633,
+      "sha256": "0a89e4028a4b6ceb43354220c573244e801624d9cc12f260207572f1b79104fd",
+      "characters_read": 633,
+      "headings": [
+        "# License and third-party status\r"
+      ]
+    },
+    {
+      "path": "docs/handover/PACKAGE_README.txt",
+      "bytes": 2225,
+      "sha256": "98a4e30aefe1c602d11c2e1219d8b1e4b488b36d53fcf44974333098356df8d3",
+      "characters_read": 2225
+    },
+    {
+      "path": "docs/handover/diagrams/agent_sequence.mmd",
+      "bytes": 793,
+      "sha256": "d5f8e18d505316b1bf613cff4739d169ea0829b8a157eba7cb7e155f6b639834",
+      "characters_read": 793
+    },
+    {
+      "path": "docs/handover/diagrams/architecture.dot",
+      "bytes": 1638,
+      "sha256": "9eb10d8caeb29f7fdb447702459d8215f98630e31e898cbbe77f005935362a80",
+      "characters_read": 1638
+    },
+    {
+      "path": "docs/handover/diagrams/architecture.mmd",
+      "bytes": 800,
+      "sha256": "cdbaddde73209bb24a1ec9dd3eedb96a7ca5027b03b2f38ede8c396dcc7b2e95",
+      "characters_read": 800
+    },
+    {
+      "path": "docs/handover/diagrams/architecture.png",
+      "bytes": 225095,
+      "sha256": "591884eafd1e6fd9c3c00da0cb83f90728b7034181867e4442f73f6834630b94"
+    },
+    {
+      "path": "docs/handover/evidence/baseline.json",
+      "bytes": 14726,
+      "sha256": "636322c56fa6a7d457d09197cba7c0ce723fb1422ebcb7719601e26e935fbffd",
+      "characters_read": 14726,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/dependency-license-inventory.json",
+      "bytes": 13408,
+      "sha256": "ca232e18b47f3ac6dcd40edc6fd71c26a147b3cc3ceaff9b14dea30539a67c7a",
+      "characters_read": 13408,
+      "json_valid": true
+    },
+    {
+      "path": "docs/handover/evidence/environment.json",
+      "bytes": 1925,
+      "sha256": "67b61c9fe432c47d5c787d567c54b2d485b5232668af78e47a23465de68bf471",
+      "characters_read": 1925,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/git-diff-stat.txt",
+      "bytes": 468,
+      "sha256": "cc4d55e1b6d129ded14f04b11fb47974da7d7ed7e6f575ee511f18696536e216",
+      "characters_read": 468
+    },
+    {
+      "path": "docs/handover/evidence/git-history.txt",
+      "bytes": 10985,
+      "sha256": "4163f0aa4a56b89ee9de8447e5c8ac23c05d272c1362e80b07bd4bb2dff7ca81",
+      "characters_read": 10985
+    },
+    {
+      "path": "docs/handover/evidence/git-status-before.txt",
+      "bytes": 583,
+      "sha256": "25cba9d31e8cc776b8f9c8caa824c6beba156d3b11c31b9f7f744b09d489eaf9",
+      "characters_read": 583
+    },
+    {
+      "path": "docs/handover/evidence/isolated-startup.json",
+      "bytes": 245,
+      "sha256": "efa0fae1d144c2c7bf913a14453bc669bb6e271faac54860fa86399f60ff6628",
+      "characters_read": 245,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/isolated-startup.log",
+      "bytes": 175,
+      "sha256": "49bd78af907af944516698851db2d5f0a9962b8c4177ae9ba2ad1f0123560dc4",
+      "characters_read": 175,
+      "test_totals": []
+    },
+    {
+      "path": "docs/handover/evidence/native-evaluation-interrupted.json",
+      "bytes": 10197,
+      "sha256": "768e79c2313adda670cdeb5a029c5e6bbe5c27fb86cf723a67edf231d5a2c2f1",
+      "characters_read": 10197,
+      "json_valid": true,
+      "summary": {
+        "state": "running"
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": false,
+          "failed_checks": [
+            "actual semantic document retrieval"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "model_compat.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "sdk_utils.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/handover/evidence/native-evaluation-remaining.json",
+      "bytes": 11507,
+      "sha256": "1853de1a9d29c786cc5c7f9e8a511aab923e72477714251658586b4cf0341b37",
+      "characters_read": 11506,
+      "json_valid": true,
+      "summary": {
+        "state": "running"
+      },
+      "cases": [
+        {
+          "case": "sql_filtered_count",
+          "passed": true,
+          "failed_checks": []
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "model_compat.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "sdk_utils.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/handover/evidence/native-evaluation-remaining.log",
+      "bytes": 4240,
+      "sha256": "4a69a2c594f5b5974bd204c2b29ea6e16f9f136050eb02f6e3a34d7aa1fd9453",
+      "characters_read": 4210,
+      "test_totals": []
+    },
+    {
+      "path": "docs/handover/evidence/native-evaluation.json",
+      "bytes": 10197,
+      "sha256": "768e79c2313adda670cdeb5a029c5e6bbe5c27fb86cf723a67edf231d5a2c2f1",
+      "characters_read": 10197,
+      "json_valid": true,
+      "summary": {
+        "state": "running"
+      },
+      "cases": [
+        {
+          "case": "doc_warranty",
+          "passed": false,
+          "failed_checks": [
+            "actual semantic document retrieval"
+          ]
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "model_compat.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "sdk_utils.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    },
+    {
+      "path": "docs/handover/evidence/native-evaluation.log",
+      "bytes": 2797,
+      "sha256": "d08f4860aef8a3a83fa5858f9df16a5c50d690933e3178dd66498cacc648914e",
+      "characters_read": 2770,
+      "test_totals": []
+    },
+    {
+      "path": "docs/handover/evidence/package-validation.json",
+      "bytes": 572,
+      "sha256": "782ec7aef0c09d1178bcf8ab857437a689285e06c38b4b679c273e7fe53c345c",
+      "characters_read": 572,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/pdf-qa.json",
+      "bytes": 420,
+      "sha256": "dc1206ac5d762f096db9a644973fd667b7d5eaadb340871389e04b62614ac7c7",
+      "characters_read": 420,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/pip-check.txt",
+      "bytes": 31,
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "characters_read": 31
+    },
+    {
+      "path": "docs/handover/evidence/provenance-comparison.json",
+      "bytes": 3397,
+      "sha256": "a6edf1d61e8a5e67a83fdc43eab530ea0fbd91691eb0049bf0057f3c821ccb29",
+      "characters_read": 3397,
+      "json_valid": true
+    },
+    {
+      "path": "docs/handover/evidence/real-pdf-parser.json",
+      "bytes": 208,
+      "sha256": "ae03ffb2be3322ad73f7e3cf6d5267caf51f3e9a27879bca5ff55a388817a838",
+      "characters_read": 208,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/review-snapshot.json",
+      "bytes": 7120,
+      "sha256": "81a95af5103be9313fc79cb840214e280cbfc86448c5b0a1fc3d6c522372dd15",
+      "characters_read": 7120,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/review-source-map.json",
+      "bytes": 24912,
+      "sha256": "c6a77f7e63a691d3513133197b34f00a5932598bcef2df89fff9130f43366dad",
+      "characters_read": 24912,
+      "json_valid": true
+    },
+    {
+      "path": "docs/handover/evidence/safe-runtime-checks.json",
+      "bytes": 515,
+      "sha256": "309135eafb054ab34eebe344c36919bf2787fa90df67ea870e5c323e0ee734e3",
+      "characters_read": 515,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/sample-extractive-console.log",
+      "bytes": 9243,
+      "sha256": "0e081a5eb2288f79932e8d830ca1e4dc67654d7babd74515718523cba4165521",
+      "characters_read": 9211,
+      "test_totals": []
+    },
+    {
+      "path": "docs/handover/evidence/sample-extractive.txt",
+      "bytes": 9210,
+      "sha256": "d0caa03494389ccc8d6ead8e47107d8bd06f48360c3dfa53a8fa4e22fc8c1141",
+      "characters_read": 9178
+    },
+    {
+      "path": "docs/handover/evidence/secret-scan.json",
+      "bytes": 129,
+      "sha256": "e2fbcb46a5415d74a60d95369409860deda5579db68f4cda6756b91fc7028b2c",
+      "characters_read": 129,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/snapshot-identity.txt",
+      "bytes": 66,
+      "sha256": "6468770d6e202149578122bca7b296a55aac22ac208755f0e3ddc53ae2d7a8a6",
+      "characters_read": 66
+    },
+    {
+      "path": "docs/handover/evidence/snapshot-unittest.log",
+      "bytes": 64753,
+      "sha256": "b12fa057c5535166eb58f884618e404538a69279cc10746f2478189c2c4023e0",
+      "characters_read": 64753,
+      "test_totals": [
+        "Ran 357 tests in 19.452s\r"
+      ]
+    },
+    {
+      "path": "docs/handover/evidence/snapshot-validation.json",
+      "bytes": 500,
+      "sha256": "7eedce433ca1cb879cc5cea2ca73e115f7c34813e045e594d3b5bd5c5ed25954",
+      "characters_read": 500,
+      "json_valid": true,
+      "summary": {}
+    },
+    {
+      "path": "docs/handover/evidence/source-checksums.sha256",
+      "bytes": 6053,
+      "sha256": "c3452536469a03f496f5dd9b79d6e47d7c90e601e32542a7c30ebfd91a34f076",
+      "characters_read": 6053
+    },
+    {
+      "path": "docs/handover/evidence/source-map.json",
+      "bytes": 24912,
+      "sha256": "c6a77f7e63a691d3513133197b34f00a5932598bcef2df89fff9130f43366dad",
+      "characters_read": 24912,
+      "json_valid": true
+    },
+    {
+      "path": "docs/handover/evidence/unittest.log",
+      "bytes": 66817,
+      "sha256": "1bdec3250d6418aeefee7edb3c60847fb6f6e8f5035c2e539c94638fee23546b",
+      "characters_read": 66817,
+      "test_totals": [
+        "Ran 357 tests in 69.776s\r"
+      ]
+    },
+    {
+      "path": "docs/handover/tooling/README.md",
+      "bytes": 959,
+      "sha256": "d3e77bdeeacda0cd1e4dc5f80e1f48209fb00ae651139251706e14993f5185ad",
+      "characters_read": 959,
+      "headings": [
+        "# Audit tooling\r"
+      ]
+    },
+    {
+      "path": "docs/handover/tooling/build_pdf.py",
+      "bytes": 11054,
+      "sha256": "6889a4cc418b062227397fd43a6ee59b86def4d7dbd6635a3945e73aafd36d7f",
+      "characters_read": 11046
+    },
+    {
+      "path": "docs/handover/tooling/runtime_verification.py",
+      "bytes": 1442,
+      "sha256": "15a0958a764b41d46c9238dce750ccb53582cfb5b983ed3d3b66773dc4440873",
+      "characters_read": 1442
+    },
+    {
+      "path": "docs/space-multi-agent-rag-v2.png",
+      "bytes": 1668870,
+      "sha256": "a0eb77a9ce32cec95abbdc41f2b257bd7cec21d1846931a4a641e63077407783"
+    },
+    {
+      "path": "docs/space-multi-agent-rag-v2.prompt.txt",
+      "bytes": 6388,
+      "sha256": "3a32eda13b387194a23cd125d79bf60b6eaa445758cc1f81a21d3bf164ecfcbb",
+      "characters_read": 6376
+    },
+    {
+      "path": "docs/space-research-model.png",
+      "bytes": 17338,
+      "sha256": "8f334f0c9efcbd64c245569628e6ab8aad777ce58b0cebe940b774199780fa8f"
+    },
+    {
+      "path": "docs/teacher-demonstration.json",
+      "bytes": 23359,
+      "sha256": "d3e65ac721bfb29fe574e63edc3a49a735e848ee4b1da7c8ad030b1d9500ee85",
+      "characters_read": 23354,
+      "json_valid": true,
+      "summary": {
+        "state": "complete",
+        "summary": {
+          "passed": 1,
+          "failed": 0,
+          "total": 1,
+          "actual_model_decision_steps": 10
+        }
+      },
+      "cases": [
+        {
+          "case": "combined_live_sources",
+          "passed": true,
+          "failed_checks": []
+        }
+      ],
+      "implementation_comparison": [
+        {
+          "file": "agentic_evaluation.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_roles.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "agent_sql_validation.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "research_workflow.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "space_mcp.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "source_connections.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "web_sources.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "rag_core.py",
+          "exact_match": false,
+          "lf_match": false
+        },
+        {
+          "file": "model_compat.py",
+          "exact_match": false,
+          "lf_match": true
+        },
+        {
+          "file": "sdk_utils.py",
+          "exact_match": false,
+          "lf_match": true
+        }
+      ]
+    }
+  ]
+}

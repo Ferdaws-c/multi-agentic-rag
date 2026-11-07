@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 import re
+from contextlib import closing
 import sqlite3
 import sys
 import time
@@ -59,7 +60,7 @@ def _check_corpus() -> tuple[bool, str]:
     if not database.exists():
         return False, "No knowledge base exists. Index the bundled sample documents in the library first."
     try:
-        with sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True) as conn:
+        with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn, conn:
             rows = conn.execute("SELECT filename, content FROM documents").fetchall()
     except sqlite3.Error as exc:
         return False, f"The knowledge base could not be read: {exc}"

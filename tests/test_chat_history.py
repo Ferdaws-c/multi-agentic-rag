@@ -1,6 +1,7 @@
 """Persistence regressions against isolated SQLite history databases."""
 import json
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -19,14 +20,14 @@ class ChatHistoryTests(unittest.TestCase):
         self.addCleanup(patcher.stop)
 
     def raw_message(self, session, sources, metadata, content="Saved answer"):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.execute("""INSERT INTO chat_messages
                 (session_id, role, content, sources, created_at, metadata)
                 VALUES (?, 'assistant', ?, ?, '2026-01-01T10:00:00', ?)""",
                          (session, content, sources, metadata))
 
     def test_legacy_migration_preserves_chats_messages_settings_and_timestamps(self):
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             conn.executescript("""
                 CREATE TABLE chat_sessions (
                     id TEXT PRIMARY KEY, name TEXT NOT NULL, model TEXT NOT NULL,
@@ -50,7 +51,7 @@ class ChatHistoryTests(unittest.TestCase):
                                    "created_at": "2025-01-01", "updated_at": "2025-01-02"})
         self.assertEqual(history.get_messages("old-chat")[0]["content"], "My original question")
         self.assertEqual(history.get_setting("answer_mode"), "extractive")
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             columns = [column[1] for column in conn.execute("PRAGMA table_info(chat_messages)")]
         self.assertEqual(columns.count("metadata"), 1)
         history.add_message("old-chat", "assistant", "New answer", metadata={"answer_method": "extractive"})
@@ -110,7 +111,7 @@ class ChatHistoryTests(unittest.TestCase):
         self.assertTrue(history.session_exists(kept))
         self.assertEqual(history.get_messages(kept)[0]["content"], "Keep this conversation")
         self.assertEqual(history.get_setting("answer_mode"), "extractive")
-        with sqlite3.connect(self.db) as conn:
+        with closing(sqlite3.connect(self.db)) as conn, conn:
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM chat_messages WHERE session_id=?", (removed,)).fetchone()[0], 0)
 
 

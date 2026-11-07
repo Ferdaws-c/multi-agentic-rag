@@ -612,7 +612,13 @@ async def _agentic_research(question, store, roles, document_filter, chat_histor
                                 break
                     return payload
 
-                outputs = await asyncio.gather(*(retrieve(*action) for action in actions))
+                # Drain already-started tools before leaving the MCP session.
+                # gather's default early exception can otherwise strand a
+                # synchronous SQLite worker when a sibling hits the budget.
+                outputs = await asyncio.gather(*(retrieve(*action) for action in actions), return_exceptions=True)
+                for output in outputs:
+                    if isinstance(output, BaseException):
+                        raise output
                 incoming = review_evidence([{"sources": output.get("sources", [])} for output in outputs], limit=18)
                 known = {_evidence_identity(source) for source in pool}
                 for source in incoming:

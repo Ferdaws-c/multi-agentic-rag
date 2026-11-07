@@ -82,11 +82,11 @@ CASES = (
 
 def _cached_models(model_name: str):
     """Precheck all caches before loading; this function never calls download()."""
-    from sdk_utils import init_sdk
+    from sdk_utils import init_sdk, select_model
 
     manager = init_sdk()
-    models = {"chat": manager.catalog.get_model(model_name),
-              "embedding": manager.catalog.get_model(rag_core.EMBEDDING_MODEL)}
+    models = {"chat": select_model(manager, model_name),
+              "embedding": select_model(manager, rag_core.EMBEDDING_MODEL)}
     missing = [model_name if key == "chat" else rag_core.EMBEDDING_MODEL
                for key, model in models.items() if not model.is_cached]
     if missing:
@@ -113,7 +113,7 @@ def _prepare_workspace(root: Path, embedding_client, live_web=False):
     database = root / "knowledge.db"
     chunks = [{"filename": FIXTURE_DOCUMENT, "content": FIXTURE_TEXT, "section": "Hardware warranty", "chunk_index": 0}]
     ingest.generate_embeddings(chunks, embedding_client)
-    with sqlite3.connect(database) as connection:
+    with closing(sqlite3.connect(database)) as connection, connection:
         ingest.insert_chunks(connection, chunks)
     store = SourceStore(root / "connected_sources")
     store.add_database("SYNTHETIC_example_products.sqlite", example_database())
@@ -195,8 +195,11 @@ def check_result(case: AgenticCase, result: dict) -> list[dict]:
         expected_url = LIVE_WEB_URL if case.live_web_only else FIXTURE_WEB_URL
         expect("web provenance", any(source.get("source_type") == "web" and source.get("url") == expected_url and source.get("fetched_at") for source in sources), expected_url)
     if "document" in case.source_types:
-        modes = [step.get("retrieval_mode") for step in tool_steps if step.get("tool") == "document_search"]
-        expect("actual semantic document retrieval", "hybrid" in modes, modes)
+        modes = [step.get("retrieval_mode") for step in tool_steps
+                 if step.get("tool") == "document_search" and step.get("status") == "complete"]
+        # A complete small-document read intentionally bypasses ranking. It is
+        # valid evidence retrieval, but must never be reported as semantic search.
+        expect("supported document retrieval mode", bool({"hybrid", "scoped_document"} & set(modes)), modes)
     if case.name in {"combined_sources", "combined_live_sources"}:
         database_sources = [source for source in sources if source.get("source_type") == "database"]
         expect("database evidence establishes total of 3", any(
@@ -295,7 +298,7 @@ def main(argv=None):
         "implementation_sha256": {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
                                   for name in ("agentic_evaluation.py", "agent_roles.py", "agent_sql_validation.py", "research_workflow.py",
                                                "space_mcp.py", "source_connections.py", "web_sources.py", "rag_core.py",
-                                               "model_compat.py", "sdk_utils.py")},
+                                               "model_compat.py", "sdk_utils.py", "embedding_index.py")},
         "answer_mode": args.answer_mode, "max_rounds": args.max_rounds, "time_budget_seconds": args.time_budget,
         "inference_backend": "Actual native local SDK; cached models only", "scripted_agent_responses": False,
         "corpus": {"document": "Synthetic 3-year hardware-warranty passage; embedded by the real cached model",

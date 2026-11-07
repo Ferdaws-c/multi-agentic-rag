@@ -1,5 +1,19 @@
 # Change history
 
+## Windows embedding provider fix - November 7 2026 (candidate PR #3)
+
+Corrected automatic model selection so unregistered CUDA cannot remain the active embedding
+variant. A compatible registered accelerator is preferred; otherwise the same alias uses CPU.
+Added safe setup errors and a bounded CPU retry for accelerated load failures. Dependencies remain
+the standard SDK 2.2.1; no WinML co-installation or model-alias substitution.
+
+Added exact embedding identity/dimension metadata, safe full migration of legacy/different-model
+indices, transactional publication and a competing-writer guard. Sources and previous rows remain
+intact on rebuild failure. Semantic reads validate one SQLite snapshot; MCP retains identity through
+its adapter and discloses keyword fallback. Native Windows component/upload-handler and selected
+agent checks passed. Browser file-picker completion and independent human acceptance remain open.
+See [design and recovery](WINDOWS_EMBEDDING_FIX.md) and [evidence](evidence/windows-embedding-fix/README.md).
+
 ## Concrete research briefs October 24 2026
 
 Added a shared product journey, owner diagram and synthetic two-source example. Each Sprint 1

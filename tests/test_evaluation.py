@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 from types import SimpleNamespace
@@ -62,7 +63,7 @@ class EvaluationTests(unittest.TestCase):
     def test_custom_documents_named_like_samples_are_not_evaluated(self):
         with tempfile.TemporaryDirectory() as folder:
             database = Path(folder) / "custom.db"
-            with sqlite3.connect(database) as conn:
+            with closing(sqlite3.connect(database)) as conn, conn:
                 conn.execute("CREATE TABLE documents(filename TEXT, content TEXT)")
                 conn.executemany("INSERT INTO documents VALUES (?,?)", [(name, "My private project document") for name in evaluation.SAMPLE_FILES])
             with patch.object(rag_core, "DB_FILE", database):

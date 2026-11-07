@@ -1,6 +1,7 @@
 """Trusted web inclusion scopes cannot be broadened by an AI tool argument."""
 from contextlib import ExitStack
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -21,7 +22,7 @@ class WebScopeTests(unittest.IsolatedAsyncioTestCase):
         self.root = Path(self.stack.enter_context(tempfile.TemporaryDirectory()))
         self.index = self.root / "knowledge.db"
         self.stack.enter_context(patch.object(rag_core, "DB_FILE", self.index))
-        with sqlite3.connect(self.index) as connection:
+        with closing(sqlite3.connect(self.index)) as connection, connection:
             connection.execute("CREATE TABLE documents(id INTEGER PRIMARY KEY,filename TEXT,content TEXT,embedding TEXT)")
             connection.execute("INSERT INTO documents(filename,content,embedding) VALUES('policy.txt','Hardware warranty lasts 3 years.','[1,0]')")
         self.store = SourceStore(self.root / "sources")
@@ -111,7 +112,7 @@ class WebScopeTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(result.structured_content["source_scope"])
 
     async def test_named_small_document_reads_all_sections_without_other_files_or_embeddings(self):
-        with sqlite3.connect(self.index) as conn:
+        with closing(sqlite3.connect(self.index)) as conn, conn:
             conn.execute("INSERT INTO documents(filename,content,embedding) VALUES('other.txt','Unrelated facts','[1,0]')")
             conn.execute("INSERT INTO documents(filename,content,embedding) VALUES('policy.txt','Accessories warranty lasts 90 days.','[1,0]')")
         factory = Mock(side_effect=AssertionError("A complete small file needs no semantic search"))

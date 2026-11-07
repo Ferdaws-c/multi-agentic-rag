@@ -1,0 +1,35 @@
+{
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.14",
+  "model_responses_mocked": false,
+  "user_data_modified": false,
+  "implementation_sha256": {
+    "ingest.py": "6bf857f50649e65b35025a79ae110e9ee53107a56b1ec34f007977b8ce6bc62a",
+    "rag_core.py": "bddb53c0a91052ef9d7eefdc96fa5d2dcfc07ed37bab0c66931d902ebd626a85",
+    "sdk_utils.py": "413261d8b42ef55e70a20c885958f08fb06865ef02cff67bceb914cbd6889313",
+    "space_mcp.py": "d98a5604dffcc38cd59b05dfa1bf1f874122149f04463d1f6315b89f107a169a",
+    "source_connections.py": "d5916406d232a8db456189e95bbf9d23ac755c18c796d581fc174e170642b94c"
+  },
+  "embedding_model_id": "qwen3-embedding-0.6b-generic-cpu:1",
+  "protocol": {
+    "semantic_retrieval": "hybrid using real query embeddings",
+    "filtered_count": 2,
+    "write_denied": true,
+    "external_stdio_count": 3
+  },
+  "formats": [
+    "guide.md",
+    "inventory.csv",
+    "manual.docx",
+    "manual.pdf",
+    "manual.txt",
+    "records.json"
+  ],
+  "ingestion": {
+    "status": "ok",
+    "files": 6,
+    "chunks": 6
+  },
+  "database_unchanged": true,
+  "status": "Pass"
+}

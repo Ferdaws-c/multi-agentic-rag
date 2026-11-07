@@ -1,0 +1,430 @@
+{
+  "status": "Pass",
+  "scope": "Actual Chrome walkthrough on real Windows, synthetic sample-only workspace. No model/tool mocks.",
+  "model": "qwen2.5-1.5b-instruct-generic-cpu:4",
+  "operator": "Codex",
+  "ui_observations": [
+    "AI answer and Agentic research enabled",
+    "Generated warranty answer inspected",
+    "Warranty Sources and Details inspected",
+    "Example SQLite added through Library",
+    "Generated filtered-count answer and parameterized SQL Sources inspected"
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "role": "user",
+      "content": "How long is the hardware warranty?",
+      "sources": null,
+      "created_at": "2026-11-07T14:27:31.631684",
+      "metadata": null
+    },
+    {
+      "id": 2,
+      "role": "assistant",
+      "content": "The hardware warranty on All SmartHome Hub v2.0 hardware units lasts for 3 years from the original date of purchase.",
+      "sources": [
+        {
+          "id": 23,
+          "filename": "warranty.txt",
+          "content": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+          "excerpt": "All SmartHome Hub v2.0 hardware units are covered by a 3-year limited hardware warranty from the original date of purchase.\n\nThis warranty covers defects in materials and workmanship under normal use conditions.\n\nIf your device fails due to a manufacturing defect within this period, we will repair or replace the unit at no charge.",
+          "page": null,
+          "section": "Limited Hardware Warranty Coverage",
+          "chunk_index": 0,
+          "source_type": "document",
+          "retrieval_mode": "scoped_document",
+          "semantic_fallback": false,
+          "evidence_id": "E1"
+        },
+        {
+          "id": 24,
+          "filename": "warranty.txt",
+          "content": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+          "excerpt": "Accessories included in the box, such as the power adapter, Ethernet cable, and mounting bracket, are covered by a 90-day warranty from the original date of purchase.\n\nReplacement accessories can be ordered directly from our online store.",
+          "page": null,
+          "section": "Accessories Warranty",
+          "chunk_index": 1,
+          "source_type": "document",
+          "retrieval_mode": "scoped_document",
+          "semantic_fallback": false,
+          "evidence_id": "E2"
+        },
+        {
+          "id": 25,
+          "filename": "warranty.txt",
+          "content": "The warranty does not cover damage caused by accidents, unauthorized modifications, use outside the specified operating environment, or power surges.\n\nPhysical damage such as cracked casings or broken ports voids the warranty.\n\nDamage caused by third-party accessories not certified for use with the SmartHome Hub v2.0 is also not covered.",
+          "excerpt": "The warranty does not cover damage caused by accidents, unauthorized modifications, use outside the specified operating environment, or power surges.\n\nPhysical damage such as cracked casings or broken ports voids the warranty.\n\nDamage caused by third-party accessories not certified for use with the SmartHome Hub v2.0 is also not covered.",
+          "page": null,
+          "section": "What the Warranty Does Not Cover",
+          "chunk_index": 2,
+          "source_type": "document",
+          "retrieval_mode": "scoped_document",
+          "semantic_fallback": false,
+          "evidence_id": "E3"
+        },
+        {
+          "id": 26,
+          "filename": "warranty.txt",
+          "content": "To initiate a warranty claim, contact our support team at support@smarthomehub.com with your proof of purchase and a description of the defect.\n\nOur team will respond within 2 business days with instructions for returning the device.\n\nYou will receive a prepaid shipping label for warranty replacements within the first year of ownership.",
+          "excerpt": "To initiate a warranty claim, contact our support team at support@smarthomehub.com with your proof of purchase and a description of the defect.\n\nOur team will respond within 2 business days with instructions for returning the device.\n\nYou will receive a prepaid shipping label for warranty replacements within the first year of ownership.",
+          "page": null,
+          "section": "How to File a Warranty Claim",
+          "chunk_index": 3,
+          "source_type": "document",
+          "retrieval_mode": "scoped_document",
+          "semantic_fallback": false,
+          "evidence_id": "E4"
+        },
+        {
+          "id": 27,
+          "filename": "warranty.txt",
+          "content": "If you are not satisfied with your SmartHome Hub v2.0 purchase, you may return the device within 30 days of purchase for a full refund.\n\nThe device must be in its original packaging and in unused condition.\n\nReturns received after 30 days or in used condition will not be accepted for a refund but may be eligible for warranty service.",
+          "excerpt": "If you are not satisfied with your SmartHome Hub v2.0 purchase, you may return the device within 30 days of purchase for a full refund.\n\nThe device must be in its original packaging and in unused condition.\n\nReturns received after 30 days or in used condition will not be accepted for a refund but may be eligible for warranty service.",
+          "page": null,
+          "section": "Return and Refund Policy",
+          "chunk_index": 4,
+          "source_type": "document",
+          "retrieval_mode": "scoped_document",
+          "semantic_fallback": false,
+          "evidence_id": "E5"
+        }
+      ],
+      "created_at": "2026-11-07T14:28:17.353089",
+      "metadata": {
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 35.0236690999991,
+          "generation": 10.248053899998922,
+          "total": 45.271762299998954
+        },
+        "answer_kind": "research",
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 79,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Catalog coverage",
+            "detail": "The question matches indexed document topics or live table columns; require evidence from document.",
+            "round": 0,
+            "decision_source": "rule",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "required_source_types": [
+              "document"
+            ]
+          },
+          {
+            "agent": "Research planner",
+            "detail": "This task requires extracting specific information from a text-based document.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 9043,
+            "tasks": [
+              {
+                "specialist": "document",
+                "query": "Find the length of the hardware warranty on the SmartHome Hub v2.0 from the 'warranty.txt' document.",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Document specialist",
+            "detail": "To find the specific information about the hardware warranty length for the 'w'",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 6857,
+            "tool": "document_search",
+            "arguments": {
+              "query": "find the length of the hardware warranty on the SmartHome Hub v2.0 from the 'warranty.txt' document",
+              "limit": 1,
+              "document_filter": [
+                "warranty.txt"
+              ],
+              "focus_query": "How long is the hardware warranty?"
+            }
+          },
+          {
+            "agent": "Document tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 6,
+            "tool": "document_search",
+            "arguments": {
+              "query": "find the length of the hardware warranty on the SmartHome Hub v2.0 from the 'warranty.txt' document",
+              "limit": 1,
+              "document_filter": [
+                "warranty.txt"
+              ],
+              "focus_query": "How long is the hardware warranty?"
+            },
+            "evidence_count": 5,
+            "retrieval_mode": "scoped_document",
+            "retrieval_query": "find the length of the hardware warranty on the SmartHome Hub v2.0 from the warranty document",
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The provided evidence contains factual answers to the questions regarding the 3-",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 9023,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 10248,
+            "evidence_count": 5
+          }
+        ],
+        "source_types": [
+          "document"
+        ],
+        "warnings": [],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "agentic_status": "complete",
+        "tool_calls": 2,
+        "model": "qwen2.5-1.5b"
+      }
+    },
+    {
+      "id": 3,
+      "role": "user",
+      "content": "How many products have stock greater than 30?",
+      "sources": null,
+      "created_at": "2026-11-07T14:30:25.515779",
+      "metadata": null
+    },
+    {
+      "id": 4,
+      "role": "assistant",
+      "content": "There are 2 products with stock greater than 30.",
+      "sources": [
+        {
+          "id": "1b5e5b567e9f49dd925a9372a687432f:AI query:1",
+          "source_type": "database",
+          "filename": "Space_example.sqlite · AI query",
+          "section": "AI query",
+          "content": "count = 2",
+          "excerpt": "count = 2",
+          "source_id": "1b5e5b567e9f49dd925a9372a687432f",
+          "sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+          "queried_at": "2026-11-07T11:30:51.149868+00:00",
+          "truncated": false,
+          "parameters": [
+            30
+          ],
+          "evidence_id": "E1"
+        }
+      ],
+      "created_at": "2026-11-07T14:31:04.557277",
+      "metadata": {
+        "status": "answered",
+        "answer_method": "generated",
+        "timings": {
+          "retrieval": 32.59029559999908,
+          "generation": 6.185159699998621,
+          "total": 38.775510600000416
+        },
+        "answer_kind": "research",
+        "research_trace": [
+          {
+            "agent": "MCP connection",
+            "detail": "Discovered 8 source tools through MCP.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 0
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 4,
+            "tool": "list_sources",
+            "arguments": {},
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "MCP source tool",
+            "detail": "MCP tool completed.",
+            "round": 0,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 3,
+            "tool": "database_schema",
+            "arguments": {
+              "source_id": "1b5e5b567e9f49dd925a9372a687432f"
+            },
+            "evidence_count": 0,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null
+          },
+          {
+            "agent": "Catalog coverage",
+            "detail": "The question matches indexed document topics or live table columns; require evidence from database.",
+            "round": 0,
+            "decision_source": "rule",
+            "status": "complete",
+            "elapsed_ms": 0,
+            "required_source_types": [
+              "database"
+            ]
+          },
+          {
+            "agent": "Research planner",
+            "detail": "To count the number of products with stock greater than 30.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 11296,
+            "tasks": [
+              {
+                "specialist": "database",
+                "query": "SELECT COUNT(*) FROM `products` WHERE stock > 30 LIMIT 1;",
+                "reason": ""
+              }
+            ]
+          },
+          {
+            "agent": "Database specialist",
+            "detail": "Executes a SQL aggregate on the 'products' table to count rows where 'stock' is",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 10350,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "1b5e5b567e9f49dd925a9372a687432f",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 30
+                }
+              ]
+            }
+          },
+          {
+            "agent": "Database tool",
+            "detail": "MCP tool completed.",
+            "round": 1,
+            "decision_source": "tool",
+            "status": "complete",
+            "elapsed_ms": 50,
+            "tool": "database_aggregate",
+            "arguments": {
+              "source_id": "1b5e5b567e9f49dd925a9372a687432f",
+              "table": "products",
+              "column": "stock",
+              "filters": [
+                {
+                  "column": "stock",
+                  "operator": ">",
+                  "value": 30
+                }
+              ]
+            },
+            "evidence_count": 1,
+            "retrieval_mode": null,
+            "retrieval_query": null,
+            "source_scope": null,
+            "scoped": null,
+            "executed_sql": "SELECT COUNT(\"stock\") AS \"count\" FROM \"products\" WHERE \"stock\" > ?",
+            "query_parameters": [
+              30
+            ],
+            "source_id": "1b5e5b567e9f49dd925a9372a687432f"
+          },
+          {
+            "agent": "Evidence evaluator",
+            "detail": "The evidence shows there are 2 products with stock greater than 30.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "sufficient",
+            "elapsed_ms": 6963,
+            "sufficient": true,
+            "accepted": true,
+            "evidence_ids": [
+              "E1"
+            ],
+            "missing": [],
+            "followups": []
+          },
+          {
+            "agent": "Answer writer",
+            "detail": "Local AI answer passed grounding checks.",
+            "round": 1,
+            "decision_source": "model",
+            "status": "complete",
+            "elapsed_ms": 6185,
+            "evidence_count": 1
+          }
+        ],
+        "source_types": [
+          "database"
+        ],
+        "warnings": [],
+        "research_mode": "agentic",
+        "research_rounds": 1,
+        "stop_reason": "sufficient_evidence",
+        "agentic_status": "complete",
+        "tool_calls": 3,
+        "model": "qwen2.5-1.5b"
+      }
+    }
+  ]
+}
