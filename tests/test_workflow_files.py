@@ -106,7 +106,7 @@ class LibraryWorkflowTests(unittest.TestCase):
 
     def test_separate_source_route_encodes_name_and_denies_escape(self):
         self.assertEqual(source_viewer.document_url('notes & plans.txt'),'?source=notes%20%26%20plans.txt')
-        self.assertEqual(source_viewer.original_path(self.docs,'warranty.txt'),self.docs/'warranty.txt')
+        self.assertEqual(source_viewer.original_path(self.docs,'warranty.txt'),(self.docs/'warranty.txt').resolve())
         for name in ['../outside.txt','C:\\secret.txt','missing.txt']:
             with self.assertRaises(ValueError):
                 source_viewer.original_path(self.docs,name)

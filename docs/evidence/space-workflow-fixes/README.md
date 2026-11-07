@@ -43,6 +43,11 @@ bugs. `ui-regression-restored.log` and the final complete regression show their 
 assertions and existing tests were retained. Prior CPU 4/7 evidence remains in the original
 Windows evidence folder; this new GPU run does not rewrite its results.
 
+The first hosted macOS run on `9030b2b` exposed a test expectation comparing an unresolved
+temporary path (`/var`) with the reader's canonical path (`/private/var`). The expected path
+now resolves too; content and escape-denial assertions remain unchanged. The failed run log
+is retained in `macos-9030b2b.log`. No application behavior or CI check was bypassed.
+
 Native commands used the checkout's Python 3.12 environment and `RAG_MODEL_DEVICE=gpu`:
 
 ```powershell
