@@ -48,7 +48,7 @@ jobs:
       - name: Audit project governance
         run: python scripts/audit_plan.py
       - name: Compile application and tooling
-        run: python -m compileall -q backend scripts tests app.py ingest.py rag_core.py research_workflow.py space_mcp.py sdk_utils.py
+        run: python -m compileall -q backend scripts tests app.py ingest.py rag_core.py research_workflow.py space_mcp.py sdk_utils.py welcome-prototype
       - name: Check Windows launcher syntax
         if: runner.os == 'Windows'
         shell: pwsh
