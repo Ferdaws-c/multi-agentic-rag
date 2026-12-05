@@ -7,6 +7,8 @@ explicitly enabled approved public internet sources.
 planner/researcher/evaluator/writer AI roles, real MCP tools, readable documents, read-only SQLite
 copies and approved saved web pages. Final delivery still requires review and acceptance.
 
+[See screenshots and get started on Windows or macOS](about.md).
+
 **Windows is our primary development, CI and demonstration platform.** Use Python 3.12 and
 the [Windows setup guide](docs/WINDOWS_SETUP.md). macOS Apple silicon retains its launcher and
 CI compatibility job.
