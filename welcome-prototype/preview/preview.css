@@ -1,0 +1,12 @@
+/* Hide operations that require a running local workspace. */
+#chat-settings, #library-refresh, .library-upload, #library-actions,
+#database-add, #database-sample, #web-add, #mcp-download {
+  display: none !important;
+}
+.hero-copy .preview-notice {
+  margin-top: 1rem;
+  max-width: 34ch;
+}
+.preview-notice, .preview-notice a {
+  color: #ecd9ed;
+}
