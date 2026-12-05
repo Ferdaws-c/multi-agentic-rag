@@ -1,78 +1,76 @@
-# Multi-Agenetic RAG
+# About Space
 
-Local-first evidence-based question answering across documents, read-only structured data and
-explicitly enabled approved public internet sources.
+Space is a local research workspace. Ask questions about your documents, SQLite databases, and saved web pages, then open the sources behind each answer.
 
-**Current state:** an integrated Multi-Agentic RAG MVP called **Space**. It uses local embeddings,
-planner/researcher/evaluator/writer AI roles, real MCP tools, readable documents, read-only SQLite
-copies and approved saved web pages. Final delivery still requires review and acceptance.
+[Windows setup](#windows) · [macOS setup](#macos) · [Try a question](#try-your-first-question) · [Add your files](#add-your-own-sources)
 
-[See screenshots and get started on Windows or macOS](about.md).
+![Space welcome screen with the Start chatting button](docs/about/space-welcome.png)
 
-**Windows is our primary development, CI and demonstration platform.** Use Python 3.12 and
-the [Windows setup guide](docs/WINDOWS_SETUP.md). macOS Apple silicon retains its launcher and
-CI compatibility job.
+## Before you start
 
-## Run Space on Windows
+- Install **Python 3.12** using the 64-bit Windows installer or the macOS universal2 installer. The macOS instructions are for Apple silicon Macs.
+- Sign in with a GitHub account that has access to the private project repository.
+- Keep an internet connection and several gigabytes of free disk space for the initial dependency and model downloads. Space runs its AI models on your computer and requires no cloud API key.
 
-From the cloned project folder, after installing Python 3.12 and Git:
+[Get the Python 3.12 installers](https://www.python.org/downloads/release/python-31210/)
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-windows.lock.txt
-.\.venv\Scripts\python.exe -m pip check
-$env:RAG_MODEL_DEVICE = 'cpu'
-.\.venv\Scripts\python.exe ingest.py
-.\start.ps1
-```
+Open the project on GitHub, select **Code → Download ZIP**, then unzip the download. Open the extracted folder that contains `README.md` and `ingest.py`. If you already cloned the project, use that folder. [Open the Space repository](https://github.com/Ferdaws-c/multi-agentic-rag)
 
-Open **http://127.0.0.1:8501**. Initial model downloads need internet and several GB of disk space.
-Choose Qwen 2.5 Research, leave Agentic research on, then ask **How long is the hardware warranty?**
-Inspect Sources and Details. The launcher uses real CPU model variants; it does not require CUDA
-or a cloud API key. Stop with Ctrl+C. Later launches need only `start.ps1`.
+## Windows
 
-Install only the standard `foundry-local-sdk==2.2.1` from the project lock. Do not combine it
-with `foundry-local-sdk-winml`. See the full guide for script-policy fallback and troubleshooting.
+1. Open the project folder in **File Explorer**. Click the address bar, type `powershell`, and press Enter. Run these commands in the PowerShell window that opens.
 
-Mac Apple silicon: follow [LOCAL_SETUP.md](LOCAL_SETUP.md), then run `./start.command`.
-Windows CI and the macOS job install their platform lock before running **all tests**.
-CI uses scripted model responses; [real-device evidence](docs/evidence/windows/README.md)
-separately records downloaded local-model checks. Neither establishes universal model accuracy.
+   ```powershell
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-windows.lock.txt
+   ```
 
-[Start here](docs/START_HERE.md) | [Trello](https://trello.com/b/GAIEsUmr/multi-agenetic-rag) |
-[GitHub guide](docs/GITHUB_GUIDE.md) |
-[WBS](docs/WBS.md) | [Roadmap](docs/ROADMAP.md) | [Requirements](docs/REQUIREMENTS.md)
+2. Index the included sample documents and start Space. Keep PowerShell open while you use the app.
 
-## Run the Space web workspace
+   ```powershell
+   .\.venv\Scripts\python.exe ingest.py
+   .\start.ps1 -Web
+   ```
 
-After setting up the project, run `.\start.ps1 -Web` on Windows or
-`./welcome-prototype/start.command` on macOS. Open [Space](http://127.0.0.1:8502/)
-for the animated welcome screen, chat, and Library. See the
-[web workspace guide](welcome-prototype/README.md) for chat modes and source management.
+3. Open [Space in your browser](http://127.0.0.1:8502/), then select **Start chatting**.
 
-## Earlier retrieval proof of concept
+If PowerShell blocks `start.ps1`, start the web app with `.\.venv\Scripts\python.exe welcome-prototype\workspace_backend.py`. For later launches, open PowerShell in the project folder and run `.\start.ps1 -Web` or the equivalent Python command.
 
-The earlier lexical spike remains available; it is not the full Space app. Its own command
-needs only Python, while the complete test suite needs installed application dependencies.
-Run from the repository root with your Python environment:
+## macOS
 
-~~~sh
-.venv/Scripts/python.exe -m backend.retrieval_poc --source-root examples/fixtures --query "When is the final project delivery?"
-.venv/Scripts/python.exe -m unittest discover -s tests -v
-.venv/Scripts/python.exe scripts/audit_plan.py
-~~~
+1. Open **Terminal**. Type `cd` followed by a space, drag the project folder from Finder into the Terminal window, and press Return. Then run these commands.
 
-The command returns matching passages and paragraph locators, not a generated RAG answer.
-Lexical overlap is not a calibrated confidence score. The selected directory is a user-authorized
-trust boundary; do not use this spike as a hardened parser for hostile or concurrently changing files.
+   ```sh
+   python3.12 -m venv .venv
+   .venv/bin/python -m pip install -r requirements-local.lock.txt
+   ```
 
-Ferdaws Qaem owns management and approval, never coding. Amer owns RAG/integration, Abdelmagied
-application UX, Hares independent QA, Nouman connectors/security. Human review precedes every main
-merge. Amer confirms the latest commit and Ferdaws records approval.
+2. Index the included sample documents and start Space. Keep Terminal open while you use the app.
 
-Deadlines Europe/Istanbul: October 25, November 8, November 15, November 22, 2026. Substantive Sprint 2
-work targets October 26 to November 1; November 2 to 8 is protected examination time. Sprint 3 starts
-November 9. Read AGENTS.md and CONTRIBUTING.md before working.
+   ```sh
+   .venv/bin/python ingest.py
+   ./welcome-prototype/start.command
+   ```
 
-Do not commit secrets, private corpora, models or student IDs. No redistribution license for the
-student project has been approved; third-party components retain their own licenses.
+3. Open [Space in your browser](http://127.0.0.1:8502/), then select **Start chatting**.
+
+If Terminal reports that the launcher cannot run, use `.venv/bin/python welcome-prototype/workspace_backend.py`. For later launches, open Terminal in the project folder and run `./welcome-prototype/start.command` or the equivalent Python command.
+
+## Try your first question
+
+1. Ask **Can I use the SmartHome Hub without an internet connection?** The sample documents are ready after indexing.
+2. Click **FAQ · faq.txt** below the reply to see the passage behind the answer. The first question may take longer while the chat model downloads or loads.
+
+![Research chat with a cited answer about using SmartHome Hub offline](docs/about/space-chat.png)
+
+## Add your own sources
+
+1. Open **Library** below **New chat**.
+2. Under **Documents**, click **Add files** and choose a TXT, PDF, DOCX, Markdown, CSV, or JSON file up to 25 MB. Wait until its status says **Indexed**. You can also import a SQLite file in **Databases** or save a public HTTPS page in **Web pages**.
+3. Return to **Chat** and ask about your source.
+
+![Space Library open to the Documents tab with a sample file preview](docs/about/space-library.png)
+
+Press **Ctrl+C** in PowerShell or Terminal to stop Space. If the browser says it cannot connect, check that the launch command is still running and that you opened port `8502`.
+
+[Windows troubleshooting](docs/WINDOWS_SETUP.md#common-problems) · [macOS setup details](LOCAL_SETUP.md) · [Web workspace guide](welcome-prototype/README.md)
