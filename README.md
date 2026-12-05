@@ -2,6 +2,8 @@
 
 Space is a local research workspace. Ask questions about your documents, SQLite databases, and saved web pages, then open the sources behind each answer.
 
+[**Try the Space preview on GitHub Pages**](https://ferdaws-c.github.io/multi-agentic-rag/). Explore sample questions, citations, and the Library. The preview uses scripted answers. Follow the setup below to run the AI locally with your own files.
+
 [Windows setup](#windows) · [macOS setup](#macos) · [Try a question](#try-your-first-question) · [Add your files](#add-your-own-sources)
 
 ![Space welcome screen with the Start chatting button](docs/about/space-welcome.png)
