@@ -280,7 +280,8 @@ def _overview_answer(sources: list[dict], total_documents: int) -> str:
     return "\n\n".join(paragraphs)
 
 
-def preflight_query(question: str, document_filter=None, chat_history: list | None = None) -> dict | None:
+def preflight_query(question: str, document_filter=None, chat_history: list | None = None,
+                    *, include_chat: bool = True) -> dict | None:
     """Handle document overviews, scope choices, and help without loading models.
 
     Ordinary factual questions return None so the existing retrieval and
@@ -288,7 +289,7 @@ def preflight_query(question: str, document_filter=None, chat_history: list | No
     a document instead of presenting an arbitrary file as the user's choice.
     """
     started = time.perf_counter()
-    help_text = _social_help(question)
+    help_text = _social_help(question) if include_chat else None
     if help_text:
         result = _preflight_result(help_text, "assistant_help", method="direct")
         result["timings"]["total"] = time.perf_counter() - started
@@ -649,14 +650,14 @@ def _concise_answer(text: str, question: str, *, streaming=False) -> str | None:
 
 def answer_query(question: str, embedding_client, chat_client, top_k: int = 5,
                  stream_callback=None, chat_history: list | None = None,
-                 document_filter=None, answer_mode: str = "grounded") -> dict:
+                 document_filter=None, answer_mode: str = "grounded", *, include_chat: bool = True) -> dict:
     """Retrieve evidence, verify a concise generated answer, or quote the evidence.
 
     A failed numeric/lexical support check reports generation_unavailable in AI
     mode. Source text remains available in Sources. Unverified tokens never reach the UI.
     """
     started = time.perf_counter()
-    preflight = preflight_query(question, document_filter, chat_history)
+    preflight = preflight_query(question, document_filter, chat_history, include_chat=include_chat)
     if preflight is not None:
         if answer_mode != "extractive" and preflight.get("sources") and preflight.get("answer_method") == "extractive":
             preflight.update(answer_from_sources(question, preflight["sources"], chat_client, answer_mode))
@@ -683,7 +684,7 @@ def answer_query(question: str, embedding_client, chat_client, top_k: int = 5,
 
 
 def answer_from_sources(question: str, sources: list[dict], chat_client=None,
-                        answer_mode="grounded", stream_callback=None, quote_all=False) -> dict:
+                        answer_mode="grounded", stream_callback=None, quote_all=False, *, max_attempts=2) -> dict:
     """Shared writer and grounding checks for document and multi-source evidence."""
     started = time.perf_counter()
     result = {"answer": REFUSAL, "sources": [], "status": "insufficient_evidence",
@@ -751,7 +752,7 @@ def answer_from_sources(question: str, sources: list[dict], chat_client=None,
                 if re.match(r"\s*(?:can|will|does|do|is|are|هل|اقدر|أقدر|يمكن|أستطيع|استطيع)\b", question, re.I):
                     writer_system += ("\nأجب بجملة واحدة فقط تتضمن المعلومة المطلوبة دون إضافة تفاصيل أخرى." if re.search(r"[\u0600-\u06ff]", question) else
                                       "\nAnswer in one sentence with the supporting fact or source-qualified limitation. Do not add other features.")
-                for attempt in range(2):
+                for attempt in range(max_attempts):
                     if attempt:
                         # Regenerate from original evidence, never treat a
                         # rejected draft as a source or relax factual checks.

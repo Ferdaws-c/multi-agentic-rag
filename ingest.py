@@ -50,7 +50,8 @@ def document_hash(filepath: Path) -> str:
         raise DocumentReadError(f"{filepath.name}: symbolic links cannot be indexed. Upload the original document.")
     digest = hashlib.sha256()
     # O_NOFOLLOW also protects the hash read if a source is replaced by a link.
-    descriptor = os.open(filepath, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(filepath, flags)
     with os.fdopen(descriptor, "rb") as source:
         for block in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(block)

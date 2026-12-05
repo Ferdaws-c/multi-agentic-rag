@@ -41,6 +41,13 @@ separately records downloaded local-model checks. Neither establishes universal 
 [GitHub guide](docs/GITHUB_GUIDE.md) |
 [WBS](docs/WBS.md) | [Roadmap](docs/ROADMAP.md) | [Requirements](docs/REQUIREMENTS.md)
 
+## Run the Space web workspace
+
+After setting up the project, run `.\start.ps1 -Web` on Windows or
+`./welcome-prototype/start.command` on macOS. Open [Space](http://127.0.0.1:8502/)
+for the animated welcome screen, chat, and Library. See the
+[web workspace guide](welcome-prototype/README.md) for chat modes and source management.
+
 ## Earlier retrieval proof of concept
 
 The earlier lexical spike remains available; it is not the full Space app. Its own command

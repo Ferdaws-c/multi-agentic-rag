@@ -140,9 +140,6 @@ def _classic_answer(question: str, store: SourceStore, chat_client=None, answer_
     started = time.perf_counter()
     if not str(question).strip() or len(question) > 5000:
         raise ValueError("Enter a question between 1 and 5,000 characters.")
-    direct = preflight_query(question, document_filter, chat_history)
-    if direct is not None:
-        return _write_preflight(question, direct, answer_mode, chat_client, chat_client_factory)
     tasks = plan_research(question, store, document_filter, chat_history)
     trace = [{"agent": "Research planner", "status": "complete", "detail": "Selected " + ", ".join(task.agent.lower() for task in tasks) + ".", "elapsed_ms": 0}]
     if progress_callback:
@@ -687,7 +684,7 @@ def research_answer(question: str, store: SourceStore, chat_client=None, answer_
                     document_filter=None, chat_history=None, progress_callback=None, chat_client_factory=None,
                     *, research_mode="agentic", agent_client=None, agent_client_factory=None,
                     embedding_client_factory=None, max_rounds=3, max_tool_calls=12, time_budget_seconds=180,
-                    cancel_check=None) -> dict:
+                    cancel_check=None, include_chat=True) -> dict:
     """Research with distinct local-AI roles, review/retry and bounded MCP tools.
 
     Time is checked between model calls; the native runtime has no hard inference
@@ -711,7 +708,7 @@ def research_answer(question: str, store: SourceStore, chat_client=None, answer_
         raise ValueError("Choose a tool budget between 1 and 30 calls.")
     if not isinstance(time_budget_seconds, (int, float)) or not 0 < time_budget_seconds <= 600:
         raise ValueError("Choose a research time budget between 0 and 600 seconds.")
-    direct = preflight_query(question, document_filter, chat_history)
+    direct = preflight_query(question, document_filter, chat_history, include_chat=include_chat)
     if direct is not None:
         direct = _write_preflight(question, direct, answer_mode, chat_client or agent_client,
                                   chat_client_factory or agent_client_factory)
